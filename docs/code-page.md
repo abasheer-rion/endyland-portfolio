@@ -1,6 +1,6 @@
 # GitHub page (`/code/`)
 
-> **Current as of:** 2026-11-13 (built and checked, not committed or deployed) · **Code:** `code/`, `data/github.json`, `.github/scripts/fetch-github.mjs`, `.github/workflows/github-stats.yml`
+> **Current as of:** 2026-11-30 (data refreshed and fix made locally, not committed or deployed) · **Code:** `code/`, `data/github.json`, `.github/scripts/fetch-github.mjs`, `.github/workflows/github-stats.yml`
 
 `/code/` shows GitHub activity for the account `abasheer-rion`: the past year as a dot plate, totals, languages and
 the public repositories. Home has a short strip (`#code`) that reads the same file and links to the page.
@@ -23,7 +23,7 @@ public repositories.
 - Languages cover the account's own repositories, public and private. Organization repositories are not included.
 - Public repositories link to their page on this site through the `PAGES` map in the script.
 - One public repository is kept off the list on purpose (`HIDDEN_REPOS` in the script).
-- GitHub reports 9 private repositories but 0 private commits in the past year for this login, so private work adds nothing
+- GitHub reports 10 private repositories but 0 private commits in the past year for this login, so private work adds nothing
   to the counts.
 
 ## Daily refresh
@@ -36,18 +36,23 @@ trigger, so its own commit cannot start it again.
   built-in token does not start other workflows).
 - With the repo secret `GH_STATS_TOKEN` (a read-only token on the owner's account) the numbers include private work.
   Without it the job only has public data. If the file on disk was made with the owner token, the script leaves it alone
-  and prints a warning. Starting the job by hand with `allow_public` ticked overwrites it with public numbers.
+  and the run fails with an error that says so. Starting the job by hand with `allow_public` ticked overwrites it with
+  public numbers.
+- Before 2026-11-30 that case printed only a warning and the run passed. The secret was never added, so every daily run
+  from 2026-11-13 to 2026-11-29 passed without changing the file, and the site kept the 2026-11-12 numbers.
+- Before pushing, the job rebases its one commit onto the latest `main`, so a push made in the meantime does not fail it.
 - If `main` blocks pushes from Actions, the job's push fails. Allow `github-actions[bot]` or turn the job off.
 
 ## Refresh by hand
 
     GH_STATS_TOKEN=$(env -u GITHUB_TOKEN -u GH_TOKEN gh auth token) env -u GITHUB_TOKEN -u GH_TOKEN node .github/scripts/fetch-github.mjs
 
-The file on disk was fetched on 2026-11-12 with the owner's login. Totals checked against the API on 2026-11-13: 462
-contributions, 275 commits, 178 pull requests.
+The file on disk was fetched on 2026-11-30 with the owner's login, for 2025-11-30 to 2026-11-30: 1,025 contributions,
+775 commits, 240 pull requests, 31 active days, 10 private repositories with 0 private commits. A new public repository,
+`opendiag`, now appears in the list without a page on this site.
 
 ## Not checked
 
-- The workflow has not run on GitHub, because nothing is committed or pushed.
+- The fixed workflow has not run on GitHub, because nothing is committed or pushed. The old one ran daily on `main`.
 - Whether the built-in Actions token reads the contribution calendar the same way a user token does.
 - Hover on the dot plate with a real mouse. Keyboard focus and the tooltip were checked in headless Chrome at 1440 and 390 wide.

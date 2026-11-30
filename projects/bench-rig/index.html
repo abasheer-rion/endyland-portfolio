@@ -52,6 +52,7 @@
       <li><a href="/startup-work/">Startup work</a></li>
       <li><a href="/projects/" aria-current="true">Projects</a></li>
       <li><a href="/experience/">Experience</a></li>
+      <li><a href="/education/">Education</a></li>
       <li><a href="/code/">Code</a></li>
       </ul>
       <span class="bar-ind" aria-hidden="true"></span>
@@ -70,13 +71,14 @@
       <p class="proj-facts">2026. Python and SCPI.</p>
     </div>
     <figure class="proj-hero-media">
-      <ol class="flow" style="--cols:4" data-reveal-group>
+      <div class="shot hero-svg"><img src="img/rack.svg" width="1000" height="510" alt="Drawing of the setup. A computer running Python sends SCPI commands to a function generator and an oscilloscope. The function generator sends a test tone to the amplifier under test, the oscilloscope measures its output, and the readings go back to the computer." fetchpriority="high" decoding="async"></div>
+      <ol class="flow hero-flow" style="--cols:4" data-reveal-group>
         <li class="flow-col"><div class="node"><b>Computer</b><span>Runs the Python script and sends SCPI commands.</span></div></li>
         <li class="flow-col"><div class="node"><b>Function generator</b><span>Produces the test signal for each point.</span></div></li>
         <li class="flow-col"><div class="node"><b>Amplifier under test</b><span>Receives the signal and amplifies it.</span></div></li>
         <li class="flow-col"><div class="node"><b>Oscilloscope</b><span>Measures the output. Readings go back to the computer.</span></div></li>
       </ol>
-      <figcaption>A typical amplifier test setup. The computer talks to both instruments.</figcaption>
+      <figcaption class="hero-flow">A typical amplifier test setup. The computer talks to both instruments.</figcaption>
     </figure>
   </header>
 

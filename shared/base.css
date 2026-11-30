@@ -167,9 +167,13 @@ a{color:inherit}
 .bar-menu[aria-expanded="true"] i::before{transform:translateY(4px) rotate(45deg)}
 .bar-menu[aria-expanded="true"] i::after{transform:translateY(-4px) rotate(-45deg)}
 
+@media (max-width:960px) and (min-width:761px){
+  .bar-nav a{font-size:14px;padding:0 8px}
+}
 @media (max-width:860px) and (min-width:761px){
-  .bar-nav a{font-size:14px;padding:0 9px}
-  .bar-brand{font-size:18px}
+  .bar-in{padding:0 6px 0 16px;gap:4px}
+  .bar-nav a{font-size:13.5px;padding:0 6px}
+  .bar-brand{font-size:17px}
 }
 @media (max-width:760px){
   .bar-in{height:52px;padding:0 6px 0 16px;width:100%}

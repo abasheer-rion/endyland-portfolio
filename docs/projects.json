@@ -343,8 +343,6 @@
     "thumb": "/projects/fpga-risc/img/thumb.svg",
     "images": [
       "/projects/fpga-risc/img/datapath.svg",
-      "/projects/fpga-risc/img/path.svg",
-      "/projects/fpga-risc/img/pipeline.svg",
       "/projects/fpga-risc/img/thumb.svg"
     ]
   },
@@ -357,12 +355,10 @@
     "branded": false,
     "theme": "tab-projects",
     "theme_brief_path": "docs/themes/tab-projects.md",
-    "thumb": "/projects/sensor-node/img/thumb.svg",
+    "thumb": "/projects/sensor-node/img/thumb.webp",
     "images": [
-      "/projects/sensor-node/img/blocks.svg",
-      "/projects/sensor-node/img/cycle.svg",
-      "/projects/sensor-node/img/life.svg",
-      "/projects/sensor-node/img/thumb.svg"
+      "/projects/sensor-node/img/model.webp",
+      "/projects/sensor-node/img/thumb.webp"
     ]
   },
   {
@@ -374,12 +370,10 @@
     "branded": false,
     "theme": "tab-projects",
     "theme_brief_path": "docs/themes/tab-projects.md",
-    "thumb": "/projects/bench-rig/img/thumb.svg",
+    "thumb": "/projects/bench-rig/img/thumb.webp",
     "images": [
       "/projects/bench-rig/img/rack.svg",
-      "/projects/bench-rig/img/steps.svg",
-      "/projects/bench-rig/img/timeline.svg",
-      "/projects/bench-rig/img/thumb.svg"
+      "/projects/bench-rig/img/thumb.webp"
     ]
   },
   {
@@ -391,12 +385,11 @@
     "branded": false,
     "theme": "tab-projects",
     "theme_brief_path": "docs/themes/tab-projects.md",
-    "thumb": "/projects/gohighlevel-mcp/img/thumb.svg",
+    "thumb": "/projects/gohighlevel-mcp/img/thumb.webp",
     "images": [
-      "/projects/gohighlevel-mcp/img/care.svg",
-      "/projects/gohighlevel-mcp/img/flow.svg",
-      "/projects/gohighlevel-mcp/img/tools.svg",
-      "/projects/gohighlevel-mcp/img/thumb.svg"
+      "/projects/gohighlevel-mcp/img/path.svg",
+      "/projects/gohighlevel-mcp/img/path-m.svg",
+      "/projects/gohighlevel-mcp/img/thumb.webp"
     ]
   },
   {
@@ -412,6 +405,8 @@
     "images": [
       "/projects/ses-mailer/img/app-m.webp",
       "/projects/ses-mailer/img/app.webp",
+      "/projects/ses-mailer/img/build-m.svg",
+      "/projects/ses-mailer/img/build.svg",
       "/projects/ses-mailer/img/csv.webp",
       "/projects/ses-mailer/img/send.webp",
       "/projects/ses-mailer/img/thumb.webp"
@@ -428,7 +423,8 @@
     "theme_brief_path": "docs/themes/tab-projects.md",
     "thumb": "/projects/endyland-infra/img/thumb.webp",
     "images": [
-      "/projects/endyland-infra/img/arch.svg",
+      "/projects/endyland-infra/img/map-m.svg",
+      "/projects/endyland-infra/img/map.svg",
       "/projects/endyland-infra/img/status-m.webp",
       "/projects/endyland-infra/img/status.webp",
       "/projects/endyland-infra/img/thumb.webp"
@@ -451,6 +447,46 @@
       "/projects/safe-home/img/hero-m.webp",
       "/projects/safe-home/img/hero.webp",
       "/projects/safe-home/img/thumb.webp"
+    ]
+  },
+  {
+    "slug": "argus",
+    "tab": "experience",
+    "url": "/experience/argus/",
+    "title": "Argus",
+    "parent": null,
+    "branded": false,
+    "theme": "tab-experience",
+    "theme_brief_path": "docs/themes/tab-experience.md",
+    "thumb": "/experience/argus/img/thumb.webp",
+    "images": [
+      "/experience/argus/img/agent.webp",
+      "/experience/argus/img/argus-one.webp",
+      "/experience/argus/img/dashboard-thumb.webp",
+      "/experience/argus/img/hero.webp",
+      "/experience/argus/img/logo.webp",
+      "/experience/argus/img/site.webp",
+      "/experience/argus/img/thumb.webp"
+    ]
+  },
+  {
+    "slug": "rion",
+    "tab": "experience",
+    "url": "/experience/rion/",
+    "title": "RION Solutions",
+    "parent": null,
+    "branded": false,
+    "theme": "tab-experience",
+    "theme_brief_path": "docs/themes/tab-experience.md",
+    "thumb": "/experience/rion/img/thumb.webp",
+    "images": [
+      "/experience/rion/img/county-api.svg",
+      "/experience/rion/img/hero.webp",
+      "/experience/rion/img/logo.webp",
+      "/experience/rion/img/nexus.svg",
+      "/experience/rion/img/products.webp",
+      "/experience/rion/img/thumb.webp",
+      "/experience/rion/img/website.webp"
     ]
   },
   {

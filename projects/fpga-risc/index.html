@@ -53,6 +53,7 @@
       <li><a href="/startup-work/">Startup work</a></li>
       <li><a href="/projects/" aria-current="true">Projects</a></li>
       <li><a href="/experience/">Experience</a></li>
+      <li><a href="/education/">Education</a></li>
       <li><a href="/code/">Code</a></li>
       </ul>
       <span class="bar-ind" aria-hidden="true"></span>
@@ -80,6 +81,7 @@
     <h2 id="design-h">Five stages</h2>
     <p>A processor fetches an instruction, decodes it, executes it, reads or writes memory if the instruction needs that, and writes the result back. In this design each of those is a stage, with a register between each pair of stages. Five instructions can be in flight at once. That arrangement is a pipeline.</p>
     <p>The datapath is 8 bits wide and the instruction set has 16 instructions. The design is written in Verilog and built with Vivado.</p>
+    <figure class="figure wide-only"><div class="shot"><img src="img/datapath.svg" width="1000" height="540" alt="Datapath drawing. Five stages left to right: fetch, with the program counter and instruction memory; decode, with the control unit and register file; execute, with the 8-bit ALU; memory, with data memory; and write back, which selects the result. Pipeline registers sit between the stages and write back feeds the register file." loading="lazy" decoding="async"></div></figure>
     <div class="figure pipe" id="pipe" data-pipe>
       <ol class="pipe-stages">
         <li data-stage="0"><b>Fetch</b><span>Reads the next instruction from instruction memory and advances the program counter.</span><em data-now>&nbsp;</em></li>

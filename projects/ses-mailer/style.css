@@ -18,3 +18,5 @@
 .ss-ctl{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:16px}
 .ss-ctl button{min-height:46px;padding:0 20px;border-radius:3px;font:600 var(--fs-small)/1 var(--p-body);cursor:pointer;transition:transform .16s var(--bk-out),background .15s ease-out}
 .ss-ctl button:active{transform:scale(.97)}
+/* The Send Status capture is 360px wide; show it at its own size so it stays sharp. */
+.fig-pair .figure:last-child>.shot{max-width:360px}

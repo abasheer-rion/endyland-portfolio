@@ -53,6 +53,7 @@
       <li><a href="/startup-work/">Startup work</a></li>
       <li><a href="/projects/" aria-current="true">Projects</a></li>
       <li><a href="/experience/">Experience</a></li>
+      <li><a href="/education/">Education</a></li>
       <li><a href="/code/">Code</a></li>
       </ul>
       <span class="bar-ind" aria-hidden="true"></span>
@@ -71,6 +72,15 @@
       <p class="proj-facts">2026. ESP32, C, I2C and KiCad.</p>
     </div>
     <figure class="proj-hero-media">
+      <div class="shot shot-model"><img src="img/model.webp" width="775" height="535" alt="A 3D model of a typical sensor node: a green board with an ESP32 module, a small I2C sensor, a regulator and one 18650 cell in a holder." fetchpriority="high" decoding="async"></div>
+      <figcaption>A drawn model of a typical node, not a photo of the board.</figcaption>
+    </figure>
+  </header>
+
+  <section class="proj-section" id="result" aria-labelledby="result-h">
+    <h2 id="result-h">Sleep between reads</h2>
+    <p>The node reads a sensor over I2C once a minute and sends the reading. An ESP32 draws far more current awake than asleep, so the firmware keeps it awake as briefly as possible. It sleeps, wakes every 60 seconds, takes one reading, sends it and goes back to sleep.</p>
+    <figure class="figure sleep-fig">
       <div class="sleepline" role="img" aria-label="A schematic of current over time. The node sleeps at a very low current and wakes every 60 seconds for a short burst.">
         <div class="sl-track" aria-hidden="true">
           <i class="sl-floor"></i>
@@ -81,11 +91,6 @@
       </div>
       <figcaption>Sketch of the node's current over time: low while asleep, a short burst every 60 seconds.</figcaption>
     </figure>
-  </header>
-
-  <section class="proj-section" id="result" aria-labelledby="result-h">
-    <h2 id="result-h">Sleep between reads</h2>
-    <p>The node reads a sensor over I2C once a minute and sends the reading. An ESP32 draws far more current awake than asleep, so the firmware keeps it awake as briefly as possible. It sleeps, wakes every 60 seconds, takes one reading, sends it and goes back to sleep.</p>
     <p>The first version lasted about 3 days on one 18650 cell. With this schedule it lasted 6 weeks, which is 42 days and 14 times as long.</p>
     <div class="figure bars" data-reveal="rise" style="--lab:5.2em;--val:7.5em" role="img" aria-label="Two bars on one scale. Before, 3 days. After, 6 weeks, which is 42 days.">
       <div class="bar-row"><span>Before</span><div class="track"><i class="bar-grow" style="--w:7.2%"></i></div><b>3 days</b></div>

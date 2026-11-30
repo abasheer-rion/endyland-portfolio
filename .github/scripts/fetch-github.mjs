@@ -9,7 +9,8 @@
 //
 // Private repository names, descriptions and links are never written. Private work shows up as counts only.
 // If the file on disk was made with the owner's token and this run only has a public token, the file is
-// left alone (set ALLOW_PUBLIC_DOWNGRADE=1 to overwrite it), so the numbers do not drop by accident.
+// left alone and the run fails (set ALLOW_PUBLIC_DOWNGRADE=1 to overwrite it), so the numbers do not drop by
+// accident and a stale file does not hide behind a green run.
 // The file is rewritten only when something other than fetched_at changed.
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -224,9 +225,10 @@ try {
   // first run
 }
 
+// Fails on purpose: a quiet success here kept the file stale for weeks while every run showed green.
 if (prev && prev.scope === 'all' && next.scope === 'public' && process.env.ALLOW_PUBLIC_DOWNGRADE !== '1') {
-  console.log('::warning::data/github.json was made with the owner token and this run only has a public token. File left as it is. Add the GH_STATS_TOKEN secret, or set ALLOW_PUBLIC_DOWNGRADE=1.');
-  process.exit(0);
+  console.log(`::error::Not refreshed. data/github.json (fetched ${prev.fetched_at}) was made with the owner token and this run only has a public token. Add the GH_STATS_TOKEN secret, refresh by hand, or start the job with allow_public.`);
+  process.exit(1);
 }
 
 const strip = (o) => JSON.stringify({ ...o, fetched_at: null });

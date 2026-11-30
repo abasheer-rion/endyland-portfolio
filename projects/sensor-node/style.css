@@ -11,3 +11,5 @@
 @keyframes sl-sweep{from{transform:translateX(-100%)}to{transform:translateX(0)}}
 @keyframes sl-pulse{0%,3%{transform:scaleX(2);opacity:1}10%,100%{transform:none;opacity:.35}}
 .sl-ticks{display:flex;justify-content:space-between;padding-top:8px;font-size:var(--fs-small);color:var(--p-mute);font-variant-numeric:tabular-nums}
+.shot-model{max-width:777px;background:#EFE3C8}
+.shot-model img{background:#EFE3C8}

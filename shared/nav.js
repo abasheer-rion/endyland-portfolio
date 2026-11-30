@@ -12,10 +12,10 @@
 //    shrinks back into its card on the way up (class "vt-hero" on both ends, CSS in base.css).
 // 5. Loads shared/motion.js when the page uses data-reveal, data-reveal-group or data-depth.
 // 6. Runs the top bar (end of this file): condense, hide on scroll down, scroll speed, progress, tint, indicator,
-//    phone menu, and the Code link.
+//    phone menu, and the Education and Code links.
 (function () {
   document.documentElement.classList.add('js');
-  var order = ['', 'web-design', 'research', 'startup-work', 'projects', 'experience', 'code'];
+  var order = ['', 'web-design', 'research', 'startup-work', 'projects', 'experience', 'education', 'code'];
   // Where a URL sits: { tab: index in order, depth: 0 for a tab page, 1 for a project page }.
   function where(u) {
     try {
@@ -161,6 +161,15 @@
       ca.href = '/code/'; ca.textContent = 'Code';
       if (/^\/code(\/|$)/.test(location.pathname)) ca.setAttribute('aria-current', 'page');
       li.appendChild(ca); list.appendChild(li);
+    }
+    // Education link: every page now carries it in its markup; this only covers a page that lost it.
+    if (list && !list.querySelector('a[href="/education/"]')) {
+      var eli = document.createElement('li'), ea = document.createElement('a');
+      ea.href = '/education/'; ea.textContent = 'Education';
+      if (/^\/education(\/|$)/.test(location.pathname)) ea.setAttribute('aria-current', 'page');
+      eli.appendChild(ea);
+      var codeA = list.querySelector('a[href="/code/"]');
+      list.insertBefore(eli, codeA ? codeA.parentNode : null);
     }
     var links = nav ? Array.prototype.slice.call(nav.querySelectorAll('a')) : [];
     var phone = matchMedia('(max-width: 760px)');

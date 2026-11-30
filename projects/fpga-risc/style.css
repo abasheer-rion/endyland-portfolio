@@ -34,3 +34,4 @@
 .pipe-grid td.on{background:var(--p-ink);color:var(--bk-foil);transform:scale(1.04)}
 .pipe-grid td.past{background:rgba(184,135,46,.28);color:var(--p-ink)}
 @media (max-width:640px){.pipe-grid{border-spacing:2px}.pipe-grid th[scope=row],.pipe-grid thead th:first-child{width:4.6em}.pipe-grid td{height:44px;line-height:44px}}
+@media (max-width:640px){.wide-only{display:none}}

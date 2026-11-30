@@ -53,6 +53,7 @@
       <li><a href="/startup-work/">Startup work</a></li>
       <li><a href="/projects/" aria-current="true">Projects</a></li>
       <li><a href="/experience/">Experience</a></li>
+      <li><a href="/education/">Education</a></li>
       <li><a href="/code/">Code</a></li>
       </ul>
       <span class="bar-ind" aria-hidden="true"></span>
@@ -68,15 +69,22 @@
     <div class="proj-intro" data-reveal="rise">
       <h1>endyland hosting and status page</h1>
       <p class="proj-summary">Cloudflare hosting for endyland.com, a status page that checks each service every 5 minutes, and deploys that wait for the site checks.</p>
-      <p class="proj-facts">October 2026. Cloudflare Pages, Workers, tunnels and D1, with GitHub Actions. The repository is private.</p>
+      <p class="proj-facts">October 2026 onward. Cloudflare Pages, Workers, tunnels and D1, GitHub Actions, and a small Oracle Cloud server. The repository is private.</p>
     </div>
-    <figure class="proj-hero-media"><div class="shot" data-reveal="unmask"><picture><source media="(max-width:640px)" srcset="img/status-m.webp" width="780" height="765"><img src="img/status.webp" width="1500" height="636" alt="The endyland status page. A green banner says all services are up. The Portfolio card shows up for 19 days, 24 hours 100 percent, 7 days 100 percent, 30 days 99.98 percent, and a 90 day bar of daily checks." fetchpriority="high" decoding="async"></picture></div><figcaption>The status page on November 11, 2026, cropped to the portfolio.</figcaption></figure>
+    <figure class="proj-hero-media"><div class="shot" data-reveal="unmask"><picture><source media="(max-width:640px)" srcset="img/status-m.webp" width="780" height="513"><img src="img/status.webp" width="1520" height="640" alt="The endyland status page. A green banner says all services are up, last checked November 30 at 1:00 PM Central. The Portfolio card shows up for 38 days 9 hours, a 183 millisecond response, 100 percent for 24 hours, 7 days and 30 days, and a 90 day bar that is green from late October on." fetchpriority="high" decoding="async"></picture></div><figcaption>The status page on November 30, 2026, cropped to the portfolio.</figcaption></figure>
   </header>
 
   <section class="proj-section" id="what" aria-labelledby="what-h">
     <h2 id="what-h">What it does</h2>
-    <p>The site is plain files on Cloudflare Pages. The small services around it run as Cloudflare Workers or behind Cloudflare tunnels, so nothing is opened on the home network. A status page watches all of it. The goals were to know within 5 minutes when the site is down, and to block a deploy that fails the site checks.</p>
-    <p>On November 11, 2026 the status page showed the portfolio up for 19 days in a row. The 24-hour and 7-day figures were 100%, and the 30-day figure was 99.98%. Monitoring had run for 23 of those 30 days.</p>
+    <p>The site is plain files on Cloudflare Pages. The small services around it run as Cloudflare Workers or behind Cloudflare tunnels, so nothing is opened on a home network. A status page watches all of it. The goals were to know within 5 minutes when the site is down, and to block a deploy that fails the site checks.</p>
+    <p>On November 30, 2026 the status page showed the portfolio up for 38 days in a row, at 100% for the last 24 hours, 7 days and 30 days. The one outage it has recorded was 5 minutes on October 23, when no check got an answer within 10 seconds.</p>
+  </section>
+
+  <section class="proj-section" id="map" aria-labelledby="map-h">
+    <h2 id="map-h">How the pieces connect</h2>
+    <figure class="figure"><div class="shot"><picture><source media="(max-width:640px)" srcset="img/map-m.svg" width="640" height="1380"><img src="img/map.svg" width="1200" height="800" alt="How endyland.com is put together. A visitor reaches the Cloudflare edge, which handles DNS and HTTPS only with TLS 1.2 and up, and serves endyland.com from Pages. On GitHub, a push to main runs a deploy job: site checks, deploy to Pages, check the live commit. Scheduled GitHub jobs check every 30 minutes and weekly. A status Worker runs every 5 minutes with a 10 second limit per check and stores results in a D1 database. The edge also reaches an Oracle Cloud server through an outbound-only tunnel; its Docker apps listen on 127.0.0.1 and need a login, with nightly database and weekly disk backups." loading="lazy" decoding="async"></picture></div><figcaption>Drawn for this site from the infrastructure repository. Personal services that are not on this site are left out.</figcaption></figure>
+    <p>Everything public goes through Cloudflare first. The portfolio itself is static, so Pages serves it from the edge with no server behind it. The status page is a Worker with its own small database. The apps that need a server run on one Oracle Cloud machine. They listen only on the machine itself, and a Cloudflare tunnel that the machine opens outward is the only way in, so the machine has no open ports for the web.</p>
+    <p>The domain&#8217;s Cloudflare security settings are applied by one script that does a dry run by default and saves the current settings before it changes anything. Before the first change, the state of DNS, Pages, tunnels and Workers was saved to the repository so any change can be undone.</p>
   </section>
 
   <section class="proj-section" id="deploy" aria-labelledby="deploy-h">
@@ -98,9 +106,17 @@
   <section class="proj-section" id="status" aria-labelledby="status-h">
     <h2 id="status-h">The status page</h2>
     <p>A Cloudflare Worker wakes every 5 minutes. It checks each service at the same time with a 10 second limit and no redirects followed, and stores the result in a small D1 database. A service is up only if every one of its checks passes. The portfolio, for example, must answer 200 with a content security policy, and its security.txt file must be present.</p>
+    <p>Every check result is saved for 90 days. Each run also updates a per-day and a per-hour count for each service, the latest state, and an incidents table. A run can be saved only once, so a repeated cron run never counts twice. The summary JSON says everything is fine only when every service is up and the last run is under 15 minutes old, so a stalled checker shows up as a problem too. The Worker has 19 tests, which run against a local copy of the database before each deploy.</p>
     <p>The page reads only small summary tables and caches answers for 60 seconds. It shows the last 24 hours, 7 days and 30 days as percentages, a bar for each of the last 90 days, and a list of incidents. An incident opens when a service goes down and closes when it comes back.</p>
     <h3>Slower checks on GitHub</h3>
-    <p>A scheduled job checks every address and certificate every 30 minutes. A second job runs on Mondays and checks that the security.txt date is still valid, the sitemap is right, and the HSTS and CAA settings are in place. Both only report. They never block a deploy.</p>
+    <p>A scheduled job checks every address and certificate every 30 minutes. A second job runs on Mondays and checks that the security.txt date is still valid, the sitemap is right, and the HSTS and CAA settings are in place. Both only report. They never block a deploy. The repository is private, so these jobs use the account&#8217;s 2,000 free Actions minutes a month. The 30-minute check uses about 1,440 of them.</p>
+  </section>
+
+  <section class="proj-section" id="server" aria-labelledby="server-h">
+    <h2 id="server-h">The server</h2>
+    <p>The apps that need a database run on an Always Free Oracle Cloud virtual machine with Docker Compose. Each one listens on 127.0.0.1 only, gets its own subdomain of endyland.com, and is reached through its own Cloudflare tunnel. Private apps keep a login in front of them and tell search engines not to index them.</p>
+    <p>Databases are dumped every night, and a restore from the dump was tested. The machine&#8217;s boot disk is backed up every Sunday and each backup is kept 21 days, which stays inside the free tier&#8217;s limit of five backups.</p>
+    <p>The server&#8217;s setup is kept as files in the repository, with one named check for each requirement. A check runner sends the checks to the server over SSH, gives each one 120 seconds, prints a pass or fail line for each, and exits with an error if any failed.</p>
   </section>
 
   <section class="proj-section last" id="security" aria-labelledby="security-h">

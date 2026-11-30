@@ -52,6 +52,7 @@
       <li><a href="/startup-work/">Startup work</a></li>
       <li><a href="/projects/" aria-current="true">Projects</a></li>
       <li><a href="/experience/">Experience</a></li>
+      <li><a href="/education/">Education</a></li>
       <li><a href="/code/">Code</a></li>
       </ul>
       <span class="bar-ind" aria-hidden="true"></span>
@@ -69,7 +70,16 @@
       <p class="proj-summary">An MCP server with 48 tools that lets Claude read and change records in a GoHighLevel CRM.</p>
       <p class="proj-facts">Built for New Door Investments in April 2026. TypeScript, Next.js and Vercel. The repository is private.</p>
     </div>
-    <figure class="proj-hero-media" data-req>
+    <figure class="proj-hero-media">
+      <div class="shot"><picture><source media="(max-width:640px)" srcset="img/path-m.svg" width="640" height="1080"><img src="img/path.svg" width="1200" height="520" alt="Request path. Claude, connected as a custom connector, calls one endpoint in a Next.js app on Vercel. A guard checks the shared secret in constant time and answers 401 if it is wrong. The MCP handler runs one of 48 tools with typed inputs. An API client adds the account token and API version and calls the GoHighLevel REST API. The answer or the error comes back to Claude as text." fetchpriority="high" decoding="async"></picture></div>
+      <figcaption>Drawn for this site from the server code.</figcaption>
+    </figure>
+  </header>
+
+  <section class="proj-section" id="what" aria-labelledby="what-h">
+    <h2 id="what-h">What it does</h2>
+    <p>The New Door team keeps contacts, deals, notes, tasks, calendars and messages in GoHighLevel. Claude had no connection to it. MCP, the Model Context Protocol, is the standard way to give Claude tools, so I built an MCP server that wraps the GoHighLevel API.</p>
+    <figure class="figure" data-req>
       <ol class="flow" style="--cols:4">
         <li class="flow-col"><div class="node" data-n="0"><b>Person</b><span>Asks in plain words.</span></div></li>
         <li class="flow-col"><div class="node" data-n="1"><b>Claude</b><span>Chooses a tool and fills in its input.</span></div></li>
@@ -79,13 +89,8 @@
       <p class="req-line" data-line>Who did we tag as 1031 last week?</p>
       <div class="req-ctl"><button type="button" class="btn-quiet" data-play aria-pressed="true">Pause</button></div>
     </figure>
-  </header>
-
-  <section class="proj-section" id="what" aria-labelledby="what-h">
-    <h2 id="what-h">What it does</h2>
-    <p>The New Door team keeps contacts, deals, notes, tasks, calendars and messages in GoHighLevel. Claude had no connection to it. MCP, the Model Context Protocol, is the standard way to give Claude tools, so I built an MCP server that wraps the GoHighLevel API.</p>
     <p>Each thing the CRM can do became a tool with a name, a description and a typed input, so Claude can pick the right one from a plain request. The server has 48 tools in 11 groups: 24 that look things up and 24 that change something.</p>
-    <p>It is a small Next.js app written in TypeScript and hosted on Vercel. Claude connects to it as a custom connector, and one endpoint serves every tool. It was built in about three days, from the first commit on April 21 to the last on April 23, 2026, in four commits.</p>
+    <p>It is a small Next.js app written in TypeScript and hosted on Vercel. Claude connects to it as a custom connector, and one endpoint serves every tool. Every tool is registered in one route file of about 1,190 lines. A client of about 90 lines makes every call to the GoHighLevel API: it adds the account token and the API version header, drops empty query values, and turns a refused call into an error with the API&#8217;s own message. It was built in about three days, from the first commit on April 21 to the last on April 23, 2026, in four commits.</p>
   </section>
 
   <section class="proj-section" id="tools" aria-labelledby="tools-h">
@@ -110,7 +115,7 @@
     <h2 id="care-h">Actions that cannot be undone</h2>
     <p>Three tools are marked in their titles as destructive or high impact: delete a contact, delete an opportunity, and send an SMS or email. The description of each tells Claude to confirm with the person first. A sent message goes to a real lead immediately, so there is no draft state.</p>
     <h3>Keeping it private</h3>
-    <p>The endpoint needs a shared secret, sent as a bearer token, and the server compares it in constant time. The CRM token and location id live in the host&#8217;s environment settings, never in the code. A small status page on the server shows whether each setting is present without showing its value.</p>
+    <p>The endpoint needs a shared secret, sent as a bearer token or as a key in the address, and the server compares it in constant time. A request without it gets a 401 answer and never reaches a tool. The CRM token and location id live in the host&#8217;s environment settings, never in the code. A small status page on the server shows whether each setting is present without showing its value.</p>
     <p>If the GoHighLevel API refuses a call, the error comes back to Claude as text, so Claude can explain what went wrong.</p>
   </section>
 

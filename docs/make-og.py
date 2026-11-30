@@ -15,6 +15,7 @@ IMAGES = {
   "startup-work": ("Startup work", "Argus and RION Solutions."),
   "projects": ("Projects", "Hardware, firmware, servers and tools built by Ayan Basheer."),
   "experience": ("Experience", "Verizon network engineering, property management and a food bank."),
+  "education": ("Education", "B.S. Electrical Engineering at UT Dallas, expected May 2028."),
 }
 LOGO = '<svg viewBox="0 0 64 64" width="250" height="250"><path fill="none" stroke="#EFE3C8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M36 12H12V52H20M12 32H28"/><g fill="#D9AE4A"><circle cx="52" cy="12" r="6"/><circle cx="44" cy="32" r="6"/><circle cx="36" cy="52" r="6"/></g></svg>'
 TPL = """<!doctype html><meta charset="utf-8"><style>

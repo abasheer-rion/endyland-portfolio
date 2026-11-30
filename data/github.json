@@ -1,22 +1,22 @@
 {
- "fetched_at": "2026-11-12",
+ "fetched_at": "2026-11-30",
  "login": "abasheer-rion",
  "profile_url": "https://github.com/abasheer-rion",
  "scope": "all",
  "range": {
-  "from": "2025-11-09",
-  "to": "2026-11-12"
+  "from": "2025-11-30",
+  "to": "2026-11-30"
  },
  "totals": {
-  "contributions": 462,
-  "commits": 275,
-  "pull_requests": 178,
+  "contributions": 1025,
+  "commits": 775,
+  "pull_requests": 240,
   "reviews": 0,
   "issues": 0,
-  "active_days": 24
+  "active_days": 31
  },
  "private": {
-  "repos": 9,
+  "repos": 10,
   "commits": 0,
   "pull_requests": 0
  },
@@ -27,23 +27,23 @@
    "to": "2026-10-29"
   },
   "current": {
-   "days": 1,
-   "from": "2026-11-11",
-   "to": "2026-11-11"
+   "days": 0,
+   "from": null,
+   "to": null
   }
  },
  "busiest_day": {
-  "date": "2026-10-26",
-  "count": 62
+  "date": "2026-11-08",
+  "count": 274
  },
  "busiest_weekday": {
-  "name": "Tuesday",
-  "contributions": 146
+  "name": "Sunday",
+  "contributions": 325
  },
  "weekdays": [
   {
    "name": "Sunday",
-   "contributions": 51
+   "contributions": 325
   },
   {
    "name": "Monday",
@@ -51,49 +51,28 @@
   },
   {
    "name": "Tuesday",
-   "contributions": 146
+   "contributions": 197
   },
   {
    "name": "Wednesday",
-   "contributions": 50
+   "contributions": 56
   },
   {
    "name": "Thursday",
-   "contributions": 58
+   "contributions": 66
   },
   {
    "name": "Friday",
-   "contributions": 43
+   "contributions": 56
   },
   {
    "name": "Saturday",
-   "contributions": 43
+   "contributions": 254
   }
  ],
  "calendar": {
-  "start": "2025-11-09",
+  "start": "2025-11-30",
   "counts": [
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
-   0,
    0,
    1,
    0,
@@ -436,11 +415,29 @@
    7,
    0,
    0,
+   206,
+   274,
    1,
+   14,
+   7,
    0,
-   1,
+   2,
    0,
-   1,
+   0,
+   0,
+   0,
+   0,
+   8,
+   11,
+   6,
+   0,
+   0,
+   37,
+   0,
+   0,
+   0,
+   0,
+   0,
    0
   ]
  },
@@ -448,37 +445,37 @@
   {
    "name": "PHP",
    "bytes": 10648195,
-   "percent": 34.9
+   "percent": 34
   },
   {
    "name": "TypeScript",
-   "bytes": 10052692,
-   "percent": 32.9
+   "bytes": 10443999,
+   "percent": 33.3
   },
   {
    "name": "HTML",
-   "bytes": 2973173,
+   "bytes": 3043695,
    "percent": 9.7
   },
   {
    "name": "JavaScript",
-   "bytes": 2616853,
-   "percent": 8.6
+   "bytes": 2800481,
+   "percent": 8.9
   },
   {
    "name": "Python",
-   "bytes": 2244158,
-   "percent": 7.3
+   "bytes": 2374372,
+   "percent": 7.6
   },
   {
    "name": "CSS",
-   "bytes": 719129,
-   "percent": 2.4
+   "bytes": 723663,
+   "percent": 2.3
   },
   {
    "name": "PLpgSQL",
    "bytes": 481567,
-   "percent": 1.6
+   "percent": 1.5
   },
   {
    "name": "MATLAB",
@@ -487,7 +484,7 @@
   },
   {
    "name": "Shell",
-   "bytes": 181570,
+   "bytes": 181818,
    "percent": 0.6
   },
   {
@@ -548,25 +545,36 @@
  ],
  "repos": [
   {
-   "name": "endyland-portfolio",
-   "description": "endyland.com: personal site with a live 3D antenna beam",
-   "language": "HTML",
-   "pushed_at": "2026-11-11",
-   "stars": 0,
-   "url": "https://github.com/abasheer-rion/endyland-portfolio",
-   "homepage": "https://endyland.com",
-   "page": "/web-design/endyland/",
-   "archived": false
-  },
-  {
    "name": "parity",
    "description": "Research project: can a currency strategy beat the S&P 500?",
    "language": "TypeScript",
-   "pushed_at": "2026-11-10",
+   "pushed_at": "2026-11-29",
    "stars": 0,
    "url": "https://github.com/abasheer-rion/parity",
    "homepage": null,
    "page": "/research/parity/",
+   "archived": false
+  },
+  {
+   "name": "opendiag",
+   "description": "Free, open-source alternative to paywalled car diagnostic and coding tools (BMW, Mercedes-Benz, Toyota/Lexus)",
+   "language": "TypeScript",
+   "pushed_at": "2026-11-24",
+   "stars": 0,
+   "url": "https://github.com/abasheer-rion/opendiag",
+   "homepage": null,
+   "page": null,
+   "archived": false
+  },
+  {
+   "name": "endyland-portfolio",
+   "description": "endyland.com: personal site with a live 3D antenna beam",
+   "language": "HTML",
+   "pushed_at": "2026-11-13",
+   "stars": 0,
+   "url": "https://github.com/abasheer-rion/endyland-portfolio",
+   "homepage": "https://endyland.com",
+   "page": "/web-design/endyland/",
    "archived": false
   },
   {

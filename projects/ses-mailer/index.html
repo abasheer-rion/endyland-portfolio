@@ -53,6 +53,7 @@
       <li><a href="/startup-work/">Startup work</a></li>
       <li><a href="/projects/" aria-current="true">Projects</a></li>
       <li><a href="/experience/">Experience</a></li>
+      <li><a href="/education/">Education</a></li>
       <li><a href="/code/">Code</a></li>
       </ul>
       <span class="bar-ind" aria-hidden="true"></span>
@@ -85,6 +86,16 @@
     </ul>
   </section>
 
+  <section class="proj-section" id="build" aria-labelledby="build-h">
+    <h2 id="build-h">How it is built</h2>
+    <figure class="figure"><div class="shot"><picture><source media="(max-width:640px)" srcset="img/build-m.svg" width="640" height="1220"><img src="img/build.svg" width="1200" height="560" alt="How the app is built. On the team's computer an Electron window talks to a local Express server on a free port from 3001. The server keeps the queue on disk, saved after each change, and keeps credentials encrypted with AES-256-GCM. It sends through Amazon SES at about 14 messages a second, through Gmail or Outlook signed in with OAuth, or through a mailbox over SMTP with an app password." loading="lazy" decoding="async"></picture></div><figcaption>Drawn for this site from the app&#8217;s code.</figcaption></figure>
+    <p>The window is an Electron app. When it opens, it starts a local Express server on the first free port from 3001, and the window talks only to that server. The server checks the CSV, keeps the queue and does the sending. The same pieces also run as two Docker containers, one for the screen and one for the server, with the data in a folder on the host.</p>
+    <h3>Three ways to send</h3>
+    <p>Amazon SES is the main path, with SMTP credentials or AWS access keys. In January 2026 two more were added: a Gmail or Outlook account signed in with OAuth, and a Gmail, Outlook or Yahoo mailbox over SMTP with an app password. For SES the app sends about 14 messages a second.</p>
+    <h3>Stored credentials</h3>
+    <p>SES settings, OAuth app settings and app passwords are encrypted on disk with AES-256-GCM. The key is derived from the machine with PBKDF2, and the files can be read only by the user who runs the app.</p>
+  </section>
+
   <section class="proj-section" id="send" aria-labelledby="send-h">
     <h2 id="send-h">A send, phase by phase</h2>
     <p>The compose form is on the left and Send Status is on the right. Send Status shows how many messages have gone out, how many failed, a progress bar and the state of each phase. The panel below runs a 2,500-recipient send at the app&#8217;s rate of about 14 messages a second, with made-up numbers.</p>
@@ -114,7 +125,8 @@
     <h2 id="changes-h">Changes after the first release</h2>
     <p>Pause and resume came first. Stop all and stop one phase were added later, each with a confirmation before it runs.</p>
     <p>Signing out left the old server running on its port, and the next launch could not connect. The fix ends that process on sign-out and offers a restart in the setup wizard if the server does not answer.</p>
-    <p>I wrote a test plan for those three changes (sign-out, stop controls and the wizard restart). Each has a short list of steps to repeat on the next build. The repository has 188 commits.</p>
+    <p>In September 2026 the app showed a Gmail account as connected while every send failed. The login had been revoked, but the old token was still on disk. Version 3.24.1 detects a revoked login and asks the person to reconnect. Version 3.24.2 covers the two send paths 3.24.1 missed, and tells a deleted OAuth app apart from a revoked login, because reconnecting cannot fix a deleted app. The Windows installer build in GitHub Actions was turned back on in the same release.</p>
+    <p>I wrote a test plan for the sign-out, stop controls and wizard restart changes. Each has a short list of steps to repeat on the next build. The repository has 188 commits.</p>
   </section>
 
   <section class="proj-section last" id="related" aria-labelledby="related-h">

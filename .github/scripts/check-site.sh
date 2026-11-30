@@ -97,7 +97,7 @@ fi
 # 1d. The glass top bar and plain footer are on every page; the old thumb index and folio are gone.
 # It is <header class="bar"> holding <nav class="bar-nav" aria-label="Sections"> with five links, plus a brand link home.
 tabs="web-design research startup-work projects experience"
-tabpages="index.html web-design/index.html research/index.html startup-work/index.html projects/index.html experience/index.html"
+tabpages="index.html web-design/index.html research/index.html startup-work/index.html projects/index.html experience/index.html education/index.html"
 # bar_block <file>: prints the header.bar markup.
 bar_block() { awk '/<header class="bar"/{p=1} p{print} /<\/header>/{if(p) exit}' "$1"; }
 # nav_block <file>: prints the <nav> inside it.
@@ -113,7 +113,9 @@ for page in $pages; do
   done
   n=$(echo "$nb" | grep -oE '<a ' | wc -l | tr -d ' ')
   echo "$nb" | grep -q 'href="/code/"' || err "$page top bar has no link to /code/"
-  [ "$n" = 6 ] || err "$page top bar nav has $n links, want 6"
+  # Six links, or seven where the page already carries Education (shared/nav.js adds it everywhere else).
+  if [ "$n" = 7 ]; then echo "$nb" | grep -q 'href="/education/"' || err "$page top bar has 7 links but none to /education/"
+  elif [ "$n" != 6 ]; then err "$page top bar nav has $n links, want 6 (or 7 with Education)"; fi
   echo "$block" | grep -qE '<a class="bar-brand" href="/"' || err "$page top bar has no brand link home"
   echo "$block" | grep -q 'class="bar-menu"' || err "$page top bar has no menu button"
   grep -q 'class="site-footer"' "$page" || err "$page has no footer (footer.site-footer)"
@@ -188,6 +190,18 @@ if [ -f code/index.html ]; then
     fi
   fi
   grep -q "<loc>https://endyland.com/code/</loc>" sitemap.xml || err "sitemap.xml does not list /code/"
+fi
+
+# 1d7. The Education tab: nav.js adds its link, the sitemap lists it, and it carries no private school records.
+if [ -f education/index.html ]; then
+  grep -q "'/education/'" shared/nav.js || err "shared/nav.js does not add the Education link to the top bar"
+  grep -q "<loc>https://endyland.com/education/</loc>" sitemap.xml || err "sitemap.xml does not list /education/"
+  for f in $(grep -rl --include='*.html' 'class="bar-nav"' . | grep -v '^./_'); do
+    grep -q '<li><a href="/education/"' "$f" || err "$f has a top bar without the Education link in its markup"
+  done
+  if grep -qiE '\bGPA\b|grade point|student id|date of birth|semester hours|credit hours' education/index.html; then
+    err "education/index.html mentions a GPA, grades, an ID, a birth date or credit hours"
+  fi
 fi
 
 # 1e. Every sitemap address is a real page.

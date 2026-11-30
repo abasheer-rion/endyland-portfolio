@@ -1,5 +1,5 @@
 /* Experience tab. Only this page loads this file. See docs/DESIGN.md.
-   A short leather band with a gold halftone (scene.js), a timeline of the three roles, then one entry per role on paper.
+   A short leather band with a gold halftone (scene.js), a timeline of the roles, then one entry per role on paper, each with a picture.
    Text sits on solid leather or paper. The halftone sits beside the title, never behind text.
    Colour pairs (WCAG AA): paper on leather about 12:1, cream on leather about 9:1, ink on paper about 14:1,
    brown #4A2E1A on paper about 9:1, rust #7E3A18 on paper about 6.5:1. Motion: transform, opacity and clip-path. */
@@ -45,6 +45,8 @@ html.js:not(.mo-off) .span-bar{transform:scaleX(0);transition:transform .7s var(
 html.js:not(.mo-off) .span-rows.in .span-bar{transform:none}
 html.js:not(.mo-off) .span-rows li:nth-child(2) .span-bar{transition-delay:.18s}
 html.js:not(.mo-off) .span-rows li:nth-child(3) .span-bar{transition-delay:.21s}
+html.js:not(.mo-off) .span-rows li:nth-child(4) .span-bar{transition-delay:.24s}
+html.js:not(.mo-off) .span-rows li:nth-child(5) .span-bar{transition-delay:.27s}
 
 /* ---------- Entries: dates in the left column, text in one reading column ---------- */
 .entries{width:var(--wrap);margin:0 auto;padding-top:clamp(24px,4vw,56px);padding-bottom:var(--section)}
@@ -58,6 +60,9 @@ html.js:not(.mo-off) .span-rows li:nth-child(3) .span-bar{transition-delay:.21s}
 .entry h2{margin:0 0 10px;font:400 var(--fs-h2)/1.05 var(--bk-serif);letter-spacing:-.02em;text-wrap:balance}
 .entry-role{margin:0 0 1em;font-size:var(--fs-lead);line-height:1.35;font-family:var(--bk-serif);font-style:italic;color:var(--bk-ink)}
 .entry-text p{margin:0 0 1.1em;max-width:var(--measure)}
+/* Picture under the role line: a screenshot or a drawing, on a paper plate with a hairline edge. */
+.entry-fig{margin:0 0 1.4em;max-width:var(--measure)}
+.entry-fig img{display:block;width:100%;height:auto;border:1px solid rgba(23,16,10,.34);background:var(--bk-vellum)}
 .sub-links{list-style:none;margin:0 0 1.4em;padding:0;display:grid;gap:0;max-width:var(--measure)}
 .sub-links a{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:500}
 .sub-links a::before{content:"";width:10px;height:10px;border:2px solid #9C4A22;border-radius:50%;flex:none;transition:background-color .15s var(--bk-out)}

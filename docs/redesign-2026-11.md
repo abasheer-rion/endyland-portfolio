@@ -1,6 +1,6 @@
 # Redesign, November 2026
 
-> **Current as of:** 2026-11-13 · **Code:** whole `portfolio/` repo. The 2026-11-11 pass is committed and deployed by hand. The 2026-11-13 pass is built and checked, not committed or deployed.
+> **Current as of:** 2026-11-30 · **Code:** whole `portfolio/` repo. The 2026-11-11 and 2026-11-13 passes are committed (202fc92, 59d658b, b3707ec) and live. The 2026-11-30 pass is built and checked, not committed or deployed.
 > Living doc. Rules for pages stay in `DESIGN.md`; this file records what the November pass changed
 > and what is still open. Change history for the box is in `../../CHANGELOG.md`. All docs: `README.md` in this folder.
 
@@ -8,7 +8,8 @@
 
 - `portfolio/` is its own git repo (the parent `endyland-infra` ignores it). Branch
   `portfolio/safe-home-argus-ended-refresh`. The 2026-11-11 work is commit 202fc92 and was deployed by hand.
-- The 2026-11-13 pass sits on top as uncommitted changes. Owner rule stands: ship to endyland.com only when told.
+- The 2026-11-13 pass is commits 59d658b and b3707ec and is live. The 2026-11-30 pass sits on top as uncommitted
+  changes. Owner rule stands: ship to endyland.com only when told.
 
 ## What changed
 
@@ -37,7 +38,48 @@
   bugs were fixed on 2026-11-11: it exited silently on the home page, and a shared-file check was skipped by a glob
   setting. It now prints "Site checks passed."
 
-## Pass of 2026-11-13 (built, not committed or deployed)
+## Pass of 2026-11-30 (built, not committed or deployed)
+
+Owner asked for deeper project pages with pictures, Argus and RION under Experience, an Education tab, and fresh
+GitHub numbers. Agent notes are in the session scratchpad, not in the repo.
+
+- **Projects.** New drawn diagrams: the hosting map (endyland-infra), the request path (Claude for GoHighLevel) and
+  "How it is built" (bulk email app). Sensor node hero is a render of the shared 3D model. Bench rig and FPGA show their
+  existing drawings. New card thumbs where missing. Text added from the repos: uptime and the Oct 23 outage, the
+  server and backups, the 48-tool route and its key check, the three sending paths and encrypted credentials.
+  Safe Home unchanged. OpenDiag left out (unfinished).
+- **Experience.** New role pages `experience/argus/` (lead engineer, 2025 to 2026, left after handing off, company
+  continues) and `experience/rion/` (automation engineer, Sep 2025 to Jun 2026). Figures come from the existing
+  startup-work pages and the resume. Every entry now has a picture. Argus resume numbers that conflict with measured
+  facts stay off.
+- **Education tab** (`/education/`). UT Dallas BSEE (expected May 2028) and the resume's courses with syllabus lines.
+  Dallas College and Collin College courses from the transcripts. No grades, GPA, IDs or credit hours. In every top bar,
+  the sitemap (now 44 pages), the social images and `check-site.sh`.
+- **GitHub refresh fix.** The daily job had been green but doing nothing since 2026-11-13: without the `GH_STATS_TOKEN`
+  secret it refused to overwrite the owner-token numbers and exited quietly. It now fails loudly instead, and pulls
+  before pushing. `data/github.json` refreshed by hand on 2026-11-30. See `code-page.md`.
+- **Fixes found while checking.** RION logo invisible on paper, duplicate RION and Argus images, two stretched
+  screenshots, Calculus II term and school, RIDE course code, one overstated Cloudflare line.
+- Unused images moved to `../_to_delete/pass6/`, not deleted.
+
+### Verified (2026-11-30)
+
+- 21 pages at 390 and 1440 wide (top bar also at 768 and 1024) with the production CSP: no sideways scroll, no broken
+  images, no CSP errors. 254 internal links and assets return 200.
+- Every new fact checked against its source. Privacy grep of the whole site is clean.
+- `check-site.sh` passes.
+
+### Still open (2026-11-30)
+
+- Not committed, pushed or deployed.
+- The daily GitHub job will now fail every day until `GH_STATS_TOKEN` is added (or the schedule is turned off).
+- Owner to confirm: Calculus II (Dallas College Summer 2025, also on the UT Dallas transcript for Fall 2025); adding
+  more UT Dallas courses from the transcript; keeping New Door named on two project pages.
+- HSTS: the weekly job checks for it but endyland.com sends no HSTS header.
+- Home "Experience" chapter still lists only Verizon, property manager and food bank.
+- Sensor node page shows the same board twice (render and live model).
+
+## Pass of 2026-11-13 (committed as 59d658b, live)
 
 Notes from the agents that did the work are in the session scratchpad, not in the repo. What changed:
 
@@ -84,9 +126,9 @@ Notes from the agents that did the work are in the session scratchpad, not in th
 - Page JavaScript time in the home hero: median 2.0 ms per frame.
 - `check-site.sh` passes.
 
-## Still open
+## Still open (2026-11-13)
 
-- Not committed, pushed or deployed.
+- Since committed and deployed. Items below that the 2026-11-30 pass did not close are still open.
 - Facts only the owner can confirm: the list in `../../CHANGELOG.md` (2026-11-13) and the full list in the fact check.
 - The daily GitHub refresh has not run on GitHub. It needs a repo secret `GH_STATS_TOKEN` to keep counting private work.
   Without it the job changes nothing and the numbers stay as fetched on 2026-11-12. See `code-page.md`.

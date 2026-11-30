@@ -1,4 +1,4 @@
-# endyland.com redesign: five tabs and a page per project
+# endyland.com redesign: six tabs and a page per project
 
 The owner asked (2026-10-22): separate the site into web design, research, startup work and
 individual projects, and later added a fifth tab, Experience, plus a page for every project. Clicking a branded project
@@ -20,6 +20,7 @@ Legal pages: `/privacy/` and `/terms/` are written, linked from every footer and
 | `/startup-work/` | `startup-work/` | Tab 03 |
 | `/projects/` | `projects/` | Tab 04, individual projects |
 | `/experience/` | `experience/` | Tab 05, jobs and roles |
+| `/education/` | `education/` | Tab 06, degree and courses. One page, no sub-pages, no JS. |
 | `/<tab>/<slug>/` | `<tab>/<slug>/` | One page per project. The full list is `docs/projects.json`. |
 | `/code/` | `code/`, `data/github.json` | GitHub activity: the year as a dot plate, totals, languages, public repos. Linked from home, not a tab. See `code-page.md`. |
 | `/privacy/`, `/terms/` | `privacy/`, `terms/` | Legal pages, linked from every footer |
@@ -82,7 +83,17 @@ Owner rules:
   No Verizon logo (no permission).
 - Property manager, ZAYKS at Parker (`property-manager`).
 - Food bank coordinator, IAA and IACC (`food-bank`).
-- Education and memberships are a small sheet on the tab page.
+- Argus (`argus`), lead engineer, 2025 to 2026. Left in 2026 after handing off his work; the company continues.
+  Never "cofounder". Links to the Argus pages under Startup work.
+- RION Solutions (`rion`), automation engineer, Sep 2025 to Jun 2026. Links to the RION pages under Startup work.
+- Every entry on the tab shows a picture: screenshots for Argus and RION, the drawn figure for the others.
+
+### Education (`/education/`)
+- UT Dallas BS in Electrical Engineering, expected May 2028, and the courses named on the resume, with a line each from
+  the syllabus. Math and general courses at Dallas College and Collin College, from the transcripts.
+- Courses link to the matching project or research page where one exists.
+- Never on the page: grades, GPA, credit hours, student or transcript IDs, date of birth. `check-site.sh` checks this.
+- Courses not on the resume stay off until the owner confirms them.
 
 Left out on purpose: private projects, forks and anything unfinished.
 
@@ -97,7 +108,7 @@ professional, not a first-shot AI template. The shared chrome is the same on eve
 
 - **Top bar: dynamic glass.** `<header class="bar" data-tone="dark">` holds a floating, rounded, translucent pill
   centred at the top (brand link `endyland`, then `<nav class="bar-nav" id="bar-nav" aria-label="Sections">` with Web
-  design, Research, Startup work, Projects, Experience, then a menu button and a progress line). Glass is
+  design, Research, Startup work, Projects, Experience, Education, Code, then a menu button and a progress line). Glass is
   `backdrop-filter: blur saturate` over a 74% tint with a thin brass hairline and a soft inner highlight. Behaviour
   (`shared/nav.js`, all optional polish): it condenses after the first scroll (scale .94, a second blurrier glass layer
   fades in); it slides up out of sight when scrolling down and returns on scroll up (translateY, 250ms ease-out in,
