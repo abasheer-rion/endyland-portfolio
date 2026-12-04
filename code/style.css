@@ -85,3 +85,4 @@ body.tab-code{background:var(--bk-leather);color:var(--bk-paper);font-family:var
 .repo-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--bk-foil);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;transition:transform .15s ease-out}
 .repo-links a:hover{color:var(--bk-paper)}
 .repo-links a:active{transform:scale(.97)}
+.intro .all-commits{max-width:var(--measure);margin:1.2em 0 0;font-size:1.15rem;color:var(--bk-cream)}
