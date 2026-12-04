@@ -11,3 +11,15 @@
 /contact     /#contact                                   301
 /index.html  /                                           301
 # Old one-page anchors like /#argus are sent on by /shared/legacy-hash.js (hashes never reach the server).
+
+# Removed photos: Pages can keep serving old files, so send these addresses home.
+/home/img/photos/studio.webp / 302
+/home/img/photos/arduino-top.webp / 302
+/home/img/photos/arduino-leds.webp / 302
+/home/img/photos/mascot.webp / 302
+/home/img/photos/console-inside.webp / 302
+/home/img/photos/river.webp / 302
+/home/img/photos/brick.webp / 302
+/home/img/photos/console-bench.webp / 302
+/home/img/photos/rooftop.webp / 302
+/home/img/photos/museum.webp / 302
