@@ -205,6 +205,9 @@
     "theme_brief_path": "docs/themes/argus.md",
     "thumb": "/startup-work/argus/img/thumb.webp",
     "images": [
+      "/startup-work/argus/img/cofounders.webp",
+      "/startup-work/argus/img/demo-day.webp",
+      "/startup-work/argus/img/store-visit.webp",
       "/startup-work/argus/img/hero.webp",
       "/startup-work/argus/img/hero-720.webp",
       "/startup-work/argus/img/logo.webp",
@@ -223,6 +226,10 @@
     "theme_brief_path": "docs/themes/argus.md",
     "thumb": "/startup-work/argus-dashboard/img/thumb.webp",
     "images": [
+      "/startup-work/argus-dashboard/img/invoices.webp",
+      "/startup-work/argus-dashboard/img/portal-home.webp",
+      "/startup-work/argus-dashboard/img/portal-incidents.webp",
+      "/startup-work/argus-dashboard/img/portal-metrics.webp",
       "/startup-work/argus-dashboard/img/dashboard.webp",
       "/startup-work/argus-dashboard/img/setup.webp",
       "/startup-work/argus-dashboard/img/thumb.webp",
@@ -571,6 +578,24 @@
     "thumb": "/experience/food-bank/img/figure.svg",
     "images": [
       "/experience/food-bank/img/figure.svg"
+    ]
+  },
+  {
+    "slug": "rehabflow",
+    "tab": "projects",
+    "url": "/projects/rehabflow/",
+    "title": "RehabFlow",
+    "parent": null,
+    "branded": false,
+    "theme": "tab-projects",
+    "theme_brief_path": "docs/themes/tab-projects.md",
+    "thumb": "/projects/rehabflow/img/thumb.webp",
+    "images": [
+      "/projects/rehabflow/img/ceremony.webp",
+      "/projects/rehabflow/img/glove.webp",
+      "/projects/rehabflow/img/team.webp",
+      "/projects/rehabflow/img/thumb.webp",
+      "/projects/rehabflow/img/worn.webp"
     ]
   }
 ]

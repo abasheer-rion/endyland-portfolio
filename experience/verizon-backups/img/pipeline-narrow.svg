@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 534" width="400" height="534" role="img">
+<title>Diagram of the backup pipeline piloted in the lab: each high-availability pair of session border controllers sends its configuration once a day over SFTP to a backup server. A Python script run nightly by cron keeps the three newest backups per pair and writes a daily health log.</title>
+<defs>
+<pattern id="st" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#D9AE4A"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D9AE4A"/></marker>
+<style>text{font-family:-apple-system,'Segoe UI',system-ui,'Helvetica Neue',Arial,sans-serif;fill:#EFE3C8;font-size:17px}.h{font-family:'Iowan Old Style','Palatino Linotype',Georgia,serif;font-size:21px;fill:#D9AE4A}.box{fill:#35221A;stroke:#B8872E;stroke-width:1.5}.ln{stroke:#D9AE4A;stroke-width:2;fill:none}</style>
+</defs>
+<rect width="400" height="534" fill="#26180F"/>
+<rect y="512" width="400" height="22" fill="url(#st)" opacity=".35"/>
+<text x="20" y="38" text-anchor="start" class="h">The pipeline, piloted in the lab</text><rect class="box" x="20" y="58" width="360" height="76" rx="2"/><text class="h" x="34" y="88">HA pair</text><text x="34" y="116">Active and standby controller</text><path class="ln" d="M200 136V158" marker-end="url(#ar)"/><rect class="box" x="20" y="160" width="360" height="100" rx="2"/><text class="h" x="34" y="190">Backup server</text><text x="34" y="218">Daily export over SFTP</text><text x="34" y="242">One folder per pair</text><path class="ln" d="M200 262V284" marker-end="url(#ar)"/><rect class="box" x="20" y="286" width="360" height="100" rx="2"/><text class="h" x="34" y="316">Nightly cron</text><text x="34" y="344">Python keeps the 3 newest</text><text x="34" y="368">Never fewer than 3</text><path class="ln" d="M200 388V410" marker-end="url(#ar)"/><rect class="box" x="20" y="412" width="360" height="76" rx="2"/><text class="h" x="34" y="442">Health log</text><text x="34" y="470">Flags empty or stale folders</text>
+</svg>

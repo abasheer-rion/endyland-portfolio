@@ -70,7 +70,7 @@
     <img class="proj-logo" src="/startup-work/argus/img/logo.webp" width="404" height="112" alt="Argus logo" decoding="async">
     <h1>Argus Dashboard</h1>
     <p class="proj-summary">The Argus store portal. Sales, transactions, staff on shift, stock, alerts and cameras on one screen, on top of one API.</p>
-    <p class="proj-facts">Developer, about 70% of the commits, from December 2025 until I left in 2026. JavaScript, Node and Express, Postgres, Clerk, Stripe and Cloudflare Pages.</p>
+    <p class="proj-facts">Co-Founder and Lead Engineer. About 70% of the commits to the portal, from December 2025 until I stepped away in October 2026. JavaScript, Node and Express, Postgres, Clerk, Stripe and Cloudflare Pages.</p>
     <ul class="proj-links"><li><a href="https://dashboard.useargus.co" rel="noopener">Store portal</a></li></ul>
     </div>
     <figure class="proj-hero-media a-fig dark"><img src="img/dashboard.webp" width="990" height="680" alt="The Argus dashboard demo: Good morning, Maria, with sales today, transactions, alerts, sales by hour, who is on shift and low stock." fetchpriority="high" decoding="async"><figcaption>The dashboard demo on useargus.co, with sample data.</figcaption></figure>
@@ -83,6 +83,21 @@
       <p>The demo screen shows sales today and by hour, transactions, who is on shift, what is running low and alerts with a dollar amount next to each. Later work added camera monitoring, links to the register (POS) and to QuickBooks, invoice emails, faster pages and alerts. The payments side of NEXUS is on the <a href="/startup-work/nexus-command-center/">NEXUS Command Center</a> page.</p>
     </div>
     <figure class="a-fig dark narrow" data-reveal="rise"><img src="img/setup.webp" width="368" height="424" alt="The setup step of the dashboard: Your cameras are live, with six camera tiles marked live." loading="lazy" decoding="async"></figure>
+  </section>
+  <section class="proj-section" aria-labelledby="screens-h">
+    <h2 id="screens-h">The portal</h2>
+    <ul class="gallery shots-stack"><li><figure><a class="lb" href="img/portal-home.webp" data-w="1400" data-h="549"><img src="img/portal-home.webp" width="1400" height="549" alt="The portal home screen in its demo workspace: traffic, sales and revenue cards with 30-day lines." loading="lazy" decoding="async"></a><figcaption>Home, in the demo workspace with sample data.</figcaption></figure></li><li><figure><a class="lb" href="img/portal-metrics.webp" data-w="1400" data-h="713"><img src="img/portal-metrics.webp" width="1400" height="713" alt="Eight measures that combine camera, register, stock and staff data, such as revenue integrity and shelf velocity, with sample values." loading="lazy" decoding="async"></a><figcaption>Measures that combine camera, register, stock and staff data. Sample data.</figcaption></figure></li><li><figure><a class="lb" href="img/portal-incidents.webp" data-w="1400" data-h="1537"><img src="img/portal-incidents.webp" width="1400" height="1537" alt="The incidents list with filters for new, reviewing, confirmed and false positive, and rows scored from camera events." loading="lazy" decoding="async"></a><figcaption>The incident queue a person reviews. Sample data.</figcaption></figure></li></ul>
+  </section>
+  <section class="proj-section" aria-labelledby="paper-h">
+    <h2 id="paper-h">The paper behind it</h2>
+    <div class="split-photo">
+      <div class="prose">
+        <p>A store&#8217;s numbers arrive on paper as much as on screens: vendor invoices, register tapes and daily lottery sheets. Entering them is manual work, and stock counts depend on it. Invoice emails and scanned invoices feed the portal&#8217;s inventory side.</p>
+        <p>In August 2026 we spent 13 hours in a client store connecting Argus to its new systems, scanning paper invoices and pushing fixes as we went.</p>
+        <p>The portal&#8217;s front ends are plain JavaScript built with Vite. A demo account fills the home screen with sample data in the browser, and real stores never receive it.</p>
+      </div>
+      <figure class="a-fig"><img src="img/invoices.webp" width="600" height="810" alt="A stack of store paperwork on a wooden table: daily lottery reports and register receipts, one marked June 2026." loading="lazy" decoding="async"></figure>
+    </div>
   </section>
   <section class="proj-section" aria-labelledby="architecture-h">
     <h2 id="architecture-h">Architecture</h2>
@@ -102,6 +117,7 @@
       <li><a href="https://github.com/abasheer-rion" rel="me noopener">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/ayanbasheer" rel="me noopener">LinkedIn</a></li>
       <li><a href="/code/">Code</a></li>
+      <li><a href="/news/">News</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li><a href="/privacy/">Privacy</a></li>
       <li><a href="/terms/">Terms</a></li>

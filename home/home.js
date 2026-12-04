@@ -1,6 +1,7 @@
 // Home page behaviour. Everything here is polish: with no script the page is a plain, readable long scroll.
 // Scroll reveals come from /shared/motion.js (data-reveal attributes). The 3D mark is mounted by /shared/models/auto.js.
 import { mountScene } from '../shared/scene-loader.js';
+import { latestHTML, signature } from '../news/render.js';
 
 // Hero: letters get an index for the CSS stagger.
 let i = 0;
@@ -43,5 +44,18 @@ async function codeStrip() {
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 120); });
 }
 codeStrip();
+
+// Latest strip. The three rows are in the HTML; redraw only if /data/news.json is newer than them.
+const latest = document.getElementById('latest-list');
+if (latest) {
+  fetch('/data/news.json', { credentials: 'omit' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    .then((data) => {
+      if (signature(data.items) === latest.dataset.sig) return;
+      latest.innerHTML = latestHTML(data.items);
+      latest.dataset.sig = signature(data.items);
+    })
+    .catch(() => {});
+}
 
 mountScene({ canvas: document.getElementById('scene'), webgl: false, load: () => import('./scene.js') });

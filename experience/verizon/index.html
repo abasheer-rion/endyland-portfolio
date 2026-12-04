@@ -67,19 +67,53 @@
     <div class="proj-intro">
     <h1>Verizon</h1>
     <p class="proj-summary">Network engineer intern, software and automation, in Richardson, TX. Summers of 2025 and 2026.</p>
-    <p class="proj-facts">Python, Bash, SSH and REST APIs.</p>
+    <p class="proj-facts">Python, Bash, JavaScript, Google Apps Script, SSH, SFTP, REST APIs and GitHub Actions.</p>
     </div>
-    <figure class="proj-hero-media hero-fig"><img src="img/figure.svg" width="800" height="450" alt="Verizon work in three numbers: $70M a year in revenue on a tool I built, 200+ voice devices backed up, $480K a year saved off VMware." fetchpriority="high" decoding="async"></figure>
+    <figure class="proj-hero-media hero-fig lead-plate"><img src="img/figure.svg" width="800" height="450" alt="Verizon work in three numbers: $70M a year in revenue on a tool I built, 200+ voice devices found with no backup retention, an estimated $480K a year saved off VMware." fetchpriority="high" decoding="async"></figure>
+    <!-- photo: Verizon intern event -->
   </header>
+
+  <section class="proj-section" aria-labelledby="ctx-h">
+    <h2 id="ctx-h">The team and the work</h2>
+    <p>Verizon is a US telecom carrier. I interned in its network engineering organisation in Richardson, Texas, on the Planning and Maintenance Engineering side, with voice network planning. The voice network exchanges calls with other carriers through carrier trunks and session border controllers, and the team plans and maintains that equipment and the records that describe it.</p>
+    <p>My job was to write software and automation for that work, and to analyse the processes around it. I was the only developer on the trunk tool, the device backups and the budget scripts. The VMware move was a team effort with 15+ engineers and outside vendors.</p>
+  </section>
+
+  <figure class="figure wall-photo"><img src="img/wall.webp" width="270" height="360" alt="Ayan giving two thumbs up in front of the Verizon logo wall." loading="lazy" decoding="async"></figure>
 
   <section class="proj-section" aria-labelledby="work-h">
     <h2 id="work-h">Projects</h2>
     <ul class="work-list" data-reveal-group>
       <li><a class="work-row" href="/experience/verizon-trunk-tool/"><h3>Carrier Trunk Provisioning Tool</h3><div><p>The record system and API for carrier trunk provisioning, behind a revenue line of $70M a year. I was the only developer, and every release runs 300+ automated tests.</p><span class="row-go">Read the project</span></div></a></li>
-      <li><a class="work-row" href="/experience/verizon-backups/"><h3>Voice network device backups</h3><div><p>More than 200 live voice-network devices were set to keep no backups. I wrote the automation to fix that, tested it for 3+ days, stopped a rollout that a firmware dependency made unsupported, and handed the work to operations.</p><span class="row-go">Read the project</span></div></a></li>
-      <li><a class="work-row" href="/experience/verizon-cloud-move/"><h3>Moving apps off VMware</h3><div><p>I led the move of applications from VMware to Verizon&#8217;s internal cloud. It saves $480K a year, and the migration framework I built is projected to save $2M+ more.</p><span class="row-go">Read the project</span></div></a></li>
+      <li><a class="work-row" href="/experience/verizon-backups/"><h3>Voice network device backups</h3><div><p>More than 200 production voice-network devices had no backup retention. I wrote the automation, tested it in the lab for 3+ days, stopped a rollout that a firmware dependency made unsupported, and handed the work to operations.</p><span class="row-go">Read the project</span></div></a></li>
+      <li><a class="work-row" href="/experience/verizon-cloud-move/"><h3>Moving apps off VMware</h3><div><p>I led the first phase of moving applications from VMware to Verizon&#8217;s internal cloud, an estimated $480K a year in operating savings.</p><span class="row-go">Read the project</span></div></a></li>
     </ul>
-    <p class="after-list" data-reveal="rise">I also wrote scripts for micro-node maintenance windows that removed about 90% of the manual actions during firmware updates.</p>
+  </section>
+
+  <section class="proj-section" aria-labelledby="other-h">
+    <h2 id="other-h">Other work</h2>
+    <h3>Maintenance windows</h3>
+    <p>I wrote Python scripts for micro-node maintenance windows. They removed about 90% of the manual actions during firmware updates and reduced scheduled downtime and manual errors.</p>
+    <h3>Budget reporting</h3>
+    <p>I wrote Python and Google Apps Script that merged three years of separately kept budget trackers into one workbook that recalculates its own totals, and rebuilt a general ledger pivot dashboard as a script that can be rerun.</p>
+    <h3>Process improvement</h3>
+    <p>I joined a cross-team group studying a slow dispute-handling workflow. I interviewed and shadowed the people doing it, traced where cases stalled, and wrote an options memo with a risk register for a leadership review.</p>
+  </section>
+
+  <section class="proj-section" aria-labelledby="how-h">
+    <h2 id="how-h">How I worked</h2>
+    <ul class="did-list">
+      <li>Wrote the requirements first: a requirements specification for the trunk tool and a method of procedure for the device backups.</li>
+      <li>Put changes through automated tests before they shipped.</li>
+      <li>Used an AI coding assistant, with a written permission policy for what it could run and a single test-gated command for deploys.</li>
+      <li>Wrote runbooks and handoff packages so other people could run the work.</li>
+    </ul>
+  </section>
+
+  <section class="proj-section" aria-labelledby="rec-h">
+    <h2 id="rec-h">Recognition</h2>
+    <p>Adam Koeppe, Verizon's Senior Vice President and Chief Network Officer, named me in a post about the 2025 summer interns on the Planning and Maintenance Engineering team.</p>
+    <p>At the Verizon Intern Marquee Event in 2025 I met Hans Vestberg, then Verizon's CEO.</p>
   </section>
 
   <p class="proj-back"><a class="back-link" href="/experience/">Back to Experience</a></p>
@@ -92,6 +126,7 @@
       <li><a href="https://github.com/abasheer-rion" rel="me noopener">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/ayanbasheer" rel="me noopener">LinkedIn</a></li>
       <li><a href="/code/">Code</a></li>
+      <li><a href="/news/">News</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li><a href="/privacy/">Privacy</a></li>
       <li><a href="/terms/">Terms</a></li>

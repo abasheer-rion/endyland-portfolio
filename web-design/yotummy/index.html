@@ -82,6 +82,14 @@
 <p>The marketplace already had sellers and shoppers when I took over its code. The web apps are Angular 12 on a PHP 7.4 and MySQL backend, with Stripe for payments. The phone app is Angular 18 with Ionic and Capacitor, so one codebase goes to both app stores. The front ends are hosted on Vercel and the backend on Hostinger.</p>
     </div>
   </section>
+  <section class="proj-section cs-sec" id="built" aria-labelledby="built-h">
+    <h2 id="built-h" data-reveal="rise">How it fits together</h2>
+    <div class="cs-body" data-reveal-group>
+<p>The web apps and the phone app run on different Angular versions, so they share one API client written in plain TypeScript. Its list of routes is generated from the PHP server, which keeps the two from drifting apart.</p>
+<p>The seller map loads Google Maps only on the pages that show it, groups nearby sellers into numbered bubbles and filters in the browser. Chat between buyers and sellers is polled, because the PHP host cannot hold open connections.</p>
+<p>A merge to the main branch runs the checks, then ships only the parts that changed. Database migrations run before the code that needs them, and a failed one stops the release.</p>
+    </div>
+  </section>
   <section class="proj-section cs-sec" id="did" aria-labelledby="did-h">
     <h2 id="did-h" data-reveal="rise">What I did</h2>
     <div class="cs-body" data-reveal-group>
@@ -110,6 +118,7 @@
       <li><a href="https://github.com/abasheer-rion" rel="me noopener">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/ayanbasheer" rel="me noopener">LinkedIn</a></li>
       <li><a href="/code/">Code</a></li>
+      <li><a href="/news/">News</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li><a href="/privacy/">Privacy</a></li>
       <li><a href="/terms/">Terms</a></li>

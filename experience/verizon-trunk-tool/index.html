@@ -67,21 +67,54 @@
     <div class="proj-intro">
     <h1>Carrier Trunk Provisioning Tool</h1>
     <p class="proj-summary">The record system and API for carrier trunk provisioning, behind a revenue line of $70M a year.</p>
-    <p class="proj-facts">Only developer, Verizon internship, 2025 and 2026. Python, REST APIs and CI/CD.</p>
+    <p class="proj-facts">Only developer, Verizon internship, 2025 and 2026. Google Apps Script, JavaScript, HTML and CSS, Google Sheets, Node.js and GitHub Actions.</p>
     </div>
+    <figure class="proj-hero-media hero-fig lead-plate"><picture><source media="(max-width:640px)" srcset="img/system-narrow.svg" width="400" height="796"><img src="img/figure.svg" width="800" height="470" alt="Diagram: web forms feed a server-side check, which writes to a 13-table store on Google Sheets. Changes produce an HTML change report and a REST API serves other systems. Releases pass unit tests, structural checks, deploy and a smoke check." fetchpriority="high" decoding="async"></picture><figcaption>How the tool is put together.</figcaption></figure>
   </header>
 
-  <section class="proj-section" aria-labelledby="what-h" data-reveal-group>
-    <h2 id="what-h">What it does</h2>
-    <p>A carrier trunk is a connection that carries voice traffic between a carrier&#8217;s network and another network. A revenue line worth $70M a year depends on those trunks being provisioned correctly.</p>
-    <p>The tool keeps one record for every trunk and has a REST API, so other systems can read and change those records. I wrote it in Python as the only developer.</p>
-    <figure class="figure"><ol class="flow" data-reveal-group><li>Carrier trunks</li><li>Record system</li><li>REST API</li><li>Other tools</li></ol></figure>
-  </section>
-  <section class="proj-section" aria-labelledby="rel-h" data-reveal-group>
-    <h2 id="rel-h">Releases</h2>
-    <p>Releases go through a CI/CD pipeline that runs 300+ automated tests before anything ships. Deploys have no manual steps.</p>
+  <section class="proj-section" aria-labelledby="what-h">
+    <h2 id="what-h">The problem</h2>
+    <p>A carrier trunk is a connection that carries voice traffic between a carrier&#8217;s network and another network. Each one needs provisioning data, including the IPSec tunnel settings that secure it, entered into an older system of record. A revenue line worth $70M a year depends on those trunks being provisioned correctly.</p>
+    <p>Before the tool, that data went in through a free-text workaround. Nothing checked an address or a duplicate before it reached the downstream system.</p>
   </section>
 
+  <section class="proj-section" aria-labelledby="built-h">
+    <h2 id="built-h">What I built</h2>
+    <p>A web application on Google Apps Script with a plain JavaScript, HTML and CSS front end and no framework. The data lives in a 13-table relational model on Google Sheets. I wrote all of it, about 28,500 lines.</p>
+    <ul class="did-list">
+      <li>Structured forms replace the free-text entry. The main provisioning form has 40+ fields.</li>
+      <li>Two layers of checks: fields are validated as they are typed, and a server-side gate checks across tables before anything is submitted. It blocks invalid IP addresses, duplicate keys and missing required fields.</li>
+      <li>Every change produces an HTML change report.</li>
+      <li>A role-based admin panel manages users and permissions. Passwords are salted and hashed, sessions expire, and repeated failed logins lock the account.</li>
+      <li>Pre-shared keys are never stored in the main data store and are shown masked, for a short time only.</li>
+      <li>A REST API with 30+ documented endpoints lets other systems read and change the records.</li>
+    </ul>
+    <p>I also fixed a race between a write and the read that followed it, and added a regression test so it cannot come back.</p>
+  </section>
+
+  <section class="proj-section" aria-labelledby="rel-h">
+    <h2 id="rel-h">Tests and releases</h2>
+    <p>Releases go through a GitHub Actions pipeline: unit tests, then structural checks, then the deploy, then a smoke check on the live app. If any stage fails, nothing ships. I wrote the test framework myself in Node.js with no outside test library.</p>
+    <p>The suite grew from 343 tests to 394 over the project. The structural checks catch failures that general JavaScript tools miss on Apps Script, across 20 categories and 111 checks. Each deploy bumps the version and stamps the build with its commit, so the running app shows which commit it came from. There are no manual deploy steps.</p>
+    <p>I found that the deploy wrapper reported success even when the deploy failed, and rewrote it to pass the real exit code through.</p>
+  </section>
+
+  <section class="proj-section" aria-labelledby="doc-h">
+    <h2 id="doc-h">Documents and handoff</h2>
+    <p>I wrote a versioned software requirements specification, an architecture document for a proposed two-way REST integration with the older system of record, a demo runbook with synthetic test data, and a handoff package covering setup, access, features, known issues and next actions.</p>
+    <p>Speed work came late in the project: the page now loads its configuration and tables in one call instead of several, caches reads and loads secondary sections only when needed.</p>
+  </section>
+
+  <section class="proj-section" aria-labelledby="num-h">
+    <h2 id="num-h">In numbers</h2>
+    <ul class="did-list">
+      <li>$70M a year in revenue depends on the records the tool keeps.</li>
+      <li>394 automated tests gate every deploy.</li>
+      <li>216 commits in about four weeks of active development.</li>
+    </ul>
+  </section>
+
+  <!-- photo: Verizon intern team -->
   <p class="proj-back"><a class="back-link" href="/experience/verizon/">Back to Verizon</a></p>
 </main>
 
@@ -92,6 +125,7 @@
       <li><a href="https://github.com/abasheer-rion" rel="me noopener">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/ayanbasheer" rel="me noopener">LinkedIn</a></li>
       <li><a href="/code/">Code</a></li>
+      <li><a href="/news/">News</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li><a href="/privacy/">Privacy</a></li>
       <li><a href="/terms/">Terms</a></li>

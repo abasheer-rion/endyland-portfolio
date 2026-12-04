@@ -1,6 +1,6 @@
 # Redesign, November 2026
 
-> **Current as of:** 2026-11-30 · **Code:** whole `portfolio/` repo. The 2026-11-11 and 2026-11-13 passes are committed (202fc92, 59d658b, b3707ec) and live. The 2026-11-30 pass is built and checked, not committed or deployed.
+> **Current as of:** 2026-12-03 · **Code:** whole `portfolio/` repo. Passes up to the first 2026-11-30 one are committed (202fc92, 59d658b, b3707ec, 4863b5e). Pass 7 is built and checked, not committed or deployed.
 > Living doc. Rules for pages stay in `DESIGN.md`; this file records what the November pass changed
 > and what is still open. Change history for the box is in `../../CHANGELOG.md`. All docs: `README.md` in this folder.
 
@@ -8,8 +8,9 @@
 
 - `portfolio/` is its own git repo (the parent `endyland-infra` ignores it). Branch
   `portfolio/safe-home-argus-ended-refresh`. The 2026-11-11 work is commit 202fc92 and was deployed by hand.
-- The 2026-11-13 pass is commits 59d658b and b3707ec and is live. The 2026-11-30 pass sits on top as uncommitted
-  changes. Owner rule stands: ship to endyland.com only when told.
+- The 2026-11-13 pass is commits 59d658b and b3707ec. The first 2026-11-30 pass is commit 4863b5e, and its Education
+  tab answers on endyland.com (checked 2026-12-03). Pass 7 sits on top as uncommitted changes. Owner rule stands: ship
+  to endyland.com only when told.
 
 ## What changed
 
@@ -38,7 +39,43 @@
   bugs were fixed on 2026-11-11: it exited silently on the home page, and a shared-file check was skipped by a glob
   setting. It now prints "Site checks passed."
 
-## Pass of 2026-11-30 (built, not committed or deployed)
+## Pass 7, dated 2026-11-30, finished 2026-12-03 (built, not committed or deployed)
+
+LinkedIn posts read on 2026-11-30 are the source for this pass, with the repos and resumes.
+
+- **News.** New `/news/` page with 10 items from Ayan's posts and a "Latest" strip on home. Linked from every footer and
+  the phone menu. Update steps: `news.md`. The script `../scripts/add-news.mjs` is outside this repo.
+- **RehabFlow.** New page `projects/rehabflow/`.
+- **Argus.** Title is now "Co-Founder and Lead Engineer", April 2025 to October 2026.
+- **Deeper pages.** Experience pages, several startup work, research and web design pages: more text, drawings, photos
+  from the posts and faint page backgrounds (rules in `DESIGN.md`).
+- **Claims corrected.** Backups were lab-tested, not run on 200+ devices. NEXUS retry and Stripe sync claims removed
+  (code no longer in the repo). Claims about the RION website, Swadesi checkout and Detail Theory booking relay fixed.
+  The $480K figure is marked estimated. MERCURY results are attributed to Rayan Sikkandar.
+- **Privacy.** An unblurred client store photo on two Argus pages was replaced with the blurred copy.
+- **Fixes.** Top bar cut off on Argus and RION pages, a white-on-white chart label, clipped Parity chart labels, an
+  indented home heading.
+- Replaced files are in `../_to_delete/pass7/`.
+
+### Verified (pass 7)
+
+- 47 pages at 1440 and 500 wide: 265 internal URLs answer 200, no CSP refusals or uncaught errors, no webp over 250 KB.
+- `check-site.sh` passes. Sitemap has 46 URLs.
+
+### Still open (pass 7)
+
+- Not committed, pushed or deployed.
+- Personal photo shortlist is waiting for approval. None of those photos are on the site.
+- Owner to confirm: the list in `../../CHANGELOG.md` (2026-12-03).
+- News items link to the LinkedIn activity page, not each post. Dates are month-level.
+- Not re-verified in code: county API, intake, DFW and spending figures (resumes only), Argus speed numbers, and parts
+  of the YoTummy, RION website, Argus site and Detail Theory pages.
+- `themes/argus.md` still says not to name cofounders.
+- `research-figures.py` draws an older Parity growth chart. Rerunning it would overwrite the fixed figure.
+- In-store board 3D labels overlap at 500 wide. Widths under 500 were not checked in the final pass. Contrast over the
+  new backgrounds was judged by eye.
+
+## Pass of 2026-11-30 (committed as 4863b5e)
 
 Owner asked for deeper project pages with pictures, Argus and RION under Experience, an Education tab, and fresh
 GitHub numbers. Agent notes are in the session scratchpad, not in the repo.
@@ -71,7 +108,7 @@ GitHub numbers. Agent notes are in the session scratchpad, not in the repo.
 
 ### Still open (2026-11-30)
 
-- Not committed, pushed or deployed.
+- Since committed as 4863b5e.
 - The daily GitHub job will now fail every day until `GH_STATS_TOKEN` is added (or the schedule is turned off).
 - Owner to confirm: Calculus II (Dallas College Summer 2025, also on the UT Dallas transcript for Fall 2025); adding
   more UT Dallas courses from the transcript; keeping New Door named on two project pages.

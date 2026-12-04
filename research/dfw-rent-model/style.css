@@ -1,1 +1,7 @@
 /* DFW rental pricing model page. Only this page loads this file. Shared lab look: /research/project-theme.css. */
+
+/* Surveyor's grid, strongest at the right edge. */
+body.proj-page::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(184,135,46,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(184,135,46,.2) 1px,transparent 1px),radial-gradient(circle,rgba(217,174,74,.5) 2px,transparent 3px);
+  background-size:48px 48px,48px 48px,144px 96px;
+  -webkit-mask-image:linear-gradient(105deg,transparent 42%,#000 100%);mask-image:linear-gradient(105deg,transparent 42%,#000 100%)}

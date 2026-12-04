@@ -89,12 +89,19 @@
 <p>The relay sits between the page and the Google script because the script sends no CORS headers, so the browser cannot call it directly, and because the shared secret must not ship to the browser. The reviews function works the same way: it asks Google Places for the rating and review text, and the Google key stays a server secret.</p>
     </div>
   </section>
+  <section class="proj-section cs-sec" id="rules" aria-labelledby="rules-h">
+    <h2 id="rules-h" data-reveal="rise">Booking rules</h2>
+    <div class="cs-body" data-reveal-group>
+<p>The page shows a live estimate, and the server works the price out again from the chosen package and add-ons, so a total sent by a browser is never used. The server sets how long to block on the calendar. The common packages use lengths measured from 87 of the business&#8217;s past bookings: one hour for an exterior detail and two for an interior or full detail.</p>
+<p>A taken slot comes back as a conflict. If the calendar connection is not set up, the form falls back to a booking card, so a customer is not left stuck. In October 2026 I added Cloudflare Pages as a second host, running the same two server functions.</p>
+    </div>
+  </section>
   <section class="proj-section cs-sec" id="did" aria-labelledby="did-h">
     <h2 id="did-h" data-reveal="rise">What I did</h2>
     <div class="cs-body" data-reveal-group>
 <ul class="did-list">
 <li>Built the one-page site by hand, without a framework.</li>
-<li>Built the step-by-step booking form and the relay that puts each booking on the business calendar, with the address in the event location and the customer as a guest when they give an email.</li>
+<li>Built the booking flow with service packages and several vehicles, and added the service address field.</li>
 <li>Built the reviews strip that reads the rating from Google Places.</li>
 </ul>
     </div>
@@ -114,6 +121,7 @@
       <li><a href="https://github.com/abasheer-rion" rel="me noopener">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/ayanbasheer" rel="me noopener">LinkedIn</a></li>
       <li><a href="/code/">Code</a></li>
+      <li><a href="/news/">News</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li><a href="/privacy/">Privacy</a></li>
       <li><a href="/terms/">Terms</a></li>

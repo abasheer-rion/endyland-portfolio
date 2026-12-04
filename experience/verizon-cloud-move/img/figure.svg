@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img">
-<title>Diagram: apps move from VMware to the internal cloud, saving $480K a year, with $2M+ more projected.</title>
+<title>Diagram: apps move from VMware to the internal cloud, saving an estimated $480K a year, with $2M+ more projected.</title>
 <defs>
 <pattern id="st" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#D9AE4A"/></pattern>
 <pattern id="st2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="translate(3 4)"><circle cx="3" cy="3" r="1.1" fill="#D9AE4A"/></pattern>
@@ -27,7 +27,7 @@ text{font-family:-apple-system,'Segoe UI',system-ui,'Helvetica Neue',Arial,sans-
 <rect x="-11" y="-9" width="22" height="18" fill="#D9AE4A"><animateMotion dur="3s" begin="1s" repeatCount="indefinite" path="M262 115L536 115"/></rect>
 <rect x="-11" y="-9" width="22" height="18" fill="#D9AE4A"><animateMotion dur="3s" begin="2s" repeatCount="indefinite" path="M262 115L536 115"/></rect>
 <text x="40" y="320" class="n" text-anchor="start" font-size="92">$480K</text>
-<text x="40" y="372" class="l" text-anchor="start" >a year saved</text>
+<text x="40" y="372" class="l" text-anchor="start" >a year, estimated</text>
 <text x="450" y="320" class="n" text-anchor="start" font-size="92">$2M+</text>
 <text x="450" y="372" class="l" text-anchor="start" >more projected</text>
 </svg>

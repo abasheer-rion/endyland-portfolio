@@ -73,6 +73,22 @@
 <p>A median error of 6% means half the predictions land within 6% of the actual rent. The other half are further off, so a single prediction is a rough guide. An asking rent is also not a signed lease.</p>
 </section>
 
+<section class="proj-section" aria-labelledby="steps-h">
+<h2 id="steps-h">From listings to a short list</h2>
+<ol class="pflow" style="--cols:5" aria-label="From listings to flagged units"><li><b>Listings</b><span>1,200+ public Dallas-Fort Worth rental listings.</span></li><li><b>Store and prepare</b><span>PostgreSQL holds them. pandas cleans and shapes them.</span></li><li><b>Regression</b><span>The model predicts a monthly rent for each unit.</span></li><li><b>Compare</b><span>Asking rent is set against predicted rent.</span></li><li><b>Recommendation</b><span>One page, with sensitivity ranges.</span></li></ol>
+</section>
+
+<section class="proj-section" aria-labelledby="found-h">
+<h2 id="found-h">What it found</h2>
+<dl class="pfacts">
+<div><dt>Listings</dt><dd>1,200+</dd></div>
+<div><dt>Median absolute error</dt><dd>6%</dd></div>
+<div><dt>Underpriced units</dt><dd>8</dd></div>
+<div><dt>Rent given up per year</dt><dd>$14K</dd></div>
+</dl>
+<p>The $14K is the yearly gap between what the 8 units were listed for and what the model predicted. The sensitivity ranges show how far that figure moves when the assumptions change, which matters because a 6% median error is large enough to change the call on a unit that is only slightly under.</p>
+</section>
+
 <p class="proj-back"><a class="back-link" href="/research/">Back to Research</a></p>
 </main>
 
@@ -83,6 +99,7 @@
       <li><a href="https://github.com/abasheer-rion" rel="me noopener">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/ayanbasheer" rel="me noopener">LinkedIn</a></li>
       <li><a href="/code/">Code</a></li>
+      <li><a href="/news/">News</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li><a href="/privacy/">Privacy</a></li>
       <li><a href="/terms/">Terms</a></li>

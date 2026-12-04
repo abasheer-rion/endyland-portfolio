@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 546" width="400" height="546" role="img">
+<title>Diagram of the rent tracking workflow: rent payments and lease records go into Python scripts that track rent paid and owed per unit, which feed Excel dashboards, which are used to set rents and follow up with tenants.</title>
+<defs>
+<pattern id="st" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#D9AE4A"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D9AE4A"/></marker>
+<style>text{font-family:-apple-system,'Segoe UI',system-ui,'Helvetica Neue',Arial,sans-serif;fill:#EFE3C8;font-size:17px}.h{font-family:'Iowan Old Style','Palatino Linotype',Georgia,serif;font-size:21px;fill:#D9AE4A}.box{fill:#35221A;stroke:#B8872E;stroke-width:1.5}.ln{stroke:#D9AE4A;stroke-width:2;fill:none}</style>
+</defs>
+<rect width="400" height="546" fill="#26180F"/>
+<rect y="524" width="400" height="22" fill="url(#st)" opacity=".35"/>
+<text x="20" y="38" text-anchor="start" class="h">From payment to decision</text><rect class="box" x="20" y="58" width="360" height="100" rx="2"/><text class="h" x="34" y="88">Records</text><text x="34" y="116">Rent payments, lease terms,</text><text x="34" y="140">due dates, unit list</text><path class="ln" d="M200 160V182" marker-end="url(#ar)"/><rect class="box" x="20" y="184" width="360" height="76" rx="2"/><text class="h" x="34" y="214">Python</text><text x="34" y="242">Rent paid and owed per unit</text><path class="ln" d="M200 262V284" marker-end="url(#ar)"/><rect class="box" x="20" y="286" width="360" height="76" rx="2"/><text class="h" x="34" y="316">Excel</text><text x="34" y="344">Rent roll, cash flow, occupancy</text><path class="ln" d="M200 364V386" marker-end="url(#ar)"/><rect class="box" x="20" y="388" width="360" height="76" rx="2"/><text class="h" x="34" y="418">Action</text><text x="34" y="446">Set rents, follow up with tenants</text><text x="20" y="504" text-anchor="start" class="">Saved 20+ hours a month.</text>
+</svg>

@@ -73,5 +73,74 @@ body.proj-page .site-footer{border-top:0}
 /* A white logo (RION) needs a dark plate on the paper page. */
 .proj-logo.logo-dark{box-sizing:content-box;padding:10px 16px;background:#0B0B0C;border-radius:4px;max-height:40px}
 /* Drawn summary figure at the top of a role page; drawn at 800px, kept at or under that size. */
-.proj-hero-media.hero-fig{max-width:800px}
 .proj-hero-media.hero-fig img{display:block;height:auto}
+
+/* ---------- Lead picture on a plate, and a quiet page tint (pass 7) ----------
+   The lead picture sits on a walnut plate with a brass stipple edge; the text around it stays on solid paper.
+   Each page sets --ex-tint, a paper shade that fades into the page under the hero. */
+body.proj-page{--ex-tint:#E7D8B6;background:linear-gradient(180deg,var(--ex-tint) 0,var(--ex-tint) 420px,var(--p-bg) 960px),var(--bk-grain),var(--p-bg);background-repeat:no-repeat,repeat,no-repeat;background-size:100% 100%,160px 160px,auto}
+body.proj-argus{--ex-tint:#E5D3B3}
+body.proj-rion{--ex-tint:#E2DACB}
+body.proj-food-bank{--ex-tint:#E8DDBA}
+body.proj-property-manager{--ex-tint:#E9D9B9}
+body[class*="proj-verizon"]{--ex-tint:#E6DAC2}
+.lead-plate{position:relative;padding:clamp(14px,2.6vw,36px);background:#26180F;border-radius:var(--p-radius);color:#D9AE4A}
+.lead-plate::after{content:"";position:absolute;inset:auto 0 0 0;height:22px;background-image:var(--bk-stipple);background-size:6px 6px;opacity:.5;pointer-events:none;-webkit-mask-image:linear-gradient(0deg,#000,transparent);mask-image:linear-gradient(0deg,#000,transparent)}
+.proj-hero-media.lead-plate img{display:block;width:auto;max-width:100%;height:auto;max-height:min(74vh,760px);margin:0 auto;border:0}
+.proj-hero-media.lead-plate.wide img{width:100%;max-height:none}
+.proj-hero-media.lead-plate figcaption{color:#EFE3C8;margin:16px auto 0;text-align:left}
+
+/* ---------- Milestones (Argus): a dated rail, a photo beside some entries ---------- */
+.milestones{list-style:none;margin:0;padding:0;border-top:2px solid var(--p-ink)}
+.milestones>li{display:grid;gap:14px clamp(24px,4vw,64px);grid-template-columns:minmax(0,1fr);padding:clamp(28px,3.4vw,48px) 0;border-bottom:1px solid var(--p-line)}
+@media (min-width:900px){.milestones>li{grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);align-items:start}}
+.milestones .ms-date{margin:0;font:400 var(--fs-h4,1.25rem)/1.2 var(--p-display);color:var(--p-accent)}
+.milestones h3{margin:0 0 .4em;font-size:var(--fs-h3);font-weight:400;font-family:var(--p-display)}
+.milestones p{margin:0 0 .8em;max-width:var(--measure)}
+.milestones figure{margin:0}
+.milestones figure img{display:block;width:100%;height:auto;border-radius:var(--p-radius);border:1px solid var(--p-line);background:#26180F}
+.milestones figcaption{margin-top:10px}
+
+/* Two pictures side by side, stacked on phones. */
+.pair{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr);margin:clamp(28px,4vw,56px) 0}
+@media (min-width:760px){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.pair figure{margin:0}
+.pair img{display:block;width:100%;height:auto;border-radius:var(--p-radius);border:1px solid var(--p-line)}
+.proj .prose-block{max-width:var(--measure)}
+.proj .prose-block p,.proj-section>p{max-width:var(--measure)}
+.proj .facts-list{max-width:var(--measure);padding-left:1.2em;margin:0 0 1em}
+.proj .facts-list li{margin:0 0 .5em}
+
+/* ---------- Wide screens: section heading in a left column, the body beside it ---------- */
+@media (min-width:1000px){
+  .proj-section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(32px,4vw,72px);align-content:start}
+  .proj-section>h2{grid-column:1;grid-row:1/span 20;align-self:start;margin:0}
+  .proj-section>:not(h2){grid-column:2;min-width:0}
+  .proj-section>:not(h2):nth-child(2){margin-top:0}
+  .proj-section>:not(h2):nth-child(2)>h3:first-child{margin-top:0}
+  /* Argus: a portrait photo sits beside the title. */
+  .proj-argus .proj-hero{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center}
+}
+.proj-section>h3{margin-top:1.6em}
+.proj-section>h2+h3{margin-top:0}
+.proj-hero-media picture{display:block}
+.proj-hero-media.hero-fig{max-width:960px}
+@media (max-width:640px){.proj-hero-media.hero-fig picture img{max-height:none;width:100%;max-width:420px}}
+
+/* ---------- Page backgrounds: one faint engraved texture per page, behind the hero only, fading out ---------- */
+body.proj-page{position:relative}
+body.proj-page::before{content:"";position:absolute;left:0;right:0;top:0;height:900px;z-index:0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 35%,transparent);mask-image:linear-gradient(180deg,#000 35%,transparent);
+  background-image:var(--ex-art,none);background-size:var(--ex-size,48px 48px)}
+body.proj-argus{--ex-size:96px 96px;--ex-art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='none' stroke='%235A3A22' stroke-opacity='.16' stroke-width='1.5'%3E%3Cpath d='M16 30V16h14M66 16h14v14M80 66v14H66M30 80H16V66'/%3E%3Ccircle cx='48' cy='48' r='5'/%3E%3C/svg%3E")}
+body.proj-rion{--ex-size:80px 80px;--ex-art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%233A3A4A' stroke-opacity='.15' stroke-width='1.5'%3E%3Cpath d='M0 20h24l16 16h40M40 80V60l16-16'/%3E%3Ccircle cx='24' cy='20' r='3'/%3E%3Ccircle cx='56' cy='44' r='3'/%3E%3C/svg%3E")}
+body.proj-food-bank{--ex-size:64px 48px;--ex-art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='48' fill='none' stroke='%235A3A22' stroke-opacity='.15' stroke-width='1.5'%3E%3Cpath d='M8 12h32v24H8zM8 20h32M20 12v8h8v-8'/%3E%3C/svg%3E")}
+body.proj-property-manager{--ex-size:240px 32px;--ex-art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='32'%3E%3Cpath d='M0 31.5h240' stroke='%235A3A22' stroke-opacity='.2'/%3E%3Cpath d='M180.5 0v32M184.5 0v32' stroke='%239C4A22' stroke-opacity='.16'/%3E%3C/svg%3E")}
+body.proj-verizon{--ex-size:120px 104px;--ex-art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' fill='%235A3A22' fill-opacity='.2' stroke='%235A3A22' stroke-opacity='.14'%3E%3Cpath d='M0 0L60 52L120 0M0 104L60 52L120 104' fill='none'/%3E%3Ccircle cx='60' cy='52' r='4'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='120' cy='104' r='4'/%3E%3C/svg%3E")}
+body.proj-verizon-trunk-tool{--ex-size:100% 18px,100% 18px;--ex-art:repeating-linear-gradient(180deg,rgba(90,58,34,.14) 0 1px,transparent 1px 6px,rgba(90,58,34,.14) 6px 7px,transparent 7px 18px)}
+body.proj-verizon-backups{--ex-size:56px 56px;--ex-art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' fill='none' stroke='%235A3A22' stroke-opacity='.15' stroke-width='1.5'%3E%3Cpath d='M10 14h30v8H10zM10 26h30v8H10zM10 38h30v8H10z'/%3E%3C/svg%3E")}
+body.proj-verizon-cloud-move{--ex-size:40px 40px;--ex-art:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' fill='none' stroke='%235A3A22' stroke-opacity='.15' stroke-width='1.5'%3E%3Cpath d='M12 10l10 10-10 10M22 10l10 10-10 10'/%3E%3C/svg%3E")}
+.proj-section>.did-list+p,.proj-section>.steps+p{margin-top:1.6em}
+
+.proj .wall-photo{max-width:270px;margin-inline:auto}
+.wall-photo img{display:block;width:100%;height:auto}

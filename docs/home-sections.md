@@ -8,6 +8,7 @@ The home page is one long scroll. Sections, in order:
 |---|---|---|
 | Hero | `#name` | Name and one sentence. The 3D endyland mark (`shared/models`, model `logo`) stands on the apex of a stippled gold beam drawn on a 2D canvas (`home/scene.js`). The beam follows the pointer. No WebGL or no script: a CSS dot pattern and the poster image. |
 | About | `#about` | Four short paragraphs on one column. |
+| Latest | `#latest` | The three newest news items, written by `../scripts/add-news.mjs`. Do not edit by hand. See `news.md`. |
 | Recently added | `#recent` | One large card and two small ones. See below. |
 | Code | `#code` | A dot plate of the past year and two numbers, read from `/data/github.json`, linking to `/code/`. Without the file it keeps a sentence and the link. |
 | Web design, Projects, Research, Experience, Startup work | `#web-design` and so on | Heading, one sentence, a link to the tab, and a list of picks. Research also holds the `patch-array` model, its beam angle tied to scroll. |

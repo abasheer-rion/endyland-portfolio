@@ -85,8 +85,9 @@
   <section class="proj-section cs-sec" id="how" aria-labelledby="how-h">
     <h2 id="how-h" data-reveal="rise">How it fits together</h2>
     <div class="cs-body" data-reveal-group>
-<figure><ol class="flow" style="--cols:3" aria-label="How the storefront and Shopify connect" data-reveal-group><li><b>Next.js storefront</b><span>Pages, cart drawer and forms.</span></li><li><b>Shopify Storefront API</b><span>Products and the cart, read every 60 seconds.</span></li><li><b>Shopify checkout</b><span>Payment and the order stay in Shopify.</span></li></ol></figure>
-<p>The cart is created through Shopify, and the Checkout button hands the shopper to Shopify&#8217;s own checkout. Payment details never reach the custom site, and the owner keeps managing orders where they already do.</p>
+<figure><ol class="flow" style="--cols:3" aria-label="How the storefront and Shopify connect" data-reveal-group><li><b>Next.js storefront</b><span>Pages, cart drawer and forms.</span></li><li><b>Shopify Storefront API</b><span>Products and the cart, read every 60 seconds.</span></li><li><b>WhatsApp order</b><span>The cart is sent as a pre-order message.</span></li></ol></figure>
+<p>Products come from the Shopify Storefront API when a store token is configured, and from a list in the code when it is not, so the site can be built and previewed without the owner&#8217;s account. The cart is kept in the browser. A shopper ticks a pre-order notice and sends the order over WhatsApp, where price and payment are confirmed. No payment details pass through the site.</p>
+<p>Contact, wholesale and newsletter forms post to a spreadsheet webhook.</p>
     </div>
   </section>
   <section class="proj-section cs-sec" id="did" aria-labelledby="did-h">
@@ -115,6 +116,7 @@
       <li><a href="https://github.com/abasheer-rion" rel="me noopener">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/ayanbasheer" rel="me noopener">LinkedIn</a></li>
       <li><a href="/code/">Code</a></li>
+      <li><a href="/news/">News</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li><a href="/privacy/">Privacy</a></li>
       <li><a href="/terms/">Terms</a></li>

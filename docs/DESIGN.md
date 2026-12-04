@@ -23,6 +23,7 @@ Legal pages: `/privacy/` and `/terms/` are written, linked from every footer and
 | `/education/` | `education/` | Tab 06, degree and courses. One page, no sub-pages, no JS. |
 | `/<tab>/<slug>/` | `<tab>/<slug>/` | One page per project. The full list is `docs/projects.json`. |
 | `/code/` | `code/`, `data/github.json` | GitHub activity: the year as a dot plate, totals, languages, public repos. Linked from home, not a tab. See `code-page.md`. |
+| `/news/` | `news/`, `data/news.json` | News from his LinkedIn posts. Footer and phone menu, not in the desktop bar. Home shows the newest three. See `news.md`. |
 | `/privacy/`, `/terms/` | `privacy/`, `terms/` | Legal pages, linked from every footer |
 | any other | `404.html` | Not found |
 
@@ -70,6 +71,7 @@ Owner rules:
   the client work delivered through RION.
 
 ### Individual projects (`/projects/`)
+- RehabFlow (`rehabflow`): a smart glove for hand rehabilitation, built by a team at Hack MSA, 1st place.
 - 8-bit RISC processor on FPGA (`fpga-risc`), Low-power wireless sensor node (`sensor-node`), Automated bench test rig
   (`bench-rig`): resume projects, drawn figures.
 - Safe Home (`safe-home`): HackUTD 2026, his first hackathon. Two awards, including 3rd place in the State Farm track.
@@ -83,8 +85,8 @@ Owner rules:
   No Verizon logo (no permission).
 - Property manager, ZAYKS at Parker (`property-manager`).
 - Food bank coordinator, IAA and IACC (`food-bank`).
-- Argus (`argus`), lead engineer, 2025 to 2026. Left in 2026 after handing off his work; the company continues.
-  Never "cofounder". Links to the Argus pages under Startup work.
+- Argus (`argus`), Co-Founder and Lead Engineer, Apr 2025 to Oct 2026. Stepped away after handing off his work; the company continues.
+  Links to the Argus pages under Startup work.
 - RION Solutions (`rion`), automation engineer, Sep 2025 to Jun 2026. Links to the RION pages under Startup work.
 - Every entry on the tab shows a picture: screenshots for Argus and RION, the drawn figure for the others.
 
@@ -123,7 +125,7 @@ professional, not a first-shot AI template. The shared chrome is the same on eve
 - **Room for the bar.** The bar floats over the page. `--bar-h` (80px, 68px on phones) is the height pages leave at
   the top. `.proj` and `404.html` use it for their top padding and `html` uses it for `scroll-padding-top`. A tab page
   or home with a full-bleed hero should add `padding-top: var(--bar-h)` to the content (not the canvas).
-- **Footer.** A plain leather band with a hairline: `<footer class="site-footer">` holds the copyright and five links (GitHub, LinkedIn, Contact `/#contact`, Privacy `/privacy/`, Terms `/terms/`). No colophon, no registration mark. The same markup is on every page.
+- **Footer.** A plain leather band with a hairline: `<footer class="site-footer">` holds the copyright and its links (GitHub, LinkedIn, Code, News, Contact `/#contact`, Privacy `/privacy/`, Terms `/terms/`). No colophon, no registration mark. The same markup is on every page.
 - **Page turn.** The new page slides in from the right edge behind a short clip-path wipe (250ms, ease-out); the old
   page leaves in 200ms. Moving back along the tabs turns the other way. A tab to a project page is an ink-wipe circle
   from the click point. 
@@ -225,6 +227,16 @@ links and back links. Page builders add art and motion only.
   Projects with no photo use a diagram drawn for this site (`img/figure.svg`) that shows only the stated facts.
 - A page may add a scene: `<canvas class="proj-scene" aria-hidden="true">` plus `mountScene` with a `scene.js` in its folder.
 - Tab pages list every project as a card linking to its page (link class `link-more`, "See the project").
+
+## Page backgrounds (standing)
+
+Many project and role pages, and the Experience tab, have a faint background of their own, drawn from the page's subject.
+
+- CSS only: gradients or inline SVG `data:` URIs. No image files, no outside requests, no script.
+- Faint, one motif per page. It sits behind the content, takes no pointer events and fades out: either toward the left
+  (strongest at the right edge) or downward below the hero.
+- Long text must stay easy to read over it. Where the motif is busy, put the text on a solid surface.
+- It is decoration. It carries no facts.
 
 ## Writing and declutter rules (standing)
 

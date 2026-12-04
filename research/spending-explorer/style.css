@@ -12,3 +12,8 @@
 .se-row.se-fold{opacity:0;transform:translateX(-12px)}
 .se-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:14px}
 .se-status{margin:0;color:var(--p-mute)}
+
+/* Ledger ruling, strongest at the right edge. */
+body.proj-page::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 29px,rgba(184,135,46,.2) 29px 30px),repeating-linear-gradient(to right,transparent 0 118px,rgba(156,74,34,.35) 118px 119px,transparent 119px 123px,rgba(156,74,34,.35) 123px 124px);
+  -webkit-mask-image:linear-gradient(105deg,transparent 42%,#000 100%);mask-image:linear-gradient(105deg,transparent 42%,#000 100%)}

@@ -67,6 +67,20 @@
 <p class="proj-facts">2026. Python.</p>
 </header>
 
+<section class="proj-section" aria-labelledby="pipe-h">
+<h2 id="pipe-h">How it is built</h2>
+<ol class="pflow" style="--cols:4" aria-label="How county spending rows become answers"><li><b>County data</b><span>250K+ rows of expenditure records across 3 fiscal years.</span></li><li><b>Clean</b><span>An ETL pipeline loads and tidies the rows.</span></li><li><b>Reconcile</b><span>40+ duplicate vendor names are merged.</span></li><li><b>Query</b><span>A query layer answers searches over the result.</span></li></ol>
+<p>The county portal listed the same vendor under inconsistent names across the three years, which split its spending into several smaller totals. Merging the names has to happen before any sum is worth reading.</p>
+</section>
+
+<section class="proj-section" aria-labelledby="time-h">
+<h2 id="time-h">One search, before and after</h2>
+<div class="ptime" role="img" aria-label="By hand in the county portal a search took about 20 minutes. With the tool it takes under 5 seconds.">
+<div><span>County portal, by hand</span><i style="--w:100"></i><b>about 20 min</b></div>
+<div><span>This tool</span><i style="--w:.42"></i><b>under 5 s</b></div>
+</div>
+</section>
+
 <section class="proj-section" aria-labelledby="merge-h">
 <h2 id="merge-h">One vendor, many spellings</h2>
 <p>County spending comes as a long list of payments. The same vendor appears under several spellings, so asking how much was paid to one company meant looking for every variant by hand. The tool cleans the rows so they can be added up and gives each vendor one name.</p>
@@ -103,6 +117,7 @@
       <li><a href="https://github.com/abasheer-rion" rel="me noopener">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/ayanbasheer" rel="me noopener">LinkedIn</a></li>
       <li><a href="/code/">Code</a></li>
+      <li><a href="/news/">News</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li><a href="/privacy/">Privacy</a></li>
       <li><a href="/terms/">Terms</a></li>

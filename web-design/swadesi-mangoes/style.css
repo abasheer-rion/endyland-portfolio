@@ -8,3 +8,7 @@
   --badge-bg:#EAF5E6; --badge-fg:#1E2A16; --badge-border:#A9D29F;
   --sw-green:#12850A; --sw-mango:#E8892B; --sw-yellow:#F6C935;
 }
+
+/* Mango and leaf dots. */
+body.proj-page::before{content:"";display:block;position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,rgba(232,137,43,.3) 3px,transparent 4px),radial-gradient(circle,rgba(18,133,10,.22) 2px,transparent 3px);background-size:44px 44px,44px 44px;background-position:0 0,22px 22px;
+  -webkit-mask-image:linear-gradient(105deg,transparent 40%,#000 100%);mask-image:linear-gradient(105deg,transparent 40%,#000 100%)}

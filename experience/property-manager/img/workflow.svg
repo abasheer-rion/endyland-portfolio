@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img">
+<title>Diagram of the rent tracking workflow: rent payments and lease records go into Python scripts that track rent, which feed Excel dashboards for rent, cash flow and occupancy, which are used to set rents and follow up with tenants.</title>
+<defs>
+<pattern id="st" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#D9AE4A"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D9AE4A"/></marker>
+<style>
+text{font-family:-apple-system,'Segoe UI',system-ui,'Helvetica Neue',Arial,sans-serif;fill:#EFE3C8;font-size:17px}
+.h{font-family:'Iowan Old Style','Palatino Linotype',Georgia,serif;font-size:23px;fill:#D9AE4A}
+.box{fill:#35221A;stroke:#B8872E;stroke-width:1.5}
+.ln{stroke:#D9AE4A;stroke-width:2;fill:none}
+</style>
+</defs>
+<rect width="800" height="450" fill="#26180F"/>
+<rect y="416" width="800" height="34" fill="url(#st)" opacity=".45"/>
+<text x="40" y="58" class="h">Rent tracking, from payment to decision</text>
+<g>
+<rect class="box" x="40" y="104" width="160" height="200" rx="2"/>
+<text x="56" y="140" class="h">Records</text>
+<text x="56" y="176">Rent payments</text>
+<text x="56" y="202">Lease terms</text>
+<text x="56" y="228">Due dates</text>
+<text x="56" y="254">Unit list</text>
+</g>
+<path class="ln" d="M204 204H236" marker-end="url(#ar)"/>
+<g>
+<rect class="box" x="240" y="104" width="160" height="200" rx="2"/>
+<text x="256" y="140" class="h">Python</text>
+<text x="256" y="176">Track rent</text>
+<text x="256" y="202">paid and owed</text>
+<text x="256" y="228">for each unit</text>
+</g>
+<path class="ln" d="M404 204H436" marker-end="url(#ar)"/>
+<g>
+<rect class="box" x="440" y="104" width="160" height="200" rx="2"/>
+<text x="456" y="140" class="h">Excel</text>
+<text x="456" y="176">Rent roll</text>
+<text x="456" y="202">Cash flow</text>
+<text x="456" y="228">Occupancy</text>
+</g>
+<path class="ln" d="M604 204H636" marker-end="url(#ar)"/>
+<g>
+<rect class="box" x="640" y="104" width="120" height="200" rx="2"/>
+<text x="656" y="140" class="h">Action</text>
+<text x="656" y="176">Set rents</text>
+<text x="656" y="202">Follow up</text>
+<text x="656" y="228">with tenants</text>
+</g>
+<text x="40" y="360">Done by hand before. Automated, it saved 20+ hours a month.</text>
+</svg>

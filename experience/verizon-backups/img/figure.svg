@@ -1,44 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img">
-<title>Diagram: twenty squares, each standing for ten devices, fill in one after another to show 200+ voice-network devices now backed up.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img">
+<title>Diagram of the backup pipeline piloted in the lab: each high-availability pair of session border controllers sends its configuration once a day over SFTP to a backup server. A Python script run nightly by cron keeps the three newest backups per pair and writes a daily health log.</title>
 <defs>
 <pattern id="st" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#D9AE4A"/></pattern>
-<pattern id="st2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="translate(3 4)"><circle cx="3" cy="3" r="1.1" fill="#D9AE4A"/></pattern>
-<linearGradient id="fd" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
-<mask id="mk"><rect width="800" height="450" fill="url(#fd)"/></mask>
-<style>
-text{font-family:-apple-system,'Segoe UI',system-ui,'Helvetica Neue',Arial,sans-serif;fill:#EFE3C8}
-.n{font-family:'Iowan Old Style','Palatino Linotype',Georgia,serif;font-weight:700;fill:#D9AE4A;font-variant-numeric:lining-nums}
-.l{font-size:32px}
-.sq{fill:#D9AE4A;opacity:.16;animation:fl 6s ease-out infinite}
-@keyframes fl{0%,6%{opacity:.16}22%,80%{opacity:1}100%{opacity:.16}}
-.dot{animation:dr 4.8s ease-in-out infinite alternate}
-@keyframes dr{from{transform:translateY(0)}to{transform:translateY(var(--dy,300px))}}
-</style>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D9AE4A"/></marker>
+<style>text{font-family:-apple-system,'Segoe UI',system-ui,'Helvetica Neue',Arial,sans-serif;fill:#EFE3C8;font-size:17px}.h{font-family:'Iowan Old Style','Palatino Linotype',Georgia,serif;font-size:21px;fill:#D9AE4A}.box{fill:#35221A;stroke:#B8872E;stroke-width:1.5}.ln{stroke:#D9AE4A;stroke-width:2;fill:none}</style>
 </defs>
-<rect width="800" height="450" fill="#26180F"/>
-<rect y="428" width="800" height="22" fill="url(#st)" mask="url(#mk)" opacity=".7"/>
-<rect class="sq" x="44" y="50" width="56" height="56" style="animation-delay:0.00s"/>
-<rect class="sq" x="114" y="50" width="56" height="56" style="animation-delay:0.09s"/>
-<rect class="sq" x="184" y="50" width="56" height="56" style="animation-delay:0.18s"/>
-<rect class="sq" x="254" y="50" width="56" height="56" style="animation-delay:0.27s"/>
-<rect class="sq" x="324" y="50" width="56" height="56" style="animation-delay:0.36s"/>
-<rect class="sq" x="394" y="50" width="56" height="56" style="animation-delay:0.45s"/>
-<rect class="sq" x="464" y="50" width="56" height="56" style="animation-delay:0.54s"/>
-<rect class="sq" x="534" y="50" width="56" height="56" style="animation-delay:0.63s"/>
-<rect class="sq" x="604" y="50" width="56" height="56" style="animation-delay:0.72s"/>
-<rect class="sq" x="674" y="50" width="56" height="56" style="animation-delay:0.81s"/>
-<rect class="sq" x="44" y="120" width="56" height="56" style="animation-delay:0.90s"/>
-<rect class="sq" x="114" y="120" width="56" height="56" style="animation-delay:0.99s"/>
-<rect class="sq" x="184" y="120" width="56" height="56" style="animation-delay:1.08s"/>
-<rect class="sq" x="254" y="120" width="56" height="56" style="animation-delay:1.17s"/>
-<rect class="sq" x="324" y="120" width="56" height="56" style="animation-delay:1.26s"/>
-<rect class="sq" x="394" y="120" width="56" height="56" style="animation-delay:1.35s"/>
-<rect class="sq" x="464" y="120" width="56" height="56" style="animation-delay:1.44s"/>
-<rect class="sq" x="534" y="120" width="56" height="56" style="animation-delay:1.53s"/>
-<rect class="sq" x="604" y="120" width="56" height="56" style="animation-delay:1.62s"/>
-<rect class="sq" x="674" y="120" width="56" height="56" style="animation-delay:1.71s"/>
-<text x="44" y="330" class="n" text-anchor="start" font-size="118">200+</text>
-<text x="400" y="292" class="l" text-anchor="start" >devices</text>
-<text x="400" y="336" class="l" text-anchor="start" >now backed up</text>
-<text x="400" y="396" class="l" text-anchor="start" style="fill:#D9AE4A">Python and SSH</text>
+<rect width="800" height="420" fill="#26180F"/>
+<rect y="398" width="800" height="22" fill="url(#st)" opacity=".35"/>
+<text x="30" y="40" text-anchor="start" class="h">The backup pipeline, as piloted in the lab</text><rect x="30" y="64" width="190" height="236" fill="none" stroke="#B8872E" stroke-dasharray="6 6"/><text x="125" y="328" text-anchor="middle" class="">one HA pair</text><rect class="box" x="44" y="78" width="162" height="96" rx="2"/><text class="h" x="58" y="108">Controller</text><text x="58" y="136">active</text><rect class="box" x="44" y="190" width="162" height="96" rx="2"/><text class="h" x="58" y="220">Controller</text><text x="58" y="248">standby</text><path class="ln" d="M224 182H318" marker-end="url(#ar)"/><text x="271" y="168" text-anchor="middle" class="">daily</text><text x="271" y="206" text-anchor="middle" class="">SFTP</text><rect class="box" x="322" y="78" width="206" height="208" rx="2"/><text class="h" x="336" y="108">Backup server</text><text x="336" y="136">one folder per pair</text><rect x="336" y="154" width="178" height="25" fill="#5A3A22" stroke="#B8872E"/><text x="425" y="172" text-anchor="middle" class="">newest</text><rect x="336" y="185" width="178" height="25" fill="#5A3A22" stroke="#B8872E"/><text x="425" y="203" text-anchor="middle" class="">second</text><rect x="336" y="216" width="178" height="25" fill="#5A3A22" stroke="#B8872E"/><text x="425" y="234" text-anchor="middle" class="">third</text><rect x="336" y="247" width="178" height="25" fill="none" stroke="#B8872E" stroke-dasharray="4 4"/><text x="425" y="265" text-anchor="middle" class="">older: deleted</text><rect class="box" x="576" y="78" width="194" height="96" rx="2"/><text class="h" x="590" y="108">Nightly cron</text><text x="590" y="136">Python keeps 3</text><rect class="box" x="576" y="190" width="194" height="96" rx="2"/><text class="h" x="590" y="220">Health log</text><text x="590" y="248">flags empty or</text><text x="590" y="272">stale folders</text><path class="ln" d="M574 126H532" marker-end="url(#ar)"/><path class="ln" d="M530 238H572" marker-end="url(#ar)"/><text x="30" y="376" text-anchor="start" class="">Never fewer than 3 files per pair. Ordered by the time stamp in the file name.</text>
 </svg>

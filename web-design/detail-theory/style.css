@@ -9,3 +9,7 @@
   --dt-gold:#FBCE2A; --dt-ease:cubic-bezier(.2,.8,.2,1);
 }
 body.proj-page{color:rgba(255,255,255,.9)}
+
+/* Gold streaks, like light on paint. */
+body.proj-page::before{content:"";display:block;position:fixed;inset:0;z-index:0;pointer-events:none;background-image:repeating-linear-gradient(115deg,transparent 0 46px,rgba(251,206,42,.07) 46px 47px);
+  -webkit-mask-image:linear-gradient(105deg,transparent 40%,#000 100%);mask-image:linear-gradient(105deg,transparent 40%,#000 100%)}

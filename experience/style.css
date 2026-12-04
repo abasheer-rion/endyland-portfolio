@@ -75,3 +75,19 @@ main .link-more{color:var(--bk-paper)}
 .link-more:hover::after{transform:translateX(3px) rotate(45deg)}
 .link-more:active{transform:scale(.97)}
 @media (max-width:640px){.hero-art{aspect-ratio:16/7;min-height:110px;max-height:130px}}
+
+/* Tab page background: a faint drafting dot grid on the paper under the entries. The entry text sits on solid vellum. */
+.entries{max-width:none}
+body.tab{background:radial-gradient(rgba(90,58,34,.22) 1px,transparent 1.4px) 0 0/22px 22px,var(--bk-paper)}
+.entry-text{background:var(--bk-vellum);padding:clamp(18px,2.6vw,36px);border:1px solid rgba(23,16,10,.2)}
+.span{background:var(--bk-paper)}
+@media (min-width:900px){.entry{grid-template-columns:14rem minmax(0,calc(var(--measure) + 72px))}}
+/* Wide screens: the picture beside the words in each entry. */
+@media (min-width:1100px){
+  .entry{grid-template-columns:14rem minmax(0,1fr)}
+  .entry-text{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);column-gap:clamp(24px,3vw,48px);align-content:start;align-items:start}
+  .entry-text>h2,.entry-text>.entry-role{grid-column:1/-1}
+  .entry-text>.entry-fig{grid-column:1;grid-row:3/span 6;max-width:none}
+  .entry-text>p:not(.entry-role),.entry-text>ul{grid-column:2}
+  .entry-text .link-more{justify-self:start}
+}

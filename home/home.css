@@ -11,7 +11,7 @@ h2{font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.018em;text-wrap:bala
 h3{font-size:var(--fs-h3);line-height:1.2;font-weight:500}
 p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
-.in{width:var(--wrap);margin-inline:auto}
+:where(div).in{width:var(--wrap);margin-inline:auto} /* div only: motion.js also adds class "in" to revealed headings */
 
 /* Colour sets */
 .sec{position:relative;padding:var(--section) 0}
@@ -57,6 +57,22 @@ h1 .l{display:inline-block;animation:l-in .8s var(--out) both;animation-delay:ca
 .bio-copy p{margin:0 0 1.3em}
 .bio-copy a{text-underline-offset:3px;text-decoration-thickness:1px;font-weight:500;color:var(--accent)}
 .bio-copy a:hover{color:var(--bk-ink)}
+
+/* ---------- Latest (news) ---------- */
+.latest-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,112px);align-items:start}
+.latest-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);min-width:0}
+.lt a{display:grid;grid-template-columns:clamp(112px,16vw,224px) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:center;
+  padding:clamp(16px,2vw,24px) 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .25s var(--out)}
+.lt-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--bk-paper);border:1px solid var(--line)}
+.lt-img.is-contain{object-fit:contain}
+.lt-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lt-date{font-size:var(--fs-meta);color:var(--mute)}
+.lt-title{font:500 var(--fs-h3)/1.2 var(--serif);text-wrap:balance}
+.lt a:hover{transform:translateX(5px)}
+.lt a:hover .lt-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.lt a:active{transform:scale(.99)}
+.lt a:focus-visible{outline-offset:-3px;outline-color:var(--ring)}
+@media (max-width:900px){.latest-in{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Recently added ---------- */
 .recent h2{margin-bottom:clamp(28px,4vw,56px)}
@@ -142,3 +158,14 @@ h1 .l{display:inline-block;animation:l-in .8s var(--out) both;animation-delay:ca
   .links{gap:0 28px}
 }
 @media print{.scene,.still,.hero-mark{display:none}}
+
+/* Portrait beside About, and the photo wall */
+.bio-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--measure));gap:clamp(28px,5vw,72px);align-items:start}
+.bio-photo{margin:0;justify-self:end;max-width:360px}
+.bio-photo img{display:block;width:100%;height:auto;border-radius:4px}
+.photos h2{margin-bottom:clamp(24px,3.5vw,44px)}
+.photo-wall{list-style:none;margin:0;padding:0;columns:4 200px;column-gap:14px}
+.photo-wall li{break-inside:avoid;margin:0 0 14px;overflow:hidden;border-radius:4px}
+.photo-wall img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.photo-wall li:hover img{transform:scale(1.04)}}
+@media (max-width:860px){.bio-in{grid-template-columns:minmax(0,1fr)}.bio-photo{justify-self:start;max-width:min(320px,100%)}}

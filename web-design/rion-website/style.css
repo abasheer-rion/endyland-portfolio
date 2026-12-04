@@ -1,3 +1,7 @@
 /* RION website project page. Brand tokens come from /startup-work/rion/brand.css; layout from case.css. */
-body.proj-page::before{display:none}
 .proj-rion-website .fan-core,.proj-rion-website .proj-links a{background:var(--p-accent-bg)}
+
+/* Starfield, as on the site. */
+body.proj-page::before{content:"";display:block;position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.4) 1px,transparent 1.6px),radial-gradient(circle,rgba(255,49,49,.35) 1px,transparent 1.8px);background-size:73px 89px,131px 113px;
+  -webkit-mask-image:linear-gradient(105deg,transparent 40%,#000 100%);mask-image:linear-gradient(105deg,transparent 40%,#000 100%)}
+.proj-rion-website .proj-section{background:transparent}

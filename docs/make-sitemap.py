@@ -13,7 +13,7 @@ for f in glob.glob("**/index.html", root_dir=ROOT, recursive=True):
     d = os.path.dirname(f)
     pages.append(d)
 def depth(d): return 0 if d == "" else d.count("/") + 1
-order = {"": 0, "web-design": 1, "research": 2, "startup-work": 3, "projects": 4, "experience": 5, "education": 6, "code": 7}
+order = {"": 0, "web-design": 1, "research": 2, "startup-work": 3, "projects": 4, "experience": 5, "education": 6, "code": 7, "news": 8}
 pages.sort(key=lambda d: (order.get(d.split("/")[0], 9), depth(d), d))
 pages.sort(key=lambda d: (depth(d) > 1, order.get(d.split("/")[0], 9), depth(d), d))
 rows = []

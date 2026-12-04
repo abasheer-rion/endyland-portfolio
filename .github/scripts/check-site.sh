@@ -120,7 +120,8 @@ for page in $pages; do
   echo "$block" | grep -q 'class="bar-menu"' || err "$page top bar has no menu button"
   grep -q 'class="site-footer"' "$page" || err "$page has no footer (footer.site-footer)"
   foot=$(awk '/<footer class="site-footer"/{p=1} p{print} /<\/footer>/{if(p) exit}' "$page")
-  for l in 'href="/privacy/"' 'href="/terms/"' 'href="/#contact"' 'github.com/abasheer-rion' 'linkedin.com/in/ayanbasheer'; do
+  for l in 'href="/privacy/"' 'href="/terms/"' 'href="/#contact"' 'github.com/abasheer-rion' 'linkedin.com/in/ayanbasheer' 'href="/news/"'; do
+    case "$page:$l" in *_gallery.html:*news*) continue ;; esac  # model test page, not deployed
     echo "$foot" | grep -q "$l" || err "$page footer has no link $l"
   done
   if grep -qiE 'colophon|class="folio|prefers-reduced-motion' "$page"; then err "$page mentions colophon, a folio or reduced motion"; fi
@@ -202,6 +203,40 @@ if [ -f education/index.html ]; then
   if grep -qiE '\bGPA\b|grade point|student id|date of birth|semester hours|credit hours' education/index.html; then
     err "education/index.html mentions a GPA, grades, an ID, a birth date or credit hours"
   fi
+fi
+
+# 1d8. News: data/news.json parses, each item is complete with a local picture, and the static HTML on /news/ and
+# the home strip matches it (scripts/add-news.mjs writes both; after a hand edit run it with --sync).
+if command -v python3 >/dev/null 2>&1; then
+  python3 - <<'PY' || fail=1
+import json, os, re, sys
+bad = 0
+def err(m):
+    global bad; bad = 1; print("FAIL: " + m, file=sys.stderr)
+try:
+    items = json.load(open("data/news.json"))["items"]
+    page, home = open("news/index.html").read(), open("index.html").read()
+except Exception as e:
+    print("FAIL: news files are missing or data/news.json is not valid JSON: %s" % e, file=sys.stderr); sys.exit(1)
+for it in items:
+    for k in ("id", "date", "title", "summary", "url", "image", "alt", "width", "height"):
+        if not it.get(k): err("news item %s has no %s" % (it.get("id"), k))
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(it.get("date"))): err("news item %s has a bad date" % it.get("id"))
+    img = str(it.get("image", ""))
+    if not img.startswith("/news/img/") or not os.path.isfile(img[1:]): err("news item %s picture is missing: %s" % (it.get("id"), img))
+    if "—" in json.dumps(it, ensure_ascii=False): err("news item %s has an em dash" % it.get("id"))
+ids = [it.get("id") for it in items]
+dates = [str(it.get("date")) for it in items]
+if len(set(ids)) != len(ids): err("data/news.json repeats an id")
+if dates != sorted(dates, reverse=True): err("data/news.json is not newest first")
+if re.findall(r'<li class="nw" id="([^"]+)"', page) != ids: err("news/index.html is out of step with data/news.json (run add-news.mjs --sync)")
+if re.findall(r'href="/news/#([^"]+)"', home) != ids[:3]: err("the home Latest strip is out of step with data/news.json (run add-news.mjs --sync)")
+import html
+for it in items:
+    if html.escape(str(it.get("summary")), quote=True).replace("&#x27;", "&#39;") not in page: err("news/index.html has an old summary for %s" % it.get("id"))
+if "<loc>https://endyland.com/news/</loc>" not in open("sitemap.xml").read(): err("sitemap.xml does not list /news/")
+if bad: sys.exit(1)
+PY
 fi
 
 # 1e. Every sitemap address is a real page.

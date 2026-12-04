@@ -15,7 +15,7 @@
 //    phone menu, and the Education and Code links.
 (function () {
   document.documentElement.classList.add('js');
-  var order = ['', 'web-design', 'research', 'startup-work', 'projects', 'experience', 'education', 'code'];
+  var order = ['', 'web-design', 'research', 'startup-work', 'projects', 'experience', 'education', 'code', 'news'];
   // Where a URL sits: { tab: index in order, depth: 0 for a tab page, 1 for a project page }.
   function where(u) {
     try {
@@ -170,6 +170,14 @@
       eli.appendChild(ea);
       var codeA = list.querySelector('a[href="/code/"]');
       list.insertBefore(eli, codeA ? codeA.parentNode : null);
+    }
+    // News link: phone menu only (the desktop pill has no room for it; every footer carries it).
+    if (list && !list.querySelector('a[href="/news/"]')) {
+      var nli = document.createElement('li'), na = document.createElement('a');
+      nli.className = 'bar-phone';
+      na.href = '/news/'; na.textContent = 'News';
+      if (/^\/news(\/|$)/.test(location.pathname)) na.setAttribute('aria-current', 'page');
+      nli.appendChild(na); list.appendChild(nli);
     }
     var links = nav ? Array.prototype.slice.call(nav.querySelectorAll('a')) : [];
     var phone = matchMedia('(max-width: 760px)');

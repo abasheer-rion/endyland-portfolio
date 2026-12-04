@@ -71,25 +71,42 @@
     <p class="proj-facts">Plano, TX, September 2025 to June 2026. Python, Flask, AWS Lambda, Docker, GitHub Actions, Next.js and Node.</p>
     <ul class="proj-links"><li><a href="https://rionsolution.com" rel="noopener">rionsolution.com</a></li></ul>
     </div>
-    <figure class="proj-hero-media"><img src="img/hero.webp" width="1440" height="900" alt="The RION home page: Intelligent Scalable Automation for Modern Businesses, with Check out a live demo and Explore Solutions buttons." fetchpriority="high" decoding="async"><figcaption>The home page at rionsolution.com.</figcaption></figure>
+    <figure class="proj-hero-media lead-plate wide"><img src="img/hero.webp" width="1440" height="900" alt="The RION home page: Intelligent Scalable Automation for Modern Businesses, with Check out a live demo and Explore Solutions buttons." fetchpriority="high" decoding="async"><figcaption>The home page at rionsolution.com.</figcaption></figure>
   </header>
 
-  <section class="proj-section" aria-labelledby="did-h" data-reveal-group>
-    <h2 id="did-h">What I did</h2>
-    <ul class="plain-list">
-      <li>Automated client intake end to end in Python. Onboarding got 70% faster and duplicate entries stopped.</li>
-      <li>Built services on Python, Flask and AWS Lambda that handle 10K+ transactions a day.</li>
-      <li>Set up a Docker and GitHub Actions pipeline. Deploys got 40% faster.</li>
-      <li>Put one cached API in front of three county record systems. It handles 1K+ lookups a day against rate-limited sources.</li>
-      <li>Wrote the server behind NEXUS, RION&#8217;s admin dashboard for Stripe payments.</li>
-    </ul>
-    <p>Across 8+ client deployments, 95% were delivered on time.</p>
+  <section class="proj-section" aria-labelledby="ctx-h">
+    <h2 id="ctx-h">The company</h2>
+    <p>RION builds automation and AI systems for business clients, and sells three products on top of that client work: FORGE for custom AI builds, ARGUS for security and monitoring, and NEXUS, a client portal. I led product development and engineering, and oversaw the architecture, design and deployment of RION&#8217;s products, including ARGUS.</p>
+    <figure class="figure"><img src="img/products.webp" width="1440" height="900" alt="The RION product cards: ARGUS, AI Security and Monitoring, and NEXUS, Client Portal." loading="lazy" decoding="async"><figcaption>RION&#8217;s products on rionsolution.com.</figcaption></figure>
+  </section>
+
+  <section class="proj-section" aria-labelledby="how-h">
+    <h2 id="how-h">How a client build ran</h2>
+    <p>I turned client requirements into technical specifications and design documents, built the system, and deployed it through an automated pipeline. Across 8+ client deployments, 95% were delivered on time.</p>
+  </section>
+
+  <section class="proj-section" aria-labelledby="did-h">
+    <h2 id="did-h">What I built</h2>
+    <h3>Client intake</h3>
+    <p>I automated client intake end to end in Python. Onboarding got 70% faster and duplicate entries stopped.</p>
+    <figure class="figure"><ol class="flow" data-reveal-group><li>Submission comes in</li><li>Documents are parsed</li><li>Structured record</li><li>Client&#8217;s CRM</li></ol></figure>
+    <h3>County records API</h3>
+    <p>Property, owner and records data sat in three county record systems with different formats. I put one REST API, on Python, Flask and AWS Lambda, in front of them. It returns one JSON response and caches results, so it handles 1K+ lookups a day against sources that limit how often they can be queried.</p>
+    <h3>Services and deploys</h3>
+    <p>The stack was React front ends, Python and Flask APIs, PostgreSQL and AWS (EC2, S3, Lambda and RDS), handling 10K+ transactions a day. I set up a Docker and GitHub Actions pipeline that made deploys 40% faster, and shipped four production releases across the product lines.</p>
+    <p>I also wrote the server behind NEXUS, RION&#8217;s admin dashboard for Stripe payments.</p>
+  </section>
+
+  <section class="proj-section" aria-labelledby="merc-h">
+    <h2 id="merc-h">MERCURY</h2>
+    <p>MERCURY is RION&#8217;s medical billing automation. It checks CPT codes (the codes that name each medical procedure), formats claims and submits them, so errors are caught before a claim goes out instead of after it is denied.</p>
+    <figure class="figure"><ol class="flow" data-reveal-group><li>CPT code check</li><li>Claim formatting</li><li>Submission</li></ol></figure>
+    <p>Rayan Sikkandar, writing about MERCURY, reported that claims which took 3 to 5 days now go out the same day, that denial rates fell by more than half for clients who had no validation before submission, and that a handful of billing companies use it.</p>
   </section>
 
   <section class="proj-section" aria-labelledby="more-h">
     <h2 id="more-h">The work in detail</h2>
     <ul class="cards" data-reveal-group><li><a class="card-link" href="/startup-work/rion/"><img src="img/thumb.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><div class="card-body"><h3>RION Solutions</h3><p>What RION sells, my work there and the client projects delivered through it.</p></div></a></li><li><a class="card-link" href="/startup-work/rion-county-api/"><img src="img/county-api.svg" width="800" height="450" alt="" loading="lazy" decoding="async"><div class="card-body"><h3>County records API and client intake</h3><p>One API in front of three county record systems, and client intake that runs from one entry.</p></div></a></li><li><a class="card-link" href="/startup-work/nexus-command-center/"><img src="img/nexus.svg" width="800" height="450" alt="" loading="lazy" decoding="async"><div class="card-body"><h3>NEXUS Command Center</h3><p>An admin dashboard for RION&#8217;s Stripe payments, and the server behind it.</p></div></a></li><li><a class="card-link" href="/web-design/rion-website/"><img src="img/website.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><div class="card-body"><h3>RION Solutions website</h3><p>A rebuild of the RION website in Next.js.</p></div></a></li></ul>
-    <figure class="figure" data-reveal="rise"><img src="img/products.webp" width="1440" height="900" alt="The RION product cards: ARGUS, AI Security and Monitoring, and NEXUS, Client Portal." loading="lazy" decoding="async"><figcaption>RION&#8217;s products on rionsolution.com.</figcaption></figure>
   </section>
 
   <p class="proj-back"><a class="back-link" href="/experience/">Back to Experience</a></p>
@@ -102,6 +119,7 @@
       <li><a href="https://github.com/abasheer-rion" rel="me noopener">GitHub</a></li>
       <li><a href="https://www.linkedin.com/in/ayanbasheer" rel="me noopener">LinkedIn</a></li>
       <li><a href="/code/">Code</a></li>
+      <li><a href="/news/">News</a></li>
       <li><a href="/#contact">Contact</a></li>
       <li><a href="/privacy/">Privacy</a></li>
       <li><a href="/terms/">Terms</a></li>
