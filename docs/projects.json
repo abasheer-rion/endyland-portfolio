@@ -597,5 +597,65 @@
       "/projects/rehabflow/img/thumb.webp",
       "/projects/rehabflow/img/worn.webp"
     ]
+  },
+  {
+    "slug": "opendiag",
+    "tab": "projects",
+    "url": "/projects/opendiag/",
+    "title": "OpenDiag",
+    "parent": null,
+    "branded": false,
+    "theme": "tab-projects",
+    "theme_brief_path": "docs/themes/tab-projects.md",
+    "thumb": "/projects/opendiag/img/thumb.webp",
+    "images": []
+  },
+  {
+    "slug": "zayks",
+    "tab": "projects",
+    "url": "/projects/zayks/",
+    "title": "ZAYKS rent tracker",
+    "parent": null,
+    "branded": false,
+    "theme": "tab-projects",
+    "theme_brief_path": "docs/themes/tab-projects.md",
+    "thumb": "/projects/zayks/img/thumb.webp",
+    "images": []
+  },
+  {
+    "slug": "cablecraft",
+    "tab": "projects",
+    "url": "/projects/cablecraft/",
+    "title": "Cablecraft",
+    "parent": null,
+    "branded": false,
+    "theme": "tab-projects",
+    "theme_brief_path": "docs/themes/tab-projects.md",
+    "thumb": "/projects/cablecraft/img/thumb.webp",
+    "images": []
+  },
+  {
+    "slug": "discord-bridge",
+    "tab": "projects",
+    "url": "/projects/discord-bridge/",
+    "title": "Discord to Codex bridge",
+    "parent": null,
+    "branded": false,
+    "theme": "tab-projects",
+    "theme_brief_path": "docs/themes/tab-projects.md",
+    "thumb": "/projects/discord-bridge/img/thumb.webp",
+    "images": []
+  },
+  {
+    "slug": "parking-app",
+    "tab": "projects",
+    "url": "/projects/parking-app/",
+    "title": "Guest parking app",
+    "parent": null,
+    "branded": false,
+    "theme": "tab-projects",
+    "theme_brief_path": "docs/themes/tab-projects.md",
+    "thumb": "/projects/parking-app/img/thumb.webp",
+    "images": []
   }
 ]

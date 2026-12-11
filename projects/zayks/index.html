@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-theme="tab-projects">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZAYKS, a private rent and tenant tracker - Ayan Basheer</title>
+<meta name="description" content="A private web app for monthly rent: who paid, who said they paid and who promised a date. Node and SQLite. Screens show invented sample data.">
+<link rel="canonical" href="https://endyland.com/projects/zayks/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Ayan Basheer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/shared/brand/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="endyland">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://endyland.com/projects/zayks/">
+<meta property="og:title" content="ZAYKS, a private rent and tenant tracker - Ayan Basheer">
+<meta property="og:description" content="A private web app for monthly rent: who paid, who said they paid and who promised a date. Node and SQLite. Screens show invented sample data.">
+<meta property="og:image" content="https://endyland.com/projects/zayks/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The ZAYKS overview screen with sample data: paid rent against expected rent, accounts still waiting and the next due dates.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ZAYKS, a private rent and tenant tracker - Ayan Basheer">
+<meta name="twitter:description" content="A private web app for monthly rent: who paid, who said they paid and who promised a date. Node and SQLite. Screens show invented sample data.">
+<meta name="twitter:image" content="https://endyland.com/projects/zayks/img/og.jpg">
+<meta name="twitter:image:alt" content="The ZAYKS overview screen with sample data: paid rent against expected rent, accounts still waiting and the next due dates.">
+<meta name="theme-color" content="#EFE3C8">
+<meta name="color-scheme" content="light">
+<script src="/shared/nav.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/base.css">
+<link rel="stylesheet" href="/shared/project.css">
+<link rel="stylesheet" href="/projects/project-theme.css">
+<link rel="stylesheet" href="/projects/zayks/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://endyland.com/projects/zayks/#webpage","url":"https://endyland.com/projects/zayks/","name":"ZAYKS, a private rent and tenant tracker - Ayan Basheer","description":"A private web app for monthly rent: who paid, who said they paid and who promised a date. Node and SQLite. Screens show invented sample data.","inLanguage":"en","isPartOf":{"@id":"https://endyland.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://endyland.com/projects/zayks/img/og.jpg","width":1200,"height":630},"mainEntity":{"@id":"https://endyland.com/projects/zayks/#main"}},{"@type":"CreativeWork","@id":"https://endyland.com/projects/zayks/#main","name":"ZAYKS","description":"A private web app for monthly rent: who paid, who said they paid and who promised a date. Node and SQLite. Screens show invented sample data.","url":"https://endyland.com/projects/zayks/","inLanguage":"en","author":{"@id":"https://endyland.com/#person"},"image":"https://endyland.com/projects/zayks/img/og.jpg","mainEntityOfPage":{"@id":"https://endyland.com/projects/zayks/#webpage"},"dateCreated":"2026"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://endyland.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://endyland.com/projects/"},{"@type":"ListItem","position":3,"name":"ZAYKS","item":"https://endyland.com/projects/zayks/"}]}]}</script>
+</head>
+<body class="proj-page proj-zayks">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" data-tone="dark">
+  <div class="bar-in">
+    <a class="bar-brand" href="/">endyland</a>
+    <button class="bar-menu" type="button" aria-expanded="false" aria-controls="bar-nav"><i aria-hidden="true"></i><span>Menu</span></button>
+    <nav class="bar-nav" id="bar-nav" aria-label="Sections">
+      <ul>
+      <li><a href="/web-design/">Web design</a></li>
+      <li><a href="/research/">Research</a></li>
+      <li><a href="/startup-work/">Startup work</a></li>
+      <li><a href="/projects/" aria-current="true">Projects</a></li>
+      <li><a href="/experience/">Experience</a></li>
+      <li><a href="/education/">Education</a></li>
+      <li><a href="/code/">Code</a></li>
+      </ul>
+      <span class="bar-ind" aria-hidden="true"></span>
+    </nav>
+    <span class="bar-progress" aria-hidden="true"><i></i></span>
+  </div>
+</header>
+
+<main id="main" class="proj">
+  <nav class="proj-crumbs" aria-label="Breadcrumb"><ol><li><a class="back-link" href="/projects/">Projects</a></li><li><span>ZAYKS</span></li></ol></nav>
+
+  <header class="proj-hero">
+    <div class="proj-intro" data-reveal="rise">
+      <h1>ZAYKS</h1>
+      <p class="proj-summary">A private web app for monthly rent: who paid, who said they paid, who promised a date and who has not answered.</p>
+      <p class="proj-facts">Built with Node, SQLite and plain JavaScript in 2026. It sits behind a login and the source is not public. Every name, number and amount in the pictures is invented.</p>
+    </div>
+    <figure class="proj-hero-media"><div class="shot"><picture><source media="(max-width:640px)" srcset="img/hero-m.webp" width="700" height="1400"><img src="img/hero.webp" width="1600" height="800" alt="The ZAYKS overview screen on a dark green background. It reads 6,300 dollars of 12,155 dollars of rent paid, lists two sample tenants still waiting and shows the next due dates." fetchpriority="high" decoding="async"></picture></div></figure>
+  </header>
+
+  <section class="proj-section" id="overview" aria-labelledby="overview-h">
+    <h2 id="overview-h">What it is</h2>
+    <p>ZAYKS tracks the rent for a set of rented spaces such as shops, offices, storage and parking. Each tenant has a status for the month, a rent figure, a due date, a promised date, contact numbers, notes and a history of changes.</p>
+    <p>It started from a spreadsheet. The app imports a snapshot of it, and edits made in the app persist in its own database and survive later imports.</p>
+    <p>The app follows the current calendar month. A new month keeps rent figures and due days and resets paid states, promises and balance reviews.</p>
+  </section>
+
+  <section class="proj-section" id="screens" aria-labelledby="screens-h">
+    <h2 id="screens-h">The screens</h2>
+    <p>The overview shows rent paid against rent expected, the accounts still waiting and the next due or promised dates. The spreadsheet filters by status and space type, and has compact, comfortable, spacious and card layouts.</p>
+    <figure class="figure">
+      <div class="shot" data-reveal="unmask"><img src="img/sheet.webp" width="1526" height="1125" alt="The spreadsheet screen. Rows for sample tenants show rent, a status of Paid, Contacted or Awaiting verification, due and promised dates and a paid checkbox. Each row is tinted by status." loading="lazy" decoding="async"></div>
+      <figcaption>The spreadsheet view. A cell is edited in place and each row is coloured by status.</figcaption>
+    </figure>
+    <div class="pair">
+      <div>
+        <h3>One panel per tenant</h3>
+        <p>Opening a row shows the tenant&#8217;s notes and details, messages, payments and history in one panel. Earlier note versions and contact changes stay in the history.</p>
+        <p>Former tenants leave the active lists and keep their records. There is no hard delete.</p>
+      </div>
+      <figure class="figure"><div class="shot" data-reveal="unmask"><img src="img/tenant.webp" width="788" height="1096" alt="The tenant details panel for a sample print shop. It shows the space, monthly rent, phone, tabs for notes, messages, payments and history, and a payment status set to Says paid." loading="lazy" decoding="async"></div></figure>
+    </div>
+  </section>
+
+  <section class="proj-section" id="money" aria-labelledby="money-h">
+    <h2 id="money-h">Money rules</h2>
+    <ul class="plain-list">
+      <li>A tenant saying they paid means awaiting verification, not paid.</li>
+      <li>A collected check is not a cleared check.</li>
+      <li>Verifying a payment needs a date and evidence, and updates the existing claim instead of adding a second entry. A repeated transaction reference is rejected.</li>
+      <li>The paid checkbox records an owner confirmation for the rest of the month&#8217;s rent without inventing a payment date. Unchecking it restores the reports it covered.</li>
+      <li>A balance stays unknown until the opening balance and rent figure have been reviewed.</li>
+      <li>Late-payment history counts only verified, dated payments with an agreed due date. A missing reply is listed separately.</li>
+    </ul>
+    <figure class="figure">
+      <div class="shot" data-reveal="unmask"><img src="img/income.webp" width="1526" height="1125" alt="The income screen. Paid rent against the estimated total, a breakdown by space type, and a payment timing list of sample tenants." loading="lazy" decoding="async"></div>
+      <figcaption>The income view splits expected rent by space type and lists recorded late payments.</figcaption>
+    </figure>
+  </section>
+
+  <section class="proj-section" id="messages" aria-labelledby="messages-h">
+    <h2 id="messages-h">Messages</h2>
+    <p>On a Mac, a scan reads a read-only export of Apple Messages and imports each text once. Texts from a known number add a dated note with its source. A number shared by two tenants is never assigned by guesswork.</p>
+    <p>The reading is done by fixed rules, not a language model. A clear statement that the rent was sent marks the account for verification. A question, a plan or a negation does not. A promise is recorded only when the text carries a full date. Account and routing numbers are masked before text is stored.</p>
+    <p>The app drafts a short message that fits the tenant&#8217;s state, to copy or edit. No scan sends anything. Sending through Twilio is built, with a review step, opt-out handling, a block on repeat reminders within 24 hours and signature checks on incoming replies. No sender is connected and the app has sent no SMS.</p>
+    <figure class="figure">
+      <div class="shot" data-reveal="unmask"><img src="img/messages.webp" width="1526" height="1125" alt="The messages screen. Cards for sample tenants each hold a short draft such as asking whether the December transfer was sent, with Copy and Edit and review buttons." loading="lazy" decoding="async"></div>
+      <figcaption>Drafts wait for a person to copy or review them.</figcaption>
+    </figure>
+  </section>
+
+  <section class="proj-section" id="flow" aria-labelledby="flow-h">
+    <h2 id="flow-h">How it is put together</h2>
+    <p>The server is Node with its built-in SQLite module. The front end is plain JavaScript and CSS with a self-hosted font. The runtime dependencies are the font, the MCP SDK, Twilio and a schema validator. The repository has a Dockerfile, and its notes record a deployment to a private server.</p>
+    <figure class="figure arch-box">
+      <svg class="arch arch-wide" viewBox="0 0 960 330" role="img" aria-label="Data flow. On a Mac, a read-only export of Apple Messages is matched to known tenants and uploaded to the ZAYKS server. The server, written in Node with a SQLite database, serves the browser screens, answers an MCP client and can send SMS through Twilio, which is not connected." xmlns="http://www.w3.org/2000/svg"><defs><marker id="zw" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><path class="e" d="M230,60 H338" marker-end="url(#zw)"/><path class="e" d="M600,60 H708" marker-end="url(#zw)" marker-start="url(#zw)"/><path class="e" d="M470,114 V208" marker-end="url(#zw)" marker-start="url(#zw)"/><path class="e" d="M230,260 H300 V90 H338" marker-end="url(#zw)" marker-start="url(#zw)"/><path class="e d" d="M600,92 H650 V260 H708" marker-end="url(#zw)" marker-start="url(#zw)"/><g class="n"><rect x="10" y="10" width="220" height="104" rx="4"/><text class="nt" x="24" y="38">Messages on a Mac</text><text class="ns" x="24" y="61">read-only export,</text><text class="ns" x="24" y="81">known numbers only</text></g><g class="n"><rect x="340" y="10" width="260" height="104" rx="4"/><text class="nt" x="354" y="38">ZAYKS server</text><text class="ns" x="354" y="61">Node HTTP API</text><text class="ns" x="354" y="81">login, rules, activity log</text></g><g class="n"><rect x="710" y="10" width="240" height="104" rx="4"/><text class="nt" x="724" y="38">Browser</text><text class="ns" x="724" y="61">overview, spreadsheet,</text><text class="ns" x="724" y="81">income, messages</text></g><g class="n"><rect x="340" y="210" width="260" height="104" rx="4"/><text class="nt" x="354" y="238">SQLite</text><text class="ns" x="354" y="261">tenants, payments,</text><text class="ns" x="354" y="281">notes, change history</text></g><g class="n"><rect x="10" y="210" width="220" height="104" rx="4"/><text class="nt" x="24" y="238">MCP client</text><text class="ns" x="24" y="261">off by default,</text><text class="ns" x="24" y="281">no sending tool</text></g><g class="n"><rect x="710" y="210" width="240" height="104" rx="4"/><text class="nt" x="724" y="238">Twilio SMS</text><text class="ns" x="724" y="261">optional,</text><text class="ns" x="724" y="281">not connected</text></g><circle class="pk" r="6" cx="0" cy="0" visibility="hidden"><set attributeName="visibility" to="visible" begin="0s"/><animateMotion dur="5s" begin="0s" repeatCount="indefinite" calcMode="linear" path="M230,60 H470 V210"/></circle><circle class="pk" r="6" cx="0" cy="0" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.4s"/><animateMotion dur="2.6s" begin="1.4s" repeatCount="indefinite" calcMode="linear" path="M600,60 H710"/></circle></svg>
+      <svg class="arch arch-tall" viewBox="0 0 360 780" role="img" aria-label="Data flow. On a Mac, a read-only export of Apple Messages is matched to known tenants and uploaded to the ZAYKS server. The server, written in Node with a SQLite database, serves the browser screens, answers an MCP client and can send SMS through Twilio, which is not connected." xmlns="http://www.w3.org/2000/svg"><defs><marker id="zt" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><path class="e" d="M180,114 V158" marker-end="url(#zt)"/><path class="e" d="M180,264 V308" marker-end="url(#zt)" marker-start="url(#zt)"/><path class="e" d="M20,212 H8 V475 H34" marker-end="url(#zt)"/><path class="e" d="M8,475 V580 H34" marker-end="url(#zt)"/><path class="e d" d="M8,580 V690 H34" marker-end="url(#zt)"/><g class="n"><rect x="20" y="10" width="320" height="104" rx="4"/><text class="nt" x="34" y="38">Messages on a Mac</text><text class="ns" x="34" y="61">read-only export,</text><text class="ns" x="34" y="81">known numbers only</text></g><g class="n"><rect x="20" y="160" width="320" height="104" rx="4"/><text class="nt" x="34" y="188">ZAYKS server</text><text class="ns" x="34" y="211">Node HTTP API</text><text class="ns" x="34" y="231">login, rules, activity log</text></g><g class="n"><rect x="20" y="310" width="320" height="104" rx="4"/><text class="nt" x="34" y="338">SQLite</text><text class="ns" x="34" y="361">tenants, payments,</text><text class="ns" x="34" y="381">notes, change history</text></g><g class="n"><rect x="36" y="430" width="304" height="90" rx="4"/><text class="nt" x="50" y="458">MCP client</text><text class="ns" x="50" y="481">off by default, no sending tool</text></g><g class="n"><rect x="36" y="535" width="304" height="90" rx="4"/><text class="nt" x="50" y="563">Browser</text><text class="ns" x="50" y="586">overview, spreadsheet, income</text></g><g class="n"><rect x="36" y="645" width="304" height="90" rx="4"/><text class="nt" x="50" y="673">Twilio SMS</text><text class="ns" x="50" y="696">optional, not connected</text></g><circle class="pk" r="6" cx="0" cy="0" visibility="hidden"><set attributeName="visibility" to="visible" begin="0s"/><animateMotion dur="3.5s" begin="0s" repeatCount="indefinite" calcMode="linear" path="M180,114 V312"/></circle></svg>
+    </figure>
+  </section>
+
+  <section class="proj-section" id="access" aria-labelledby="access-h">
+    <h2 id="access-h">Access</h2>
+    <ul class="plain-list">
+      <li>Passwords are stored as salted scrypt hashes. Sessions expire, and repeated failed sign-ins pause further tries.</li>
+      <li>Admins manage users. Managers maintain tenant records and cannot manage users. Disabling a user or changing a password ends their sessions.</li>
+      <li>An activity log keeps sign-ins and changes for 90 days, without passwords or request contents.</li>
+      <li>The SMS provider token is encrypted with AES-256-GCM and never returned by the API.</li>
+      <li>An MCP server lets an assistant read the overview and tenant records, and add sourced updates when writing is allowed. It has no tool that sends a message or verifies a payment, and it is off by default.</li>
+    </ul>
+  </section>
+
+  <section class="proj-section last" id="limits" aria-labelledby="limits-h">
+    <h2 id="limits-h">Unfinished</h2>
+    <ul class="plain-list">
+      <li>SMS has no real sender connected and has had no live send test.</li>
+      <li>Changes do not write back to the original spreadsheet.</li>
+      <li>Scheduled reminders are off.</li>
+      <li>Reading Apple Messages needs the Mac. The hosted copy cannot reach it.</li>
+    </ul>
+  </section>
+
+  <p class="proj-back"><a class="back-link" href="/projects/">Back to Projects</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-in">
+    <p class="footer-copy">&copy; 2026 Ayan Basheer</p>
+    <ul>
+      <li><a href="https://github.com/abasheer-rion" rel="me noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ayanbasheer" rel="me noopener">LinkedIn</a></li>
+      <li><a href="/code/">Code</a></li>
+      <li><a href="/news/">News</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/terms/">Terms</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script type="module" src="/projects/zayks/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-theme="tab-projects">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guest parking app - Ayan Basheer</title>
+<meta name="description" content="A web app that registers a guest car on a visitor parking form, renews it daily and emails the confirmation. Cloudflare Worker and D1.">
+<link rel="canonical" href="https://endyland.com/projects/parking-app/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Ayan Basheer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/shared/brand/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="endyland">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://endyland.com/projects/parking-app/">
+<meta property="og:title" content="Guest parking app - Ayan Basheer">
+<meta property="og:description" content="A web app that registers a guest car on a visitor parking form, renews it daily and emails the confirmation. Cloudflare Worker and D1.">
+<meta property="og:image" content="https://endyland.com/projects/parking-app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three screens of the guest parking app with sample data: saved cars, a registration in progress and past stays.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guest parking app - Ayan Basheer">
+<meta name="twitter:description" content="A web app that registers a guest car on a visitor parking form, renews it daily and emails the confirmation. Cloudflare Worker and D1.">
+<meta name="twitter:image" content="https://endyland.com/projects/parking-app/img/og.jpg">
+<meta name="twitter:image:alt" content="Three screens of the guest parking app with sample data: saved cars, a registration in progress and past stays.">
+<meta name="theme-color" content="#EFE3C8">
+<meta name="color-scheme" content="light">
+<script src="/shared/nav.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/base.css">
+<link rel="stylesheet" href="/shared/project.css">
+<link rel="stylesheet" href="/projects/project-theme.css">
+<link rel="stylesheet" href="/projects/parking-app/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://endyland.com/projects/parking-app/#webpage","url":"https://endyland.com/projects/parking-app/","name":"Guest parking app - Ayan Basheer","description":"A web app that registers a guest car on a visitor parking form, renews it daily and emails the confirmation. Cloudflare Worker and D1.","inLanguage":"en","isPartOf":{"@id":"https://endyland.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://endyland.com/projects/parking-app/img/og.jpg","width":1200,"height":630},"mainEntity":{"@id":"https://endyland.com/projects/parking-app/#main"}},{"@type":"CreativeWork","@id":"https://endyland.com/projects/parking-app/#main","name":"Guest parking app","description":"A web app that registers a guest car on a visitor parking form, renews it daily and emails the confirmation. Cloudflare Worker and D1.","url":"https://endyland.com/projects/parking-app/","inLanguage":"en","author":{"@id":"https://endyland.com/#person"},"image":"https://endyland.com/projects/parking-app/img/og.jpg","mainEntityOfPage":{"@id":"https://endyland.com/projects/parking-app/#webpage"},"dateCreated":"2026"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://endyland.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://endyland.com/projects/"},{"@type":"ListItem","position":3,"name":"Guest parking app","item":"https://endyland.com/projects/parking-app/"}]}]}</script>
+</head>
+<body class="proj-page proj-parking">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" data-tone="dark">
+  <div class="bar-in">
+    <a class="bar-brand" href="/">endyland</a>
+    <button class="bar-menu" type="button" aria-expanded="false" aria-controls="bar-nav"><i aria-hidden="true"></i><span>Menu</span></button>
+    <nav class="bar-nav" id="bar-nav" aria-label="Sections">
+      <ul>
+      <li><a href="/web-design/">Web design</a></li>
+      <li><a href="/research/">Research</a></li>
+      <li><a href="/startup-work/">Startup work</a></li>
+      <li><a href="/projects/" aria-current="true">Projects</a></li>
+      <li><a href="/experience/">Experience</a></li>
+      <li><a href="/education/">Education</a></li>
+      <li><a href="/code/">Code</a></li>
+      </ul>
+      <span class="bar-ind" aria-hidden="true"></span>
+    </nav>
+    <span class="bar-progress" aria-hidden="true"><i></i></span>
+  </div>
+</header>
+
+<main id="main" class="proj">
+  <nav class="proj-crumbs" aria-label="Breadcrumb"><ol><li><a class="back-link" href="/projects/">Projects</a></li><li><span>Guest parking app</span></li></ol></nav>
+
+  <header class="proj-hero">
+    <div class="proj-intro" data-reveal="rise">
+      <h1>Guest parking app</h1>
+      <p class="proj-summary">Pick a saved car and a number of days. The app registers it for guest parking, renews it every day and emails the confirmation.</p>
+      <p class="proj-facts">Built with TypeScript on Cloudflare Workers and D1 in 2026. Every name, plate and code in the pictures is invented, and the screens come from a local copy with a stand-in for the parking form.</p>
+    </div>
+    <figure class="proj-hero-media"><div class="shot"><picture><source media="(max-width:640px)" srcset="img/hero-m.webp" width="700" height="1195"><img src="img/hero.webp" width="1600" height="800" alt="Cards from the app with sample data: two saved cars, a confirmed stay with its code and QR image, a registration in progress and two past stays." fetchpriority="high" decoding="async"></picture></div></figure>
+  </header>
+
+  <section class="proj-section" id="overview" aria-labelledby="overview-h">
+    <h2 id="overview-h">What it is</h2>
+    <p>The visitor parking form it works with issues a permit for 24 hours. A guest who stays several days would have to fill it in again each day. This app does that for them, for stays of up to 14 days.</p>
+    <p>It began as a Python app running on a Mac. It now runs as a Cloudflare Worker, with the same pages, forms, emails and renewal rules.</p>
+  </section>
+
+  <section class="proj-section" id="profiles" aria-labelledby="profiles-h">
+    <h2 id="profiles-h">Saved profiles</h2>
+    <div class="pair">
+      <div>
+        <p>Each person has a private page behind a random link. There is no password, so the link is the key.</p>
+        <p>A profile holds a name, email, plate, state, make, model and color. Starting a stay takes a number of days and one button. A profile with missing details cannot start a stay until it is filled in.</p>
+        <p>A one-off form covers a car that is not saved. Starting a new stay for a plate stops the one already running for it.</p>
+      </div>
+      <figure class="figure"><div class="shot" data-reveal="unmask"><img src="img/profiles.webp" width="700" height="736" alt="A card titled Who is coming with two sample profiles, Alex and Sam, each with a car, a days field and a Save my spot button." loading="lazy" decoding="async"></div><figcaption>Saved profiles with sample cars.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="proj-section" id="stays" aria-labelledby="stays-h">
+    <h2 id="stays-h">A stay, start to finish</h2>
+    <p>Pressing the button saves the stay as waiting. The next scheduled run, within a minute, registers it. The page refreshes itself until the code and QR image appear.</p>
+    <div class="pair">
+      <div>
+        <h3>Daily renewal</h3>
+        <ul class="plain-list">
+          <li>A scheduled job runs every minute and looks at the live stays.</li>
+          <li>It renews a stay once the current permit has run out and more than 30 minutes of the stay remain.</li>
+          <li>The form refuses a new permit while one is live, so renewal comes just after expiry, with a short gap.</li>
+          <li>A stay is marked done when its last permit runs out.</li>
+          <li>A registration counts only if the result page shows both a confirmation code and a QR image.</li>
+          <li>Done staying ends renewals, even if a registration is running at that moment.</li>
+        </ul>
+      </div>
+      <figure class="figure"><div class="shot" data-reveal="unmask"><img src="img/active.webp" width="700" height="844" alt="A card for the sample plate DEMO123 reading You are all set, with the time the spot is saved until, a sample confirmation code, a QR image and a Done staying button." loading="lazy" decoding="async"></div><figcaption>A confirmed stay. The code and QR image are samples.</figcaption></figure>
+    </div>
+    <div class="pair">
+      <div>
+        <h3>Retries</h3>
+        <ul class="plain-list">
+          <li>A failed try is repeated 10 minutes later, up to 5 tries.</li>
+          <li>An email goes out on the first failure and on the fifth, when it stops.</li>
+          <li>A success resets the count.</li>
+          <li>When the daily browser allowance is used up, renewals wait for it to reset instead of counting as failures.</li>
+        </ul>
+      </div>
+      <figure class="figure"><div class="shot" data-reveal="unmask"><img src="img/failed.webp" width="700" height="308" alt="A card for the sample plate DEMO123 showing a failed registration: the visitor form did not load." loading="lazy" decoding="async"></div><figcaption>What the page shows after the last try, with a sample error.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="proj-section" id="email" aria-labelledby="email-h">
+    <h2 id="email-h">The confirmation email</h2>
+    <div class="pair">
+      <div>
+        <p>After each registration and renewal, the app emails the car, the time it is covered until, the end of the stay, the confirmation code and the QR image. The message has a plain text part and a designed one.</p>
+        <p>The Worker has its own small mail client and sends through Gmail over an encrypted connection. Each message is copied to the owner. If sending fails, it is logged and the registration still stands.</p>
+      </div>
+      <figure class="figure"><div class="shot" data-reveal="unmask"><img src="img/email.webp" width="720" height="1096" alt="A confirmation email for a sample car: covered until a date, stay end date, a sample confirmation code, a QR image and a note that the app will try to renew." loading="lazy" decoding="async"></div><figcaption>The body of a confirmation email, filled with sample values.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="proj-section" id="api" aria-labelledby="api-h">
+    <h2 id="api-h">The API</h2>
+    <p>The routes are plain HTTP. Reads use GET and changes use POST with form fields. A successful change redirects back to the page, so the app answers with HTML and not JSON.</p>
+    <div class="table-wrap"><table class="facts"><thead><tr><th scope="col">Route</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>GET /</code></td><td>The start page, where a new person asks for their own page. A browser that already has one is sent straight to it.</td></tr><tr><td><code>POST /start</code></td><td>Makes a page with a new random private link. Capped at 30 new pages a day.</td></tr><tr><td><code>GET /u/&lt;token&gt;</code></td><td>The private page: saved profiles, current stays, past stays and a form for a one-off car.</td></tr><tr><td><code>POST /u/&lt;token&gt;/register</code></td><td>Starts a stay for a car typed into the one-off form.</td></tr><tr><td><code>POST /u/&lt;token&gt;/again/&lt;id&gt;</code></td><td>Starts a new stay with the details of an earlier one.</td></tr><tr><td><code>POST /u/&lt;token&gt;/profile/new</code></td><td>Saves a new profile.</td></tr><tr><td><code>POST /u/&lt;token&gt;/profile/&lt;id&gt;/save</code></td><td>Updates a profile.</td></tr><tr><td><code>POST /u/&lt;token&gt;/profile/&lt;id&gt;/delete</code></td><td>Removes a profile.</td></tr><tr><td><code>POST /u/&lt;token&gt;/profile/&lt;id&gt;/go</code></td><td>Starts a stay from a saved profile.</td></tr><tr><td><code>GET /u/&lt;token&gt;/qr/&lt;id&gt;</code></td><td>Returns the QR image for a stay as a PNG.</td></tr><tr><td><code>POST /u/&lt;token&gt;/stop/&lt;id&gt;</code></td><td>Done staying. No more renewals for that stay.</td></tr><tr><td><code>GET /app.js</code></td><td>A small script that remembers this device&#8217;s page.</td></tr><tr><td><code>GET /robots.txt</code></td><td>Tells search engines to stay out.</td></tr></tbody></table></div>
+    <ul class="plain-list">
+      <li>Every query on a private page is limited to that page&#8217;s own records. An unknown link gets a 404.</li>
+      <li>Responses block search indexing, framing and referrers and set a content security policy. Private pages are never cached.</li>
+    </ul>
+  </section>
+
+  <section class="proj-section" id="flow" aria-labelledby="flow-h">
+    <h2 id="flow-h">Where it runs</h2>
+    <p>A Cloudflare Worker serves the pages and runs the schedule. D1, Cloudflare&#8217;s SQL database, holds the pages, profiles, stays and QR images. The visitor form has no API here, so a headless browser fills it in step by step.</p>
+    <figure class="figure arch-box">
+      <svg class="arch arch-wide" viewBox="0 0 960 470" role="img" aria-label="Flow. A browser sends forms to a Cloudflare Worker, which reads and writes a D1 database. A cron trigger runs the Worker every minute. When a stay needs a permit, the Worker drives a headless browser through a third-party visitor form, saves the code and QR image, and emails them through Gmail." xmlns="http://www.w3.org/2000/svg"><defs><marker id="pw" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><path class="e" d="M230,60 H338" marker-end="url(#pw)" marker-start="url(#pw)"/><path class="e" d="M600,60 H708" marker-end="url(#pw)" marker-start="url(#pw)"/><path class="e" d="M470,114 V208" marker-end="url(#pw)"/><path class="e" d="M230,260 H300 V90 H338" marker-end="url(#pw)"/><path class="e d" d="M600,260 H708" marker-end="url(#pw)" marker-start="url(#pw)"/><g class="n"><rect x="10" y="10" width="220" height="104" rx="4"/><text class="nt" x="24" y="38">Browser</text><text class="ns" x="24" y="61">private page,</text><text class="ns" x="24" y="81">plain HTML forms</text></g><g class="n"><rect x="340" y="10" width="260" height="104" rx="4"/><text class="nt" x="354" y="38">Cloudflare Worker</text><text class="ns" x="354" y="61">routes, renewal rules,</text><text class="ns" x="354" y="81">emails</text></g><g class="n"><rect x="710" y="10" width="240" height="104" rx="4"/><text class="nt" x="724" y="38">D1 database</text><text class="ns" x="724" y="61">profiles, stays,</text><text class="ns" x="724" y="81">codes, QR images</text></g><g class="n"><rect x="10" y="210" width="220" height="104" rx="4"/><text class="nt" x="24" y="238">Cron trigger</text><text class="ns" x="24" y="261">every minute</text></g><g class="n"><rect x="340" y="210" width="260" height="104" rx="4"/><text class="nt" x="354" y="238">Headless browser</text><text class="ns" x="354" y="261">Cloudflare Browser Run,</text><text class="ns" x="354" y="281">fills in the form</text></g><g class="n"><rect x="710" y="210" width="240" height="104" rx="4"/><text class="nt" x="724" y="238">Visitor form</text><text class="ns" x="724" y="261">third-party web page,</text><text class="ns" x="724" y="281">one permit per 24 hours</text></g><path class="e" d="M340,106 H320 V410 H338" marker-end="url(#pw)"/><g class="n"><rect x="340" y="358" width="260" height="104" rx="4"/><text class="nt" x="354" y="386">Gmail SMTP</text><text class="ns" x="354" y="409">code and QR image,</text><text class="ns" x="354" y="429">or a failure notice</text></g><path class="e" d="M600,410 H708" marker-end="url(#pw)"/><g class="n"><rect x="710" y="358" width="240" height="104" rx="4"/><text class="nt" x="724" y="386">Inbox</text><text class="ns" x="724" y="409">of the person</text><text class="ns" x="724" y="429">who is staying</text></g><circle class="pk" r="6" cx="0" cy="0" visibility="hidden"><set attributeName="visibility" to="visible" begin="3s"/><animateMotion dur="5s" begin="3s" repeatCount="indefinite" calcMode="linear" path="M340,106 H320 V410 H710"/></circle><circle class="pk" r="6" cx="0" cy="0" visibility="hidden"><set attributeName="visibility" to="visible" begin="0s"/><animateMotion dur="5s" begin="0s" repeatCount="indefinite" calcMode="linear" path="M230,60 H470 H710"/></circle><circle class="pk" r="6" cx="0" cy="0" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.2s"/><animateMotion dur="7s" begin="1.2s" repeatCount="indefinite" calcMode="linear" path="M230,260 H300 V90 H470 V210 V260 H710"/></circle></svg>
+      <svg class="arch arch-tall" viewBox="0 0 360 810" role="img" aria-label="Flow. A browser sends forms to a Cloudflare Worker, which reads and writes a D1 database. A cron trigger runs the Worker every minute. When a stay needs a permit, the Worker drives a headless browser through a third-party visitor form, saves the code and QR image, and emails them through Gmail." xmlns="http://www.w3.org/2000/svg"><defs><marker id="pt" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" class="ah"/></marker></defs><path class="e" d="M180,100 V138" marker-end="url(#pt)" marker-start="url(#pt)"/><path class="e" d="M180,240 V278" marker-end="url(#pt)" marker-start="url(#pt)"/><path class="e" d="M320,190 H348 V470 H322" marker-end="url(#pt)"/><path class="e d" d="M180,520 V558" marker-end="url(#pt)" marker-start="url(#pt)"/><path class="e" d="M40,190 H12 V750 H38" marker-end="url(#pt)"/><g class="n"><rect x="40" y="10" width="280" height="90" rx="4"/><text class="nt" x="54" y="38">Browser</text><text class="ns" x="54" y="61">private page, plain HTML forms</text></g><g class="n"><rect x="40" y="140" width="280" height="100" rx="4"/><text class="nt" x="54" y="168">Cloudflare Worker</text><text class="ns" x="54" y="191">routes and renewal rules,</text><text class="ns" x="54" y="211">run by cron every minute</text></g><g class="n"><rect x="40" y="280" width="280" height="90" rx="4"/><text class="nt" x="54" y="308">D1 database</text><text class="ns" x="54" y="331">profiles, stays, codes, QR images</text></g><g class="n"><rect x="40" y="420" width="280" height="100" rx="4"/><text class="nt" x="54" y="448">Headless browser</text><text class="ns" x="54" y="471">Cloudflare Browser Run,</text><text class="ns" x="54" y="491">fills in the form</text></g><g class="n"><rect x="40" y="560" width="280" height="90" rx="4"/><text class="nt" x="54" y="588">Visitor form</text><text class="ns" x="54" y="611">third-party, 24 hour permit</text></g><g class="n"><rect x="40" y="700" width="280" height="100" rx="4"/><text class="nt" x="54" y="728">Gmail SMTP to inbox</text><text class="ns" x="54" y="751">code and QR image,</text><text class="ns" x="54" y="771">or a failure notice</text></g><circle class="pk" r="6" cx="0" cy="0" visibility="hidden"><set attributeName="visibility" to="visible" begin="0s"/><animateMotion dur="3s" begin="0s" repeatCount="indefinite" calcMode="linear" path="M180,100 V280"/></circle><circle class="pk" r="6" cx="0" cy="0" visibility="hidden"><set attributeName="visibility" to="visible" begin="1s"/><animateMotion dur="5s" begin="1s" repeatCount="indefinite" calcMode="linear" path="M320,190 H348 V470 H180 V560"/></circle><circle class="pk" r="6" cx="0" cy="0" visibility="hidden"><set attributeName="visibility" to="visible" begin="2.5s"/><animateMotion dur="4s" begin="2.5s" repeatCount="indefinite" calcMode="linear" path="M40,190 H12 V750 H40"/></circle></svg>
+    </figure>
+    <p>A lock in the database lets only one scheduled run drive the browser at a time. Tests run in the Workers runtime with a local database and a fake browser, so they never open the real form. They also check that pages and emails match what the Python version produced.</p>
+  </section>
+
+  <section class="proj-section last" id="limits" aria-labelledby="limits-h">
+    <h2 id="limits-h">Limits</h2>
+    <ul class="plain-list">
+      <li>A new stay can wait up to a minute for the next scheduled run.</li>
+      <li>The free Cloudflare plan allows 10 browser minutes a day, which bounds how many registrations can run.</li>
+      <li>A change to the visitor form&#8217;s layout can break registration until the steps are updated.</li>
+      <li>Anyone who has a private link can use that page.</li>
+    </ul>
+  </section>
+
+  <p class="proj-back"><a class="back-link" href="/projects/">Back to Projects</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-in">
+    <p class="footer-copy">&copy; 2026 Ayan Basheer</p>
+    <ul>
+      <li><a href="https://github.com/abasheer-rion" rel="me noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ayanbasheer" rel="me noopener">LinkedIn</a></li>
+      <li><a href="/code/">Code</a></li>
+      <li><a href="/news/">News</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/terms/">Terms</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script type="module" src="/projects/parking-app/main.js"></script>
+</body>
+</html>

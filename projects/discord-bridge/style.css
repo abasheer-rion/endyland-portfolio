@@ -1,0 +1,23 @@
+/* Discord bridge page. Only this page loads this file, after /projects/project-theme.css. */
+
+/* Architecture diagram (inline SVG, two layouts), as on the Safe Home page. */
+.arch-fig .figure{margin:0}
+.arch{display:block;width:100%;height:auto;overflow:visible}
+.arch-tall{display:none;max-width:440px}
+.arch .n rect{fill:var(--p-surface);stroke:var(--p-ink);stroke-width:1.5;transition:fill .22s var(--bk-out)}
+.arch .nt{font:600 18px var(--p-body);fill:var(--p-ink);transition:fill .22s var(--bk-out)}
+.arch-tall .nt{font-size:16px}
+.arch .ns{font:400 15px var(--p-body);fill:var(--p-ink);transition:fill .22s var(--bk-out)}
+.arch .el{font:500 15px var(--p-body);fill:var(--p-mute)}
+.arch .e{fill:none;stroke:var(--p-ink);stroke-width:1.6;transition:stroke .22s var(--bk-out),stroke-width .22s var(--bk-out)}
+.arch .e.d{stroke:var(--bk-rust);stroke-dasharray:6 5}
+.arch .ah{fill:var(--p-ink)}
+.arch .pk{fill:var(--bk-brass);stroke:var(--p-ink);stroke-width:1}
+.arch .pk.d{fill:var(--bk-rust);stroke:none}
+@media (max-width:999px){
+  .arch-wide{display:none}
+  .arch-tall{display:block;margin:0 auto}
+}
+
+/* Send, store, ask beside the title. */
+.proj-discord-bridge .flow{max-width:1100px}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="tab-projects">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discord to Codex bridge - Ayan Basheer</title>
+<meta name="description" content="A local bridge that lets Codex search Discord messages and attachments that you choose to share, using a webhook and an MCP server.">
+<link rel="canonical" href="https://endyland.com/projects/discord-bridge/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Ayan Basheer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/shared/brand/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="endyland">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://endyland.com/projects/discord-bridge/">
+<meta property="og:title" content="Discord to Codex bridge - Ayan Basheer">
+<meta property="og:description" content="A local bridge that lets Codex search Discord messages and attachments that you choose to share, using a webhook and an MCP server.">
+<meta property="og:image" content="https://endyland.com/shared/brand/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="endyland logo on dark brown.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Discord to Codex bridge - Ayan Basheer">
+<meta name="twitter:description" content="A local bridge that lets Codex search Discord messages and attachments that you choose to share, using a webhook and an MCP server.">
+<meta name="twitter:image" content="https://endyland.com/shared/brand/og-default.png">
+<meta name="twitter:image:alt" content="endyland logo on dark brown.">
+<meta name="theme-color" content="#EFE3C8">
+<meta name="color-scheme" content="light">
+<script src="/shared/nav.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/base.css">
+<link rel="stylesheet" href="/shared/project.css">
+<link rel="stylesheet" href="/projects/project-theme.css">
+<link rel="stylesheet" href="/projects/discord-bridge/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://endyland.com/projects/discord-bridge/#webpage","url":"https://endyland.com/projects/discord-bridge/","name":"Discord to Codex bridge - Ayan Basheer","description":"A local bridge that lets Codex search Discord messages and attachments that you choose to share, using a webhook and an MCP server.","inLanguage":"en","isPartOf":{"@id":"https://endyland.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://endyland.com/shared/brand/og-default.png","width":1200,"height":630},"mainEntity":{"@id":"https://endyland.com/projects/discord-bridge/#main"}},{"@type":"TechArticle","@id":"https://endyland.com/projects/discord-bridge/#main","name":"Discord to Codex bridge","headline":"Discord to Codex bridge","description":"A local bridge that lets Codex search Discord messages and attachments that you choose to share, using a webhook and an MCP server.","url":"https://endyland.com/projects/discord-bridge/","inLanguage":"en","datePublished":"2026-12-02","author":{"@id":"https://endyland.com/#person"},"image":"https://endyland.com/shared/brand/og-default.png","mainEntityOfPage":{"@id":"https://endyland.com/projects/discord-bridge/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://endyland.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://endyland.com/projects/"},{"@type":"ListItem","position":3,"name":"Discord to Codex bridge","item":"https://endyland.com/projects/discord-bridge/"}]}]}</script>
+</head>
+<body class="proj-page proj-discord-bridge">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" data-tone="dark">
+  <div class="bar-in">
+    <a class="bar-brand" href="/">endyland</a>
+    <button class="bar-menu" type="button" aria-expanded="false" aria-controls="bar-nav"><i aria-hidden="true"></i><span>Menu</span></button>
+    <nav class="bar-nav" id="bar-nav" aria-label="Sections">
+      <ul>
+      <li><a href="/web-design/">Web design</a></li>
+      <li><a href="/research/">Research</a></li>
+      <li><a href="/startup-work/">Startup work</a></li>
+      <li><a href="/projects/" aria-current="true">Projects</a></li>
+      <li><a href="/experience/">Experience</a></li>
+      <li><a href="/education/">Education</a></li>
+      <li><a href="/code/">Code</a></li>
+      </ul>
+      <span class="bar-ind" aria-hidden="true"></span>
+    </nav>
+    <span class="bar-progress" aria-hidden="true"><i></i></span>
+  </div>
+</header>
+
+<main id="main" class="proj">
+  <nav class="proj-crumbs" aria-label="Breadcrumb"><ol><li><a class="back-link" href="/projects/">Projects</a></li><li><span>Discord to Codex bridge</span></li></ol></nav>
+
+  <header class="proj-hero">
+    <div class="proj-intro" data-reveal="rise">
+      <h1>Discord to Codex bridge</h1>
+      <p class="proj-summary">Pick a message in Discord, send it to Codex, then ask Codex to search it or open its attachments.</p>
+      <p class="proj-facts">2026. Python, FastMCP, Starlette, SQLite and the Discord API.</p>
+    </div>
+    <div class="proj-hero-media" data-reveal="rise">
+      <ol class="flow" style="--cols:3">
+        <li class="flow-col" style="--i:0"><div class="node"><b>Send</b><span>Right click a message in Discord and choose Apps, then Send to Codex.</span></div></li>
+        <li class="flow-col" style="--i:1"><div class="node"><b>Store</b><span>A small server on the same computer checks the request and keeps the message and its files.</span></div></li>
+        <li class="flow-col" style="--i:2"><div class="node"><b>Ask</b><span>Codex searches what was shared and fetches an attachment when it needs one.</span></div></li>
+      </ol>
+    </div>
+  </header>
+
+  <section class="proj-section" id="flow" aria-labelledby="flow-h">
+    <h2 id="flow-h">How a message gets there</h2>
+    <figure class="figure arch-fig"><svg class="arch arch-wide" viewBox="0 0 1100 490" role="img" aria-label="A message picked in Discord goes over HTTPS to a webhook on my computer, which stores it with its attachments. Codex reads them through an MCP server. The MCP server can also read allowed channels through a bot, and post if that is turned on."><defs><marker id="ah-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs><g class="n"><rect x="10" y="40" width="250" height="96" rx="6"/><text class="nt" x="135.0" y="72.0" text-anchor="middle">Discord</text><text class="ns" x="135.0" y="94.0" text-anchor="middle">Send to Codex on</text><text class="ns" x="135.0" y="116.0" text-anchor="middle">a message</text></g><g class="n"><rect x="425" y="40" width="250" height="96" rx="6"/><text class="nt" x="550.0" y="72.0" text-anchor="middle">Webhook</text><text class="ns" x="550.0" y="94.0" text-anchor="middle">checks signature</text><text class="ns" x="550.0" y="116.0" text-anchor="middle">and owner</text></g><g class="n"><rect x="840" y="40" width="250" height="96" rx="6"/><text class="nt" x="965.0" y="72.0" text-anchor="middle">Local inbox</text><text class="ns" x="965.0" y="94.0" text-anchor="middle">SQLite: messages</text><text class="ns" x="965.0" y="116.0" text-anchor="middle">and attachments</text></g><g class="n"><rect x="840" y="300" width="250" height="96" rx="6"/><text class="nt" x="965.0" y="332.0" text-anchor="middle">MCP server</text><text class="ns" x="965.0" y="354.0" text-anchor="middle">search, read,</text><text class="ns" x="965.0" y="376.0" text-anchor="middle">download</text></g><g class="n"><rect x="425" y="300" width="250" height="96" rx="6"/><text class="nt" x="550.0" y="332.0" text-anchor="middle">Codex</text><text class="ns" x="550.0" y="354.0" text-anchor="middle">asks for what</text><text class="ns" x="550.0" y="376.0" text-anchor="middle">it needs</text></g><g class="n"><rect x="10" y="300" width="250" height="96" rx="6"/><text class="nt" x="135.0" y="332.0" text-anchor="middle">Server channels</text><text class="ns" x="135.0" y="354.0" text-anchor="middle">only the IDs</text><text class="ns" x="135.0" y="376.0" text-anchor="middle">on an allow list</text></g><path class="e" d="M260 88H425" marker-end="url(#ah-w)"/><circle class="pk" r="5"><animateMotion dur="2.6s" begin="0s" repeatCount="indefinite" path="M260 88H425"/></circle><text class="el" x="342" y="76" text-anchor="middle">HTTPS</text><path class="e" d="M675 88H840" marker-end="url(#ah-w)"/><circle class="pk" r="5"><animateMotion dur="2.6s" begin="0.6s" repeatCount="indefinite" path="M675 88H840"/></circle><text class="el" x="757" y="76" text-anchor="middle">save</text><path class="e" d="M965 136V300" marker-end="url(#ah-w)"/><circle class="pk" r="5"><animateMotion dur="2.6s" begin="1.2s" repeatCount="indefinite" path="M965 136V300"/></circle><text class="el" x="950" y="224" text-anchor="end">read</text><path class="e" d="M840 348H675" marker-end="url(#ah-w)"/><circle class="pk" r="5"><animateMotion dur="2.2s" begin="1.8s" repeatCount="indefinite" path="M840 348H675"/></circle><text class="el" x="757" y="336" text-anchor="middle">stdio</text><path class="e d" d="M965 396V450H135V396" marker-end="url(#ah-w)"/><circle class="pk d" r="5"><animateMotion dur="5.5s" begin="0s" repeatCount="indefinite" path="M965 396V450H135V396"/></circle><text class="el" x="550" y="476" text-anchor="middle">optional bot: read history, post only if turned on</text></svg><svg class="arch arch-tall" viewBox="0 0 400 745" role="img" aria-label="A message picked in Discord goes over HTTPS to a webhook on my computer, which stores it with its attachments. Codex reads them through an MCP server. The MCP server can also read allowed channels through a bot, and post if that is turned on."><defs><marker id="ah-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs><g class="n"><rect x="60" y="10" width="280" height="90" rx="6"/><text class="nt" x="200.0" y="39.0" text-anchor="middle">Discord</text><text class="ns" x="200.0" y="61.0" text-anchor="middle">Send to Codex on</text><text class="ns" x="200.0" y="83.0" text-anchor="middle">a message</text></g><g class="n"><rect x="60" y="160" width="280" height="90" rx="6"/><text class="nt" x="200.0" y="189.0" text-anchor="middle">Webhook</text><text class="ns" x="200.0" y="211.0" text-anchor="middle">checks signature</text><text class="ns" x="200.0" y="233.0" text-anchor="middle">and owner</text></g><g class="n"><rect x="60" y="310" width="280" height="90" rx="6"/><text class="nt" x="200.0" y="339.0" text-anchor="middle">Local inbox</text><text class="ns" x="200.0" y="361.0" text-anchor="middle">SQLite: messages</text><text class="ns" x="200.0" y="383.0" text-anchor="middle">and attachments</text></g><g class="n"><rect x="60" y="460" width="280" height="90" rx="6"/><text class="nt" x="200.0" y="489.0" text-anchor="middle">MCP server</text><text class="ns" x="200.0" y="511.0" text-anchor="middle">search, read,</text><text class="ns" x="200.0" y="533.0" text-anchor="middle">download</text></g><g class="n"><rect x="60" y="610" width="280" height="90" rx="6"/><text class="nt" x="200.0" y="639.0" text-anchor="middle">Codex</text><text class="ns" x="200.0" y="661.0" text-anchor="middle">asks for what</text><text class="ns" x="200.0" y="683.0" text-anchor="middle">it needs</text></g><path class="e" d="M200 100V160" marker-end="url(#ah-t)"/><circle class="pk" r="5"><animateMotion dur="1.8s" begin="0s" repeatCount="indefinite" path="M200 100V160"/></circle><text class="el" x="212" y="135" text-anchor="start">HTTPS</text><path class="e" d="M200 250V310" marker-end="url(#ah-t)"/><circle class="pk" r="5"><animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite" path="M200 250V310"/></circle><text class="el" x="212" y="285" text-anchor="start">save</text><path class="e" d="M200 400V460" marker-end="url(#ah-t)"/><circle class="pk" r="5"><animateMotion dur="1.8s" begin="0.8s" repeatCount="indefinite" path="M200 400V460"/></circle><text class="el" x="212" y="435" text-anchor="start">read</text><path class="e" d="M200 550V610" marker-end="url(#ah-t)"/><circle class="pk" r="5"><animateMotion dur="1.8s" begin="1.2s" repeatCount="indefinite" path="M200 550V610"/></circle><text class="el" x="212" y="585" text-anchor="start">stdio</text><path class="e d" d="M340 505H380V55H340" marker-end="url(#ah-t)"/><circle class="pk d" r="5"><animateMotion dur="5s" begin="0s" repeatCount="indefinite" path="M340 505H380V55H340"/></circle><text class="el" x="200" y="732" text-anchor="middle">Dashed: optional bot, allowed channels</text></svg></figure>
+    <p>The command is installed on a user account, so it also works in direct messages and group chats. Through this command, the app receives only the message that was picked.</p>
+    <p>The other side is an MCP server, the plug-in interface Codex uses for tools. It can search shared messages, page through the history of allowed server channels with a bot and return an attachment as a file.</p>
+  </section>
+
+  <section class="proj-section" id="limits" aria-labelledby="limits-h">
+    <h2 id="limits-h">What it refuses</h2>
+    <ul class="plain-list">
+      <li>Requests without a valid Discord signature, or more than five minutes old.</li>
+      <li>Anyone other than the one configured owner.</li>
+      <li>Attachments over 8 MiB, or from any address other than Discord's file servers.</li>
+      <li>Channels that are not on the allow list.</li>
+      <li>Posting, unless it is switched on. When it is, mentions do not ping anyone.</li>
+    </ul>
+    <p>The webhook listens only on the computer itself. Discord reaches it through a tunnel or reverse proxy set up by whoever runs it, and the messages and files are stored on that computer.</p>
+  </section>
+
+  <section class="proj-section last" id="status" aria-labelledby="status-h">
+    <h2 id="status-h">Where it stands</h2>
+    <p>I wrote it on 2 December 2026, in two commits. It is a personal tool that runs from source after you create your own Discord app. It has no automated tests and no packaged release.</p>
+    <h3>More projects</h3>
+    <ul class="plain-list"><li><a href="/projects/gohighlevel-mcp/">GoHighLevel MCP server</a></li><li><a href="/projects/endyland-infra/">endyland infrastructure</a></li></ul>
+  </section>
+
+  <p class="proj-back"><a class="back-link" href="/projects/">Back to Projects</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-in">
+    <p class="footer-copy">&copy; 2026 Ayan Basheer</p>
+    <ul>
+      <li><a href="https://github.com/abasheer-rion" rel="me noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ayanbasheer" rel="me noopener">LinkedIn</a></li>
+      <li><a href="/code/">Code</a></li>
+      <li><a href="/news/">News</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/terms/">Terms</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script type="module" src="/projects/discord-bridge/main.js"></script>
+</body>
+</html>
