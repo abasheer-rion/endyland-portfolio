@@ -159,6 +159,7 @@ function render(selected) {
   renderDetail();
 }
 
+const formResetCounters = [];
 for (const type of lists) {
   const field = element('fieldset');
   const label = labels[type];
@@ -167,16 +168,44 @@ for (const type of lists) {
     + '<label>Paste usernames <textarea name="' + type + 'Text" rows="2" placeholder="One per line or comma separated"></textarea></label>'
     + '<label>Instagram JSON files <input name="' + type + 'Files" type="file" accept=".json,application/json" multiple></label>'
     + '<label><input name="' + type + 'Complete" type="checkbox"> I included the full list, even if it is empty</label>';
+  const textarea = field.querySelector('textarea');
+  const count = element('output', '0 unique usernames pasted', 'muted');
+  textarea.after(count);
+  textarea.addEventListener('input', () => {
+    const usernames = textarea.value.trim().split(/[\s,]+/).filter(Boolean);
+    try {
+      const total = new Set(usernames.map(handle)).size;
+      count.textContent = number.format(total) + (total === 1 ? ' unique username pasted' : ' unique usernames pasted');
+    } catch {
+      count.textContent = 'Paste usernames only, separated by a new line or comma.';
+    }
+  });
+  formResetCounters.push(() => { count.textContent = '0 unique usernames pasted'; });
   $('inputs').append(field);
 }
 const form = $('snapshot');
 const editor = $('editor');
+const profile = $('ig-profile');
+const accountField = form.elements.account;
+function updateProfileLink() {
+  if (!profile) return;
+  try {
+    profile.href = 'https://www.instagram.com/' + handle(accountField.value) + '/';
+    profile.hidden = false;
+  } catch {
+    profile.removeAttribute('href');
+    profile.hidden = true;
+  }
+}
+accountField.addEventListener('input', updateProfileLink);
 $('open').onclick = () => {
   form.reset();
+  for (const reset of formResetCounters) reset();
   form.elements.account.value = $('accounts').value;
   const now = new Date();
   form.elements.at.value = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
   $('form-error').textContent = '';
+  updateProfileLink();
   editor.showModal();
 };
 $('close').onclick = () => editor.close();
@@ -265,3 +294,5 @@ try {
   $('notice').textContent = 'Followlog could not read your browser storage.';
 }
 render();
+
+if (new URLSearchParams(location.search).get('capture') === '1') $('open').click();
