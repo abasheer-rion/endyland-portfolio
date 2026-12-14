@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Followlog | Endyland</title>
+  <meta name="description" content="Compare Instagram follower and following snapshots with a browser-based dashboard.">
+  <link rel="canonical" href="https://endyland.com/projects/followlog/">
+  <link rel="stylesheet" href="/shared/base.css">
+  <script src="/shared/nav.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body class="followlog-page">
+<a class="skip" href="#main">Skip to content</a>
+  <header class="bar" data-tone="dark">
+  <div class="bar-in">
+    <a class="bar-brand" href="/">endyland</a>
+    <button class="bar-menu" type="button" aria-expanded="false" aria-controls="bar-nav"><i aria-hidden="true"></i><span>Menu</span></button>
+    <nav class="bar-nav" id="bar-nav" aria-label="Sections">
+      <ul>
+      <li><a href="/web-design/">Web design</a></li>
+      <li><a href="/research/">Research</a></li>
+      <li><a href="/startup-work/">Startup work</a></li>
+      <li><a href="/projects/" aria-current="true">Projects</a></li>
+      <li><a href="/experience/">Experience</a></li>
+      <li><a href="/education/">Education</a></li>
+      <li><a href="/code/">Code</a></li>
+      </ul>
+      <span class="bar-ind" aria-hidden="true"></span>
+    </nav>
+    <span class="bar-progress" aria-hidden="true"><i></i></span>
+  </div>
+</header>
+  <main id="main" class="followlog">
+    <a class="back-link" href="/projects/">Back to projects</a>
+    <div class="intro"><div><h1>Audience history</h1><p>See how your Instagram followers and following change over time.</p></div><button id="open" type="button">Add snapshot</button></div>
+    <div class="toolbar"><label>Account <select id="accounts" aria-label="Account"></select></label><button class="secondary" id="backup" type="button">Download backup</button><label class="import-label" for="restore">Restore backup</label><input class="sr-only" type="file" id="restore" accept=".json,application/json"></div>
+    <p class="muted" id="notice" role="status"></p>
+    <section id="empty" class="sheet empty"><h2>Start with a snapshot</h2><p>Enter the counts you see or add complete lists to compare usernames.</p></section>
+    <div id="dashboard" hidden>
+      <section class="sheet"><h2>Account totals</h2><div id="totals" class="totals"></div></section>
+      <section class="sheet detail">
+        <div class="section-head"><h2>Relationships</h2><label>Show <select id="direction"><option value="followers">Followers</option><option value="following">Following</option></select></label></div>
+        <p class="muted" id="coverage"></p>
+        <h3>Changes between snapshots</h3><div id="events"></div>
+        <div class="section-head list-head"><h3>Latest complete list</h3><input id="search" type="search" placeholder="Search usernames" aria-label="Search usernames"></div><div id="members"></div>
+      </section>
+    </div>
+    <p class="snapshot-privacy">Snapshots stay in this browser. Use a backup to move them between devices.</p>
+  </main>
+  <dialog id="editor">
+    <form id="snapshot">
+      <div class="section-head"><h2>Add snapshot</h2><button class="secondary" id="close" type="button" aria-label="Close">Close</button></div>
+      <div class="fields">
+        <label>Instagram username <input name="account" placeholder="@username" required maxlength="31"></label>
+        <label>Observed at <input name="at" type="datetime-local" required></label>
+      </div>
+      <p class="muted">Use the date the counts were read or the export was generated. Confirm a list only if it includes every username.</p>
+      <div id="inputs"></div>
+      <p id="form-error" role="alert"></p>
+      <button type="submit">Save snapshot</button>
+    </form>
+  </dialog>
+<footer class="site-footer">
+  <div class="footer-in">
+    <p class="footer-copy">&copy; 2026 Ayan Basheer</p>
+    <ul>
+      <li><a href="https://github.com/abasheer-rion" rel="me noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/ayanbasheer" rel="me noopener">LinkedIn</a></li>
+      <li><a href="/code/">Code</a></li>
+      <li><a href="/news/">News</a></li>
+      <li><a href="/#contact">Contact</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/terms/">Terms</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
