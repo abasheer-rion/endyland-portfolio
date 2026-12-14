@@ -1,0 +1,12 @@
+.followlog-overview .followlog-hero{display:block;padding-bottom:clamp(28px,5vw,64px)}
+.followlog-overview .followlog-hero .proj-summary{max-width:37ch}
+.followlog-overview .followlog-section{padding:clamp(30px,5vw,64px) 0}
+.followlog-overview .followlog-table{max-width:100%;border:1px solid var(--p-line);border-radius:6px;overflow-x:auto;background:var(--fig-bg)}
+.followlog-overview table{width:100%;min-width:40rem;border-collapse:collapse;text-align:left;font:inherit}
+.followlog-overview th,.followlog-overview td{border-bottom:1px solid var(--p-line);padding:.94rem 1.15rem;vertical-align:top}
+.followlog-overview th{font-weight:650}
+.followlog-overview thead th{background:var(--p-bg)}
+.followlog-overview tbody th{width:24%}
+.followlog-overview tbody tr:last-child>*{border-bottom:0}
+.followlog-overview .followlog-note{margin:1em 0 0;color:var(--p-mute,var(--p-ink));font-size:.9em}
+.followlog-overview .plain-list li+li{margin-top:.5em}

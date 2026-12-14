@@ -50,3 +50,5 @@ fieldset legend{font-weight:650}
 fieldset input[type=file]{max-width:100%}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:650px){.intro,.list-head{align-items:flex-start;flex-direction:column}.intro{margin-top:32px}.totals,.fields{grid-template-columns:1fr}.sheet{padding:16px}.toolbar>label:first-child{width:100%}table{font-size:.82rem}}
+
+.profile-check{margin:0 0 16px}.profile-check a{display:inline-block;margin-bottom:6px;color:var(--accent);font-weight:650}.profile-check p{margin:0}
