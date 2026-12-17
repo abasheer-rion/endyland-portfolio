@@ -599,6 +599,18 @@
     ]
   },
   {
+    "slug": "relocate",
+    "tab": "projects",
+    "url": "/projects/relocate/",
+    "title": "ReLocate",
+    "parent": null,
+    "branded": false,
+    "theme": "tab-projects",
+    "theme_brief_path": "docs/themes/tab-projects.md",
+    "thumb": "/projects/relocate/img/thumb.webp",
+    "images": []
+  },
+  {
     "slug": "opendiag",
     "tab": "projects",
     "url": "/projects/opendiag/",
