@@ -5,6 +5,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000
 
 # Caching. Pages are revalidated every time (cheap: the server answers 304 when nothing changed).
 # CSS and JS keep the Pages default (revalidate, 304 when unchanged) so a deploy shows up at once.
