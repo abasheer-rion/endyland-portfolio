@@ -49,6 +49,12 @@ function hasWebGL2(soft) {
   } catch { return false; }
 }
 
+// Waits until the page has loaded and painted, then until the browser is idle. Heavy start-up (three.js, shaders) stays out of first paint.
+function whenIdle(fn) {
+  const go = () => (window.requestIdleCallback ? requestIdleCallback(() => fn(), { timeout: 1200 }) : setTimeout(fn, 200));
+  if (document.readyState === 'complete') go(); else addEventListener('load', () => setTimeout(go, 0), { once: true });
+}
+
 export function mountModel(el, { model, options = {} } = {}) {
   if (!el) return null;
   if (el.__stage) return el.__stage;
@@ -302,7 +308,7 @@ export function mountModel(el, { model, options = {} } = {}) {
   if ('IntersectionObserver' in window) {
     const loadIO = new IntersectionObserver((es) => {
       if (!es.some((e) => e.isIntersecting) || started) return;
-      started = true; loadIO.disconnect(); start();
+      started = true; loadIO.disconnect(); whenIdle(start);
     }, { rootMargin: '300px 0px' });
     const runIO = new IntersectionObserver((es) => { near = es[es.length - 1].isIntersecting; sync(); }, { rootMargin: '60px 0px' });
     loadIO.observe(el); runIO.observe(el); observers.push(loadIO, runIO);

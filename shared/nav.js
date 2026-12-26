@@ -12,10 +12,10 @@
 //    shrinks back into its card on the way up (class "vt-hero" on both ends, CSS in base.css).
 // 5. Loads shared/motion.js when the page uses data-reveal, data-reveal-group or data-depth.
 // 6. Runs the top bar (end of this file): condense, hide on scroll down, scroll speed, progress, tint, indicator,
-//    phone menu, and the Education and Code links.
+//    phone menu, and the Education, Code and Gallery links.
 (function () {
   document.documentElement.classList.add('js');
-  var order = ['', 'web-design', 'research', 'startup-work', 'projects', 'experience', 'education', 'code', 'news'];
+  var order = ['', 'web-design', 'research', 'startup-work', 'projects', 'experience', 'education', 'code', 'gallery', 'news'];
   // Where a URL sits: { tab: index in order, depth: 0 for a tab page, 1 for a project page }.
   function where(u) {
     try {
@@ -170,6 +170,13 @@
       eli.appendChild(ea);
       var codeA = list.querySelector('a[href="/code/"]');
       list.insertBefore(eli, codeA ? codeA.parentNode : null);
+    }
+    // Gallery link: every page carries it in its markup; this only covers a page that lost it.
+    if (list && !list.querySelector('a[href="/gallery/"]')) {
+      var gli = document.createElement('li'), ga = document.createElement('a');
+      ga.href = '/gallery/'; ga.textContent = 'Gallery';
+      if (/^\/gallery(\/|$)/.test(location.pathname)) ga.setAttribute('aria-current', 'page');
+      gli.appendChild(ga); list.appendChild(gli);
     }
     // News link: phone menu only (the desktop pill has no room for it; every footer carries it).
     if (list && !list.querySelector('a[href="/news/"]')) {

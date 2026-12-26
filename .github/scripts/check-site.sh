@@ -113,9 +113,11 @@ for page in $pages; do
   done
   n=$(echo "$nb" | grep -oE '<a ' | wc -l | tr -d ' ')
   echo "$nb" | grep -q 'href="/code/"' || err "$page top bar has no link to /code/"
-  # Six links, or seven where the page already carries Education (shared/nav.js adds it everywhere else).
-  if [ "$n" = 7 ]; then echo "$nb" | grep -q 'href="/education/"' || err "$page top bar has 7 links but none to /education/"
-  elif [ "$n" != 6 ]; then err "$page top bar nav has $n links, want 6 (or 7 with Education)"; fi
+  # Eight links: the five tabs, Education, Code and Gallery. Fewer where a page leans on shared/nav.js to add the rest.
+  if [ "$n" = 8 ]; then
+    echo "$nb" | grep -q 'href="/education/"' || err "$page top bar has 8 links but none to /education/"
+    echo "$nb" | grep -q 'href="/gallery/"' || err "$page top bar has 8 links but none to /gallery/"
+  elif [ "$n" != 6 ] && [ "$n" != 7 ]; then err "$page top bar nav has $n links, want 8 (or 6 or 7 where nav.js adds the rest)"; fi
   echo "$block" | grep -qE '<a class="bar-brand" href="/"' || err "$page top bar has no brand link home"
   echo "$block" | grep -q 'class="bar-menu"' || err "$page top bar has no menu button"
   grep -q 'class="site-footer"' "$page" || err "$page has no footer (footer.site-footer)"
@@ -203,6 +205,20 @@ if [ -f education/index.html ]; then
   if grep -qiE '\bGPA\b|grade point|student id|date of birth|semester hours|credit hours' education/index.html; then
     err "education/index.html mentions a GPA, grades, an ID, a birth date or credit hours"
   fi
+fi
+
+# 1d7b. The Gallery tab: every top bar carries its link, nav.js knows it, the sitemap lists it, and each photo is a
+# local WebP with alt text, width and height.
+if [ -f gallery/index.html ]; then
+  grep -q "'/gallery/'" shared/nav.js || err "shared/nav.js does not add the Gallery link to the top bar"
+  grep -q "<loc>https://endyland.com/gallery/</loc>" sitemap.xml || err "sitemap.xml does not list /gallery/"
+  for f in $(grep -rl --include='*.html' 'class="bar-nav"' . | grep -v '^./_'); do
+    grep -q '<li><a href="/gallery/"' "$f" || err "$f has a top bar without the Gallery link in its markup"
+  done
+  for img in $(grep -oE 'class="g-img" src="[^"]+"' gallery/index.html | sed -E 's/.*src="//; s/"$//'); do
+    [ -f "${img#/}" ] || err "gallery/index.html uses $img but the file is missing"
+  done
+  grep -oE '<img class="g-img"[^>]*>' gallery/index.html | grep -vqE 'alt="[^"]+"' && err "gallery/index.html has a photo with no alt text" || true
 fi
 
 # 1d8. News: data/news.json parses, each item is complete with a local picture, and the static HTML on /news/ and

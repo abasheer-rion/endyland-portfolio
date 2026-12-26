@@ -1,15 +1,15 @@
 # Search metadata
 
-> **Current as of:** 2026-12-25 (built and checked, not committed or deployed) · **Code:** `<head>` of every page, `sitemap.xml`, `robots.txt`, `shared/brand/og/`, `docs/make-og.py`, `docs/make-sitemap.py`, `.github/scripts/check-site.sh`
+> **Current as of:** 2026-12-25 (built and checked, not committed or deployed; Gallery tab added) · **Code:** `<head>` of every page, `sitemap.xml`, `robots.txt`, `shared/brand/og/`, `docs/make-og.py`, `docs/make-sitemap.py`, `.github/scripts/check-site.sh`
 
 ## What exists
 
 - **Every indexable page** has a unique title and description, a canonical URL, `lang="en"`, viewport, theme colour, icons and manifest, Open Graph tags (image 1200x630 with width, height and alt text) and a `summary_large_image` Twitter card.
 - **Titles**: the home page is "Ayan Basheer | endyland - Electrical engineering at UT Dallas" (name first, brand second). Other pages are "Page - Ayan Basheer", 60 characters or fewer. Descriptions are 155 characters or fewer.
-- **Social images**: `shared/brand/og/` holds images for home, Safe Home, Argus, Parity, the RF direction finder and the five tabs. Other pages use `shared/brand/og-default.png`. `python3 docs/make-og.py` redraws them with headless Chrome. Edit the `IMAGES` table in that file to change the text.
+- **Social images**: `shared/brand/og/` holds images for home, Safe Home, Argus, Parity, the RF direction finder and the tabs (including Gallery). Other pages use `shared/brand/og-default.png`. `python3 docs/make-og.py` redraws them with headless Chrome. Edit the `IMAGES` table in that file to change the text.
 - **Structured data** (JSON-LD in the head, `<script type="application/ld+json">`):
   - Home: Person (name, alternate name endyland, job title, UT Dallas, topics, LinkedIn and GitHub in `sameAs`) and WebSite.
-  - Tab pages: CollectionPage and BreadcrumbList.
+  - Tab pages: CollectionPage and BreadcrumbList. `/gallery/` also lists each photo as an ImageObject inside an ImageGallery.
   - Project and write-up pages: TechArticle, CreativeWork or WebPage, plus BreadcrumbList. Safe Home carries the award and team.
   - `/code/`: ProfilePage about the Person.
   - Privacy and terms: WebPage and BreadcrumbList.
