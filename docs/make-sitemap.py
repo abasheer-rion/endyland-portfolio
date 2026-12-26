@@ -25,9 +25,15 @@ for d in pages:
         day = datetime.date.fromtimestamp(ts).isoformat()
     else:
         day = (sh("git", "log", "-1", "--format=%cs", "--", *files) or datetime.date.today().isoformat())
-    rows.append((BASE + "/" + (d + "/" if d else ""), day))
-out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-out += [f"  <url><loc>{u}</loc><lastmod>{m}</lastmod></url>" for u, m in rows]
+    imgs = []
+    if d == "gallery":  # image entries for the gallery photos only
+        src = open(os.path.join(ROOT, d, "index.html")).read()
+        imgs = [BASE + p for p in re.findall(r'<img class="g-img" src="(/gallery/img/[^"]+)"', src)]
+    rows.append((BASE + "/" + (d + "/" if d else ""), day, imgs))
+out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+for u, m, imgs in rows:
+    extra = "".join(f"<image:image><image:loc>{i}</image:loc></image:image>" for i in imgs)
+    out.append(f"  <url><loc>{u}</loc><lastmod>{m}</lastmod>{extra}</url>")
 out.append("</urlset>")
 open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(out) + "\n")
 print(len(rows), "urls")

@@ -1,6 +1,6 @@
 # Search metadata
 
-> **Current as of:** 2026-12-25 (built and checked, not committed or deployed; Gallery tab added) · **Code:** `<head>` of every page, `sitemap.xml`, `robots.txt`, `shared/brand/og/`, `docs/make-og.py`, `docs/make-sitemap.py`, `.github/scripts/check-site.sh`
+> **Current as of:** 2026-12-26 (built and checked, not committed or deployed; feed, security.txt and gallery image sitemap added) · **Code:** `<head>` of every page, `sitemap.xml`, `robots.txt`, `shared/brand/og/`, `docs/make-og.py`, `docs/make-sitemap.py`, `.github/scripts/check-site.sh`
 
 ## What exists
 
@@ -24,6 +24,16 @@
 - Home JSON-LD: Person (given and family name, alternate names endyland and endyland.com, `sameAs` LinkedIn, GitHub, the OpenDiag site), a ProfilePage that points at the Person, and a WebSite named "endyland" with "Ayan Basheer" as alternate name.
 - `llms.txt` at the site root states in plain words who the site is about and lists the key pages.
 - OpenDiag page: keyword title and description (OBD-II, ELM327, ENET, DoIP), its own social image (`shared/brand/og/opendiag.png`), SoftwareApplication and SoftwareSourceCode data, and links to the OpenDiag website and the GitHub repo. The repo already has topics and a homepage URL set.
+
+## Feed, security contact and image sitemap (2026-12-26)
+
+- **Titles**: News, Gallery, Code and Education now lead with the name, for example "Ayan Basheer News - HackUTD, Argus, Startups" (all 60 characters or fewer). Other tab pages keep "Page - Ayan Basheer".
+- **Atom feed**: `/feed.xml` lists the items in `data/news.json` with absolute URLs. It is linked from the head of `/` and `/news/`. Dates in the feed are the `data/news.json` dates at midnight UTC and are approximate where the data says so. It is written by hand from the JSON, so rebuild it when `scripts/add-news.mjs` adds an item (not automated yet). `_headers` serves it as `application/atom+xml`.
+- **News JSON-LD**: each item is a NewsArticle with publisher, image object and `mainEntityOfPage`. Page dates stay month-only because the page shows month-only dates. `dateModified` is the `updated` value in `data/news.json`.
+- **Gallery JSON-LD**: each photo is an ImageObject with creator, credit text and upload date. The sitemap lists the four photos under `/gallery/` with `<image:image>` (namespace added in `docs/make-sitemap.py`, gallery only).
+- **Education JSON-LD**: adds Person with `alumniOf` Dallas College and Collin College (both named on the page). No EducationalOccupationalCredential: the degree is not yet earned, so it is not listed as a credential.
+- **Privacy, terms, news, gallery**: `article:modified_time` meta and `dateModified` in JSON-LD, from the "Last updated" line or `data/news.json`. Code, privacy and terms social images now have distinct alt text.
+- **security.txt**: `/.well-known/security.txt` points Contact at `https://endyland.com/#contact` (no email), Expires 2027-12-26. Renew before then; `check-site.sh` fails 30 days out.
 
 ## Adding a page
 

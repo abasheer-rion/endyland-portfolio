@@ -24,6 +24,10 @@
 /data/*
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 
+/feed.xml
+  Content-Type: application/atom+xml; charset=utf-8
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
 /*.webp
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>8-bit RISC processor on FPGA - Ayan Basheer</title>
+<title>8-bit RISC processor on FPGA in Verilog - Ayan Basheer</title>
 <meta name="description" content="An 8-bit processor with a five-stage pipeline and 16 instructions, written in Verilog and run at 50 MHz on a Xilinx Artix-7.">
 <link rel="canonical" href="https://endyland.com/projects/fpga-risc/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -16,17 +16,17 @@
 <meta property="og:site_name" content="endyland">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://endyland.com/projects/fpga-risc/">
-<meta property="og:title" content="8-bit RISC processor on FPGA - Ayan Basheer">
+<meta property="og:title" content="8-bit RISC processor on FPGA in Verilog - Ayan Basheer">
 <meta property="og:description" content="An 8-bit processor with a five-stage pipeline and 16 instructions, written in Verilog and run at 50 MHz on a Xilinx Artix-7.">
-<meta property="og:image" content="https://endyland.com/shared/brand/og-default.png">
+<meta property="og:image" content="https://endyland.com/shared/brand/og/fpga-risc.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ayan Basheer. Electrical engineering, RF, hardware and software.">
+<meta property="og:image:alt" content="8-bit RISC on FPGA. Five-stage pipeline, 16 instructions, Verilog, 50 MHz on a Xilinx Artix-7. endyland logo on dark brown.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="8-bit RISC processor on FPGA - Ayan Basheer">
+<meta name="twitter:title" content="8-bit RISC processor on FPGA in Verilog - Ayan Basheer">
 <meta name="twitter:description" content="An 8-bit processor with a five-stage pipeline and 16 instructions, written in Verilog and run at 50 MHz on a Xilinx Artix-7.">
-<meta name="twitter:image" content="https://endyland.com/shared/brand/og-default.png">
-<meta name="twitter:image:alt" content="Ayan Basheer. Electrical engineering, RF, hardware and software.">
+<meta name="twitter:image" content="https://endyland.com/shared/brand/og/fpga-risc.png">
+<meta name="twitter:image:alt" content="8-bit RISC on FPGA. Five-stage pipeline, 16 instructions, Verilog, 50 MHz on a Xilinx Artix-7. endyland logo on dark brown.">
 <meta name="theme-color" content="#EFE3C8">
 <meta name="color-scheme" content="light">
 <script src="/shared/nav.js"></script>
@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="/projects/project-theme.css">
 <link rel="stylesheet" href="/shared/models/stage.css">
 <link rel="stylesheet" href="/projects/fpga-risc/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://endyland.com/projects/fpga-risc/#webpage","url":"https://endyland.com/projects/fpga-risc/","name":"8-bit RISC processor on FPGA - Ayan Basheer","description":"An 8-bit processor with a five-stage pipeline and 16 instructions, written in Verilog and run at 50 MHz on a Xilinx Artix-7.","inLanguage":"en","isPartOf":{"@id":"https://endyland.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://endyland.com/shared/brand/og-default.png","width":1200,"height":630},"mainEntity":{"@id":"https://endyland.com/projects/fpga-risc/#main"}},{"@type":"TechArticle","@id":"https://endyland.com/projects/fpga-risc/#main","name":"8-bit RISC processor on FPGA","headline":"8-bit RISC processor on FPGA","description":"An 8-bit processor with a five-stage pipeline and 16 instructions, written in Verilog and run at 50 MHz on a Xilinx Artix-7.","url":"https://endyland.com/projects/fpga-risc/","inLanguage":"en","author":{"@id":"https://endyland.com/#person"},"image":"https://endyland.com/shared/brand/og-default.png","mainEntityOfPage":{"@id":"https://endyland.com/projects/fpga-risc/#webpage"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://endyland.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://endyland.com/projects/"},{"@type":"ListItem","position":3,"name":"8-bit RISC processor on FPGA","item":"https://endyland.com/projects/fpga-risc/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://endyland.com/projects/fpga-risc/#webpage","url":"https://endyland.com/projects/fpga-risc/","name":"8-bit RISC processor on FPGA in Verilog - Ayan Basheer","description":"An 8-bit processor with a five-stage pipeline and 16 instructions, written in Verilog and run at 50 MHz on a Xilinx Artix-7.","inLanguage":"en","isPartOf":{"@id":"https://endyland.com/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://endyland.com/shared/brand/og/fpga-risc.png","width":1200,"height":630},"mainEntity":{"@id":"https://endyland.com/projects/fpga-risc/#main"}},{"@type":"TechArticle","@id":"https://endyland.com/projects/fpga-risc/#main","name":"8-bit RISC processor on FPGA","headline":"8-bit RISC processor on FPGA","description":"An 8-bit processor with a five-stage pipeline and 16 instructions, written in Verilog and run at 50 MHz on a Xilinx Artix-7.","url":"https://endyland.com/projects/fpga-risc/","inLanguage":"en","author":{"@id":"https://endyland.com/#person"},"image":"https://endyland.com/shared/brand/og/fpga-risc.png","mainEntityOfPage":{"@id":"https://endyland.com/projects/fpga-risc/#webpage"},"keywords":"Verilog, FPGA, RISC, Artix-7, pipeline"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://endyland.com/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://endyland.com/projects/"},{"@type":"ListItem","position":3,"name":"8-bit RISC processor on FPGA","item":"https://endyland.com/projects/fpga-risc/"}]}]}</script>
 </head>
 <body class="proj-page proj-fpga-risc">
 <a class="skip" href="#main">Skip to content</a>

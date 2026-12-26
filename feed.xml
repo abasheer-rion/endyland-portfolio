@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>News - Ayan Basheer</title>
+  <subtitle>News from Ayan Basheer, taken from his LinkedIn posts.</subtitle>
+  <link rel="self" type="application/atom+xml" href="https://endyland.com/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://endyland.com/news/"/>
+  <id>https://endyland.com/news/</id>
+  <updated>2026-11-30T00:00:00Z</updated>
+  <author><name>Ayan Basheer</name><uri>https://endyland.com/</uri></author>
+  <entry>
+    <title>Two awards at HackUTD 2026 with Safe Home</title>
+    <link rel="alternate" type="text/html" href="https://endyland.com/news/#hackutd-2026"/>
+    <id>https://endyland.com/news/#hackutd-2026</id>
+    <updated>2026-11-11T00:00:00Z</updated>
+    <summary>Ayan's team won two awards at HackUTD 2026, a 24-hour hackathon, including 3rd place in the State Farm track. The team built Safe Home, which links sensor boxes in homes to an operator dashboard and uses AI to help operators coordinate with first responders. The team was Adyaan Akram, Saif Yusuff, Dhruv Patel and Ayan.</summary>
+  </entry>
+  <entry>
+    <title>Stepping away from Argus</title>
+    <link rel="alternate" type="text/html" href="https://endyland.com/news/#argus-step-away"/>
+    <id>https://endyland.com/news/#argus-step-away</id>
+    <updated>2026-11-09T00:00:00Z</updated>
+    <summary>Ayan stepped away from Argus AI after handing off his work to the team. He wrote that the change gives him more time for school and electrical engineering, and that he is not leaving the startup world. Argus continues with Rayan Sikkandar and the team.</summary>
+  </entry>
+  <entry>
+    <title>Argus joins the Cloudflare Startup Program</title>
+    <link rel="alternate" type="text/html" href="https://endyland.com/news/#argus-cloudflare"/>
+    <id>https://endyland.com/news/#argus-cloudflare</id>
+    <updated>2026-10-02T00:00:00Z</updated>
+    <summary>Argus was accepted into the Cloudflare Startup Program. Ayan was co-founder and lead engineer at the time.</summary>
+  </entry>
+  <entry>
+    <title>Thanks to the Argus cofounders and Prompt Health</title>
+    <link rel="alternate" type="text/html" href="https://endyland.com/news/#argus-thanks"/>
+    <id>https://endyland.com/news/#argus-thanks</id>
+    <updated>2026-09-26T00:00:00Z</updated>
+    <summary>A post on networking that thanks the other Argus cofounders, Abanish Khadka, Amanda Sourivong and Rayan Sikkandar, and the team's mentors at Prompt Health. The photo was taken at the Prompt office.</summary>
+  </entry>
+  <entry>
+    <title>Argus joins NVIDIA Inception</title>
+    <link rel="alternate" type="text/html" href="https://endyland.com/news/#argus-nvidia"/>
+    <id>https://endyland.com/news/#argus-nvidia</id>
+    <updated>2026-09-14T00:00:00Z</updated>
+    <summary>Argus was accepted into NVIDIA Inception, NVIDIA's program for startups. The same post notes the team's Demo Day and Argus being verified into point-of-sale systems.</summary>
+  </entry>
+  <entry>
+    <title>First Demo Day, in Boston</title>
+    <link rel="alternate" type="text/html" href="https://endyland.com/news/#ssc-demo-day"/>
+    <id>https://endyland.com/news/#ssc-demo-day</id>
+    <updated>2026-09-12T00:00:00Z</updated>
+    <summary>Argus presented at its first Demo Day, hosted by SSC Venture Partners in downtown Boston on September 10, 2026. The photo shows the accelerator's summer cohort.</summary>
+  </entry>
+  <entry>
+    <title>Before the flight to Boston</title>
+    <link rel="alternate" type="text/html" href="https://endyland.com/news/#boston-dinner"/>
+    <id>https://endyland.com/news/#boston-dinner</id>
+    <updated>2026-09-09T00:00:00Z</updated>
+    <summary>A post about what Argus is worth, written before the team flew to Boston for the SSC Venture Partners Demo Day. It also mentions the Boston College network.</summary>
+  </entry>
+  <entry>
+    <title>Thirteen hours in a client's store</title>
+    <link rel="alternate" type="text/html" href="https://endyland.com/news/#store-install"/>
+    <id>https://endyland.com/news/#store-install</id>
+    <updated>2026-08-25T00:00:00Z</updated>
+    <summary>Ayan spent 13 hours in a client's store connecting Argus to the store's new systems. The work included rigging a harness for the connection, scanning paper invoices and pushing fixes on site.</summary>
+  </entry>
+  <entry>
+    <title>Argus joins the SSC Venture Partners Summer Accelerator</title>
+    <link rel="alternate" type="text/html" href="https://endyland.com/news/#ssc-accelerator"/>
+    <id>https://endyland.com/news/#ssc-accelerator</id>
+    <updated>2026-05-27T00:00:00Z</updated>
+    <summary>Argus joined SSC Venture Partners' 2026 Summer Accelerator in Boston. The post describes Argus as AI vision models the team trained itself, made to run on the hardware stores already own.</summary>
+  </entry>
+  <entry>
+    <title>1st place at Hack MSA with RehabFlow</title>
+    <link rel="alternate" type="text/html" href="https://endyland.com/news/#hack-msa"/>
+    <id>https://endyland.com/news/#hack-msa</id>
+    <updated>2026-04-20T00:00:00Z</updated>
+    <summary>A team from Argus AI and Vela Vision won 1st place at Hack MSA, a 24-hour hackathon. They built RehabFlow, a sensor glove that turns hand rehabilitation exercises into a game and can also work as a home screening tool for stroke recovery, carpal tunnel, Parkinson's disease and rheumatoid arthritis. The team included Rayan Sikkandar, Aamir Khan, Hassan Khan, Zayd Sayeed and Ayan.</summary>
+  </entry>
+</feed>
