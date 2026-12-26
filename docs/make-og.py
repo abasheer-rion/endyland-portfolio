@@ -10,6 +10,7 @@ IMAGES = {
   "argus": ("Argus", "Computer vision for convenience store cameras. Ayan Basheer worked on it from 2025 to 2026."),
   "parity": ("Parity", "A lab that tests trading strategies against the S&P 500."),
   "rf-direction-finder": ("RF direction finder", "A 5.8 GHz antenna array that finds a signal and steers its beam toward it."),
+  "opendiag": ("OpenDiag", "Free open-source OBD-II car diagnostics. Fault codes and live data. By Ayan Basheer."),
   "web-design": ("Web design", "Sites and apps built by Ayan Basheer."),
   "research": ("Research", "RF, a trading strategy lab, a rent model and a spending data search."),
   "startup-work": ("Startup work", "Argus and RION Solutions."),

@@ -1,0 +1,20 @@
+# endyland
+
+> endyland.com is the personal site of Ayan Basheer, an electrical engineering student at the University of Texas at Dallas (B.S., expected May 2028). The name Ayan Basheer on this site always means this person.
+
+## About Ayan Basheer
+- [Home](https://endyland.com/): bio, projects, hackathon awards (HackUTD 2026)
+- [Projects](https://endyland.com/projects/): Safe Home, Argus, Parity, OpenDiag, RF direction finder and more
+- [Experience](https://endyland.com/experience/): Verizon network engineering, Argus, RION Solutions
+- [Education](https://endyland.com/education/): UT Dallas courses
+- [Code](https://endyland.com/code/): GitHub activity
+- [News](https://endyland.com/news/): posts from LinkedIn
+
+## OpenDiag
+- [OpenDiag project page](https://endyland.com/projects/opendiag/): free open-source OBD-II car diagnostics (fault codes, live data, ELM327, ENET, DoIP), BMW first
+- [OpenDiag website](https://opendiag.endyland.com/)
+- [OpenDiag on GitHub](https://github.com/abasheer-rion/opendiag): Apache-2.0
+
+## Profiles
+- [LinkedIn](https://www.linkedin.com/in/ayanbasheer)
+- [GitHub](https://github.com/abasheer-rion)

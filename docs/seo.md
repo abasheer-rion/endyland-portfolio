@@ -1,11 +1,11 @@
 # Search metadata
 
-> **Current as of:** 2026-11-13 (built and checked, not committed or deployed) · **Code:** `<head>` of every page, `sitemap.xml`, `robots.txt`, `shared/brand/og/`, `docs/make-og.py`, `docs/make-sitemap.py`, `.github/scripts/check-site.sh`
+> **Current as of:** 2026-12-25 (built and checked, not committed or deployed) · **Code:** `<head>` of every page, `sitemap.xml`, `robots.txt`, `shared/brand/og/`, `docs/make-og.py`, `docs/make-sitemap.py`, `.github/scripts/check-site.sh`
 
 ## What exists
 
 - **Every indexable page** has a unique title and description, a canonical URL, `lang="en"`, viewport, theme colour, icons and manifest, Open Graph tags (image 1200x630 with width, height and alt text) and a `summary_large_image` Twitter card.
-- **Titles**: the home page is "Ayan Basheer - Electrical engineering student at UT Dallas | endyland". Other pages are "Page - Ayan Basheer", 60 characters or fewer. Descriptions are 155 characters or fewer.
+- **Titles**: the home page is "Ayan Basheer | endyland - Electrical engineering at UT Dallas" (name first, brand second). Other pages are "Page - Ayan Basheer", 60 characters or fewer. Descriptions are 155 characters or fewer.
 - **Social images**: `shared/brand/og/` holds images for home, Safe Home, Argus, Parity, the RF direction finder and the five tabs. Other pages use `shared/brand/og-default.png`. `python3 docs/make-og.py` redraws them with headless Chrome. Edit the `IMAGES` table in that file to change the text.
 - **Structured data** (JSON-LD in the head, `<script type="application/ld+json">`):
   - Home: Person (name, alternate name endyland, job title, UT Dallas, topics, LinkedIn and GitHub in `sameAs`) and WebSite.
@@ -18,6 +18,12 @@
 - **robots.txt** allows everything except the model test page and points at the sitemap. `404.html` and the model test page are `noindex`.
 - **Links**: the LinkedIn and GitHub links in page bodies carry `rel="me"`. Each page has one `<h1>`, headings do not skip levels, and every `<img>` has alt text, width and height.
 - **Checks**: `.github/scripts/check-site.sh` fails when a sitemap page lacks a title, description, canonical, og:image (file must exist), Twitter card, icons, one h1 or valid JSON-LD, when two pages share a title or description, or when robots.txt does not name the sitemap.
+
+## Name and brand signals (2026-12-25)
+
+- Home JSON-LD: Person (given and family name, alternate names endyland and endyland.com, `sameAs` LinkedIn, GitHub, the OpenDiag site), a ProfilePage that points at the Person, and a WebSite named "endyland" with "Ayan Basheer" as alternate name.
+- `llms.txt` at the site root states in plain words who the site is about and lists the key pages.
+- OpenDiag page: keyword title and description (OBD-II, ELM327, ENET, DoIP), its own social image (`shared/brand/og/opendiag.png`), SoftwareApplication and SoftwareSourceCode data, and links to the OpenDiag website and the GitHub repo. The repo already has topics and a homepage URL set.
 
 ## Adding a page
 
